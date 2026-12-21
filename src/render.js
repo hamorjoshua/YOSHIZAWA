@@ -85,23 +85,46 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
   const data = image.data
   data.fill(0)
   depth.fill(-Infinity)
-  let edgeOn = true
   const ink = rgb(color),
     ivory = [248, 244, 231]
   for (const { points, light, white } of step.faces) {
     const projected = points.map(project)
+    // A two-tone sheet has one surface; pick the visible side by winding.
+    const [first, second, third] = projected
+    const front =
+      (second[0] - first[0]) * (third[1] - first[1]) > (second[1] - first[1]) * (third[0] - first[0])
+    const isWhite = white === 'front' ? front : white
+    const [r, g, bl] = isWhite ? ivory : ink
+    // Cover subpixel paper edges even when just one panel is edge-on.
+    // Leave depth untouched so every solid face takes priority over this line.
+    for (let j = 0; j < projected.length; j++) {
+      const [x, y] = projected[j],
+        [x1, y1] = projected[(j + 1) % projected.length]
+      const dx = x1 - x,
+        dy = y1 - y
+      const count = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy))))
+      for (let i = 0; i <= count; i++) {
+        const px = Math.round(x + (dx * i) / count),
+          py = Math.round(y + (dy * i) / count)
+        if (px < 0 || px >= W || py < 0 || py >= H) continue
+        const index = (py * W + px) * 4
+        if (data[index + 3]) continue
+        data[index] = r * 0.8
+        data[index + 1] = g * 0.8
+        data[index + 2] = bl * 0.8
+        data[index + 3] = 255
+      }
+    }
     for (let i = 1; i < points.length - 1; i++) {
       const [a, b, c] = [projected[0], projected[i], projected[i + 1]]
       const [ux, uy, uz] = sub(b, a),
         [vx, vy, vz] = sub(c, a)
       const det = ux * vy - uy * vx
       if (Math.abs(det) < 0.01) continue
-      edgeOn = false
       const nx = uy * vz - uz * vy,
         ny = uz * vx - ux * vz
       const sun = ((-0.38 * nx - 0.65 * ny + 0.69 * det) * Math.sign(det)) / Math.hypot(nx, ny, det)
       const intensity = 0.85 + sun * 0.21
-      const [r, g, bl] = white ? ivory : ink
       const left = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0])))
       const right = Math.min(W - 1, Math.ceil(Math.max(a[0], b[0], c[0])))
       const top = Math.max(0, Math.floor(Math.min(a[1], b[1], c[1])))
@@ -133,28 +156,15 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
           noise = Math.imul(noise ^ (noise >>> 13), 1274126177)
           const grain = (noise >> 24) * 0.063
           const sheen =
-            grain + Math.max(0, lightness - 1) * 125 + (edge < ratio * 0.52 ? (white ? -38 : 28) : 0)
+            grain + Math.max(0, lightness - 1) * 125 + (edge < ratio * 0.52 ? (isWhite ? -38 : 28) : 0)
           data[k * 4] = r * lightness + sheen
-          data[k * 4 + 1] = g * lightness * (white ? 1 : lightness) + sheen
+          data[k * 4 + 1] = g * lightness * (isWhite ? 1 : lightness) + sheen
           data[k * 4 + 2] = bl * lightness + sheen
           data[k * 4 + 3] = 255
         }
     }
   }
   ctx.putImageData(image, 0, 0)
-  // A perfectly flat sheet still has a visible paper edge in profile.
-  if (edgeOn) {
-    ctx.lineWidth = ratio
-    ctx.strokeStyle = color
-    ctx.beginPath()
-    for (const face of step.faces) {
-      const [first, ...rest] = face.points.map(project)
-      ctx.moveTo(first[0], first[1])
-      for (const [x, y] of rest) ctx.lineTo(x, y)
-    }
-    ctx.stroke()
-    return
-  }
   // Crease marks are clipped against any nearer layers.
   for (const [from, to] of step.creases ?? []) {
     const a = project(from),

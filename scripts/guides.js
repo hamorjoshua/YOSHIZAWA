@@ -1,5 +1,6 @@
 // Source geometry for the built-in snapshots. Coordinates are right, up,
-// toward the reader. Keep successive layers slightly separated for inspection.
+// toward the reader. Folded panels share both ends of each crease.
+// Space only their free edges apart so the layers can be inspected.
 import { diagrams } from './diagrams.js'
 import { writeFileSync } from 'node:fs'
 const face = (points, light, white = false) => ({ points, light, ...(white ? { white } : {}) })
@@ -43,90 +44,128 @@ function raisedSquare(fold) {
     }),
   )
 }
-function collapse(open) {
+function collapse(open, foldTop = false) {
+  const apex = foldTop ? [0, -0.414, 0.32] : [0, 1, 0]
   return sides.flatMap((s) =>
     sides.flatMap((t) => {
-      const apex = [0, 1, 0],
-        base = [0, -1, s * open],
-        outer = [t, 0, s * open * 0.45]
-      return [
-        face([apex, outer, base], [1.1, s * t > 0 ? 0.93 : 1.04, 1]),
-        face([apex, outer, [t * 0.08, -0.93, 0]], [0.84, 0.8, 0.56]),
-      ]
+      const base = [0, -1, s * open],
+        inner = [t * 0.08, -0.93, 0]
+      const folded = open < 0.5 && s > 0
+      const outer = folded ? [t * 0.707, 0.293, 0.084] : [t, 0, s * open * 0.45]
+      const faces = []
+      if (foldTop) {
+        // Every layer bends on the same horizontal crease.
+        const crease = [t * 0.0293, 0.293, 0]
+        const shoulder = folded ? outer : [t * 0.707, 0.293, -0.032]
+        faces.push(
+          face([inner, outer, crease], [0.56, 0.8, 0.77]),
+          face([apex, shoulder, crease], [0.84, 0.8, 0.74]),
+        )
+        if (!folded) {
+          const mid = [0, 0.293, -0.06465]
+          return [
+            ...faces,
+            face([outer, shoulder, crease], [0.82, 0.91, 0.85]),
+            face([base, outer, shoulder, mid], [0.92, 1, 0.95, 0.86]),
+            face([apex, shoulder, mid], [1, 0.9, 0.81]),
+          ]
+        }
+      } else faces.push(face([apex, outer, inner], [0.84, 0.8, 0.56]))
+      if (folded) {
+        const center = [0, 0.293, 0.115]
+        faces.push(
+          face([center, outer, base], [0.98, 0.86, 0.94]),
+          face([apex, outer, center], [1.08, 0.93, 1]),
+          face([base, outer, [0.012 * t, foldTop ? 0.172 : 0.414, 0.17]], [1, 1.08, 0.89]),
+        )
+      } else faces.push(face([apex, outer, base], [1.1, s * t > 0 ? 0.93 : 1.04, 1]))
+      return faces
     }),
   )
 }
+
+// The two petals share a ridge across the top of the base. Each petal
+// doubles back from the inner edges of the two legs, leaving the split free.
 function bird(stage) {
-  return sides.flatMap((s) =>
-    sides.flatMap((t) => {
-      const side = [t * 0.79, 0.15, 0],
-        toe = [t * 0.04, -1.82, 0],
-        peak = [0, 1.2, s * 0.04]
-      const center = [0, 0.15, s * 0.13]
-      const base = [0, -1.82, s * 0.2]
-      const tip = stage === 1 && s === 1 ? [0, -0.77, 1.5] : [0, 1.99, s * 0.22]
-      const slim = stage >= 3
-      const mid = [t * (slim ? 0.39 : 0.79), slim ? -0.89 : 0.15, s * 0.06]
-      const wing = [t * (slim ? 0.39 : 0.79), slim ? 0.15 : 0.15, s * 0.22]
-      const bend = [t * 0.01, 0.15, s * 0.3]
-      const faces = [face([toe, mid, center], [0.93, 1.05, 0.72]), face([side, peak, center], [0.9, 1, 0.73])]
-      if (slim)
-        faces.push(face([mid, side, bend], [0.88, 0.9, 1.09]), face([mid, toe, bend], [0.88, 1.12, 0.99]))
-      if (stage < 2 && s < 0) return [...faces, face([side, peak, base], [0.86, 0.9, 1])]
-      return [...faces, face([wing, tip, bend], [0.91, 1.11, t === 1 ? 0.91 : 1.02])]
-    }),
-  )
+  const peak = [0, 1.2, 0]
+  return sides.flatMap((s) => {
+    const center = [0, 0.15, s * 0.14]
+    const tip = stage === 1 ? (s === 1 ? [0, -0.77, 1.5] : [0, -1.82, -0.22]) : [0, 1.99, s * 0.23]
+    return sides.flatMap((t) => {
+      const side = [t * 0.79, 0.15, 0]
+      const toe = [t * 0.035, -1.82, s * 0.035]
+      const fold = [t * (stage === 3 ? 0.39 : 0.78), 0.15, s * 0.22]
+      const mid = [t * 0.39, -0.89, s * 0.04]
+      const faces = [
+        face([side, peak, center], [0.9, 1, 0.73]),
+        face([fold, tip, center], [0.91, 1.11, t === 1 ? 0.91 : 1.02]),
+      ]
+      if (stage === 3)
+        faces.push(face([mid, side, center], [0.88, 0.9, 1.09]), face([mid, toe, center], [0.88, 1.12, 0.99]))
+      else faces.push(face([toe, side, center], [0.93, 1.05, 0.72]))
+      faces.push(face([toe, center, fold], [0.95, 0.78, 1.05]))
+      return faces
+    })
+  })
 }
+
+// Follow a single folded spine from the beak to the tail. Both sides use
+// the very same ridge vertices; the free edges beneath the wings stay open.
 function crane(stage) {
   const open = stage >= 11,
     head = stage >= 10,
     inflated = stage === 12
-  const faces = []
-  for (const s of sides) {
-    const base = [0, -0.76, 0],
-      l = [-0.72, 0.09, 0.29 * s],
+  const ridge = [0, inflated ? 0.89 : 1.02, 0],
+    neckRoot = [-0.51, 0.48, 0],
+    tailRoot = [0.48, 0.41, 0]
+  const tail = [2.88, 1.18, 0],
+    neck = head ? [-1.76, 2.15, 0] : [-2.06, 2.62, 0]
+  const beak = [-2.78, 1.57, 0]
+  return sides.flatMap((s) => {
+    const l = [-0.72, 0.09, 0.29 * s],
       r = [0.72, 0.09, 0.29 * s]
-    const ridge = [0, inflated ? 0.89 : 1.02, 0],
-      middle = [0, 0.18, s * (inflated ? 0.74 : 0.48)]
-    const tail = [2.88, 1.18, 0],
-      back = [0.73, -0.03, 0.105 * s]
-    const neck = [-1.76, 2.15, 0.035 * s],
-      throat = [-1.48, 1.78, 0.086 * s]
-    const beak = head ? [-2.78, 1.57, 0] : [-2.06, 2.62, 0]
-    faces.push(
-      face([base, l, middle], [0.98, 0.61, 0.76]),
-      face([base, middle, r], [0.92, 0.76, 0.6]),
-      face([ridge, l, middle], [1.21, 0.74, 1]),
-      face([ridge, middle, r], [1.07, 0.68, 0.72]),
-      face([base, back, tail], [0.77, 0.92, 1.1]),
-      face([base, tail, [0.48, 0.41, 0]], [0.56, 1.2, 0.83]),
-      face([base, [-0.51, 0.48, 0], neck], [0.6, 0.89, 1]),
-      face([base, [-0.51, 0.48, 0], l], [0.73, 0.68, 0.75]),
-      face([base, [0.48, 0.41, 0], r], [0.72, 0.63, 0.8]),
-      face([base, neck, throat], [0.76, 1.16, 1.21]),
-      face([base, throat, [-0.84, -0.08, 0.088 * s]], [0.68, 0.85, 0.96]),
-      face([neck, [-1.76, 1.69, 0.056 * s], [-0.84, -0.08, 0.088 * s], base], [1.02, 1.15, 0.78, 0.69]),
-      face([neck, beak, throat], [1.13, 1.05, 0.82]),
-      ...(head ? [face([beak, [-1.94, 1.79, 0.048 * s], throat], [1, 0.83, 0.67])] : []),
-    )
-    const tip = open ? [0.82, inflated ? 0.08 : 0.42, s * 3.56] : [0, 2.98, s * 0.53]
+    const middle = [0, 0.18, s * (inflated ? 0.74 : 0.48)]
+    const rear = [0.84, -0.04, 0.13 * s],
+      chest = [-0.84, -0.08, 0.13 * s]
+    const throat = head ? [-1.53, 1.76, 0.084 * s] : [-1.29, 1.36, 0.084 * s]
     const a = open ? [-0.96, 0.09, s * 0.58] : [-0.92, 0.93, s * 0.4]
     const b = open ? [0.96, 0.09, s * 0.58] : [0.92, 0.93, s * 0.4]
+    const tip = open ? [0.82, inflated ? 0.08 : 0.42, s * 3.56] : [0, 2.98, s * 0.53]
     const root = open ? [0, -0.24, s * 0.89] : [0, 0.12, s * 0.58]
-    faces.push(
-      face([base, [-0.83, 0.04, 0.14 * s], l], [1, 0.94, 0.68]),
-      face([base, r, [0.83, 0.04, 0.14 * s]], [1, 0.78, 0.91]),
-      face([base, l, root], [1.05, 0.96, 0.77]),
-      face([base, root, r], [0.98, 0.78, 0.71]),
+    const lowerL = [-0.001, -0.76, s * 0.06],
+      lowerR = [0.001, -0.76, s * 0.06]
+    const hingeL = [-0.73, 0.08, s * 0.31],
+      hingeR = [0.73, 0.08, s * 0.31]
+    return [
+      face([neckRoot, neck, throat], [0.72, 1, 0.97]),
+      face([neckRoot, throat, chest], [0.86, 1.13, 0.79]),
+      ...(head
+        ? [
+            face([neck, beak, throat], [1.13, 1.05, 0.82]),
+            face([beak, [-1.94, 1.79, 0.048 * s], throat], [1, 0.83, 0.67]),
+          ]
+        : []),
+      face([neckRoot, chest, l], [0.71, 0.95, 0.74]),
+      face([neckRoot, l, ridge], [0.75, 0.77, 1.05]),
+      face([ridge, l, middle], [1.21, 0.74, 1]),
+      face([ridge, middle, r], [1.07, 0.68, 0.72]),
+      face([ridge, r, tailRoot], [1, 0.75, 0.84]),
+      face([tailRoot, r, rear], [0.75, 0.63, 0.85]),
+      face([tailRoot, rear, tail], [0.66, 0.89, 1.17]),
+      face([chest, lowerL, l], [1, 0.94, 0.68]),
+      face([rear, r, lowerR], [1, 0.78, 0.91]),
+      face([lowerL, l, root], [1.05, 0.96, 0.77]),
+      face([lowerR, root, r], [0.98, 0.78, 0.71]),
       face([l, middle, root], [0.69, 0.56, 0.83]),
       face([r, root, middle], [0.53, 0.7, 0.72]),
-      face([l, root, a], [0.96, 0.76, 1.06]),
-      face([r, b, root], [0.72, 0.94, 0.66]),
+      face([lowerL, root, hingeL], [1.05, 0.77, 0.96]),
+      face([lowerR, hingeR, root], [0.98, 0.71, 0.78]),
+      face([hingeL, root, a], [0.96, 0.76, 1.06]),
+      face([hingeR, b, root], [0.72, 0.94, 0.66]),
       face([tip, a, root], [1.17, 1.04, 0.78]),
       face([tip, root, b], [1.02, 0.66, 0.9]),
-    )
-  }
-  return faces
+    ]
+  })
 }
 const craneView = [24, 29]
 save('crane', 'Paper Crane', 'Intermediate', '#e33926', [
@@ -153,45 +192,13 @@ save('crane', 'Paper Crane', 'Intermediate', '#e33926', [
   step(
     'Make the square base',
     'Keep the open ends at the bottom. Fold the two lower edges of the front layer to the center.',
-    [
-      ...collapse(0.09),
-      ...sides.map((s) =>
-        face(
-          [
-            [0, 0, 0.12],
-            [s * 0.71, 0.3, 0.12],
-            [0, -1, 0.09],
-          ],
-          [0.89, 1.08, 1],
-        ),
-      ),
-    ],
+    collapse(0.09),
     [-16, 14],
   ),
   step(
     'Set the top crease',
     'Fold the upper triangle down over the flaps. Crease firmly, then open all three folds.',
-    [
-      ...collapse(0.1),
-      ...sides.map((s) =>
-        face(
-          [
-            [0, 0, 0.14],
-            [s * 0.71, 0.3, 0.13],
-            [0, -1, 0.1],
-          ],
-          [0.9, 1.08, 1],
-        ),
-      ),
-      face(
-        [
-          [-0.71, 0.3, 0.13],
-          [0.71, 0.3, 0.13],
-          [0, -0.4, 0.37],
-        ],
-        [0.94, 1.04, 1.1],
-      ),
-    ],
+    collapse(0.1, true),
   ),
   step(
     'Lift the first flap',
@@ -233,7 +240,7 @@ save('crane', 'Paper Crane', 'Intermediate', '#e33926', [
     'Shape the body',
     'Hold the wings near their bases and ease them apart until the back opens. Adjust the wings to balance your crane.',
     crane(12),
-    [42, 18],
+    [31, 17],
   ),
 ])
 
@@ -244,16 +251,14 @@ const sheet = (mirror = false, white = false) =>
     'Mark the diagonal',
     'Bring opposite corners together, crease the diagonal, then open the square.' +
       (white ? ' Begin white side up.' : ''),
-    [flat(0, square, [1.06, 1, 0.91, 1], white), flat(-0.012, square, [1.05, 0.98, 0.94, 1])],
+    [flat(0, square, [1.06, 1, 0.91, 1], white && 'front')],
     [-10, 14],
     [mirror ? plane(0, square[1], square[3]) : plane(0, square[0], square[2])],
   )
 const tip = [-2, 0],
-  blunt = [2, 0],
-  joint = [0.828, 0]
+  blunt = [2, 0]
 const kite = (white = false) => [
-  ...(white ? [flat(-0.012, [tip, [0.828, 1.172], blunt, [0.828, -1.172]], [1.05, 0.92, 0.98, 1])] : []),
-  flat(0, [tip, [0.828, 1.172], blunt, [0.828, -1.172]], [0.96, 0.88, 1, 0.88], white),
+  flat(0, [tip, [0.828, 1.172], blunt, [0.828, -1.172]], [0.96, 0.88, 1, 0.88], white && 'front'),
   ...sides.map((s) =>
     face(
       [
@@ -297,73 +302,61 @@ function mouseFlat(n) {
     true,
   )
   if (n <= 5) return turn([base, front, ...kite(true).slice(-2)], n === 4 ? 45 : 135)
-  const nose = n === 6 ? [0.828, 0] : [0.64, 0]
+  const nose = n === 6 ? [0.828, 0, 0] : [0.64, 0, 0]
   return turn(
     sides.flatMap((s) => {
-      const corner = [0.343, 0.687 * s]
-      const cheek = [0.828, 0.485 * s]
-      const ear = n === 6 ? [-0.344, 0, 0.095] : [-0.3, 0.73 * s, 0.26]
-      return [
-        flat(0, [tip, corner, cheek, nose], [1, 0.94, 0.9, 0.96]),
-        flat(-0.04, [corner, cheek, nose, [-0.344, 0]], [1, 1, 0.96, 0.94], true),
-        face(
-          [
-            [-2, 0, 0],
-            [...corner, 0],
-            [-0.344, 0.012 * s, 0.065],
-          ],
-          [1, 0.84, 1.02],
-        ),
-        face(
-          [
-            [...corner, 0],
-            [...cheek, 0],
-            [0.12, 0.02 * s, 0.072],
-          ],
-          [1.05, 1, 0.94],
-        ),
-        face([[...corner, 0.03], [0.12, 0.02 * s, 0.075], ear], [0.87, 1, 1.16]),
-        ...(n > 6
-          ? [
-              flat(
-                0.085,
-                [
-                  [0.64, 0],
-                  [0.64, s * 0.18],
-                  [0.46, 0],
-                ],
-                [0.96, 1, 0.84],
-              ),
-            ]
-          : []),
+      const corner = [0.343, 0.687 * s, 0],
+        cheek = [0.828, 0.485 * s, 0]
+      const ear = n === 6 ? [-0.344, 0.006 * s, 0.095] : [-0.3, 0.73 * s, 0.26]
+      const inner = [0.12, 0.02 * s, 0.072]
+      const base = [-2, 0, 0],
+        cut = [0.64, 0.18 * s, 0]
+      const edge = n === 6 ? nose : cut
+      const layers = [
+        face([base, corner, cheek, edge], [1, 0.94, 0.9, 0.96]),
+        face([corner, cheek, inner], [1.05, 1, 0.94]),
+        face([base, corner, [-0.344, 0.012 * s, 0.065]], [1, 0.84, 1.02]),
+        face([corner, inner, ear], [0.87, 1, 1.16]),
+        face([edge, cheek, [0.343, 0.687 * s, -0.04], [-0.344, 0.005 * s, -0.04]], [0.96, 1, 1, 0.94], true),
       ]
+      if (n === 7)
+        layers.push(
+          face([base, cut, nose], [1, 0.88, 0.96]),
+          face([nose, cut, [0.46, 0, 0.085]], [0.96, 1, 0.84]),
+        )
+      return layers
     }),
     n === 6 ? 135 : 45,
   )
 }
 function mouse(n) {
   const spread = n === 10 ? 0.42 : 0.085
+  const ridge = [-0.62, 0.28, 0],
+    forehead = [0.81, 0.28, 0],
+    snout = [1.28, 0.28, 0],
+    nose = [1.48, 0.12, 0]
+  const end = n === 8 ? [-3.05, 0.28, 0] : [-3.05, -0.93, 0.65]
   return sides.flatMap((s) => {
-    const ridge = [-0.62, 0.28, 0],
-      hip = [-0.88, -0.42, s * spread],
+    const hip = [-0.88, -0.42, s * spread],
       foot = [0.33, -0.86, s * spread]
-    const forehead = [0.81, 0.28, 0],
-      nose = [1.48, 0.12, s * 0.04]
     const ear = [0.32, 0.75, s * spread * 1.2],
       cheek = [0.79, -0.5, s * spread]
-    const end = n === 8 ? [-3.05, 0.28, 0] : [-3.05, -0.93, 0.65]
+    const earBase = [0.25, -0.22, s * spread * 1.06]
     const tail = [-1.84, n === 8 ? -0.1 : -0.44, n === 8 ? s * 0.04 : 0.41 + s * 0.06]
     return [
       face([ridge, hip, foot, forehead], [1.02, 0.94, 0.74, 0.96]),
       face([ridge, hip, tail, end], [0.92, 1.08, 0.82, 1]),
-      face([hip, [-1.84, n === 8 ? 0.25 : -0.27, n === 8 ? 0 : 0.32], end], [1, 1.05, 0.8]),
-      face([hip, foot, [0.25, -0.68, 0]], [0.91, 0.65, 0.5]),
+      face(
+        [hip, tail, [-1.84, n === 8 ? 0.25 : -0.27, n === 8 ? 0.015 * s : 0.32 + 0.02 * s]],
+        [1, 0.8, 1.05],
+      ),
+      face([hip, foot, [0.25, -0.68, s * 0.015]], [0.91, 0.65, 0.5]),
       face([foot, cheek, forehead], [0.86, 0.77, 0.99]),
-      face([forehead, cheek, nose], [0.98, 0.79, 1.12], true),
-      face([[0.26, 0.28, 0.15 * s], forehead, cheek], [0.83, 1, 0.92], true),
-      face([ear, [0.25, -0.22, s * spread * 1.06], cheek], [1.17, 0.94, 0.72]),
-      face([nose, [1.28, 0.28, 0], forehead], [0.91, 0.98, 0.86], true),
-      face([nose, [1.28, 0.28, 0], [1.36, 0.07, s * 0.135]], [1, 0.87, 1.09]),
+      face([forehead, cheek, snout], [0.98, 0.79, 1.12], true),
+      face([snout, cheek, nose], [0.98, 0.79, 1.12], true),
+      face([foot, earBase, cheek], [0.93, 0.81, 0.73]),
+      face([ear, earBase, cheek], [1.17, 0.94, 0.72]),
+      face([nose, cheek, [1.36, 0.07, s * 0.135]], [1, 0.87, 1.09]),
     ]
   })
 }
@@ -427,71 +420,85 @@ save(
 )
 
 // Duck, p. 8. A pleat at the end of the folded kite becomes the head.
+// The narrow end and the pleat are a strip that doubles back twice.
+// Each turn starts on the last crease of the previous panel.
 function duckBase(n) {
-  const L = [-1.25, 0.82],
-    R = [1.68, 0],
-    H = [-0.25, 1.22]
-  const tipCenter = n === 4 ? R : n === 5 ? [0.17, 0] : n === 6 ? [1.37, 0] : [-1.22, 0]
+  const left = [-1.25, 0, 0],
+    tip = [1.68, 0, 0]
   return sides.flatMap((s) => {
-    const p = ([x, y], z = 0) => [x, y * s, z]
-    const outer = n === 4 || n === 7 ? [0.17, 0.67] : [0.93, 0.44]
+    const corner = [-1.25, 0.82 * s, 0],
+      high = [-0.25, 1.22 * s, 0]
+    const back = [0.17, 0.67 * s, 0],
+      fold = [0.17, 0.67 * s, 0.055],
+      center = [0.17, 0.012 * s, 0.09]
+    const free = [-1.25, 0.015 * s, 0.09]
+    const layers = [
+      face([left, corner, back], [0.95, 1, 0.88]),
+      face([corner, high, back], [1.06, 1, 0.87]),
+      face([corner, high, fold, center, free], [0.94, 1, 1.03, 0.87, 1.05]),
+    ]
+    if (n < 5 || n === 7)
+      layers.push(face([left, back, tip], [0.96, 0.85, 1.12]), face([high, back, tip], [1, 0.84, 1.07]))
+    else layers.push(face([left, back, [0.93, 0, 0]], [0.96, 0.85, 1.04]))
+    if (n < 5) return [...layers, face([fold, center, [1.68, 0.005 * s, 0.04]], [1, 0.89, 1.07])]
+    if (n === 7) {
+      const hinge = [-0.56, 0.31 * s, 0.24],
+        end = [-0.56, 0.01 * s, 0.25]
+      return [
+        ...layers,
+        face([fold, hinge, end, center], [0.98, 1.13, 0.97, 0.85]),
+        face([hinge, end, [-1.22, 0.01 * s, 0.18]], [0.86, 0.94, 1.11]),
+      ]
+    }
+    const edge = [0.93, 0.44 * s, 0.07],
+      inner = [0.93, 0.01 * s, 0.095]
+    layers.push(face([fold, edge, inner, center], [1, 0.99, 0.89, 0.92]))
+    if (n === 5) return [...layers, face([edge, inner, [0.17, 0.01 * s, 0.18]], [0.93, 0.7, 1.1])]
+    const hinge = [0.58, 0.2 * s, 0.18],
+      end = [0.58, 0.01 * s, 0.2]
     return [
-      ...(n === 4
-        ? [face([p(L), p(H), p(R), p([-1.25, 0])], [1.08, 0.98, 0.87, 0.97])]
-        : [
-            face([p(L), p(H), p(outer), p([outer[0], 0]), p([-1.25, 0])], [1.08, 0.98, 0.87, 0.92, 0.97]),
-            ...(n === 7 ? [face([p(H), p(R), p([0.17, 0])], [0.98, 1.07, 0.8])] : []),
-          ]),
-      face([p(L), p(outer, 0.055), p([outer[0], 0], 0.09), p([-1.25, 0], 0.04)], [0.94, 1.03, 0.87, 1.05]),
-      face(
-        [p([0.17, 0.67], 0.06), p(outer, 0.06), p([outer[0], 0], 0.09), p([0.17, 0], 0.1)],
-        [1, 0.99, 0.89, 0.92],
-      ),
-      face([p(outer, 0.08), p([outer[0], 0], 0.09), p(tipCenter, 0.18)], [0.93, 0.7, 1.1]),
-      ...(n === 6
-        ? [face([p([0.58, 0.13], 0.18), p([0.58, 0], 0.2), p(tipCenter, 0.21)], [0.9, 0.96, 1.05])]
-        : []),
-      ...(n === 7
-        ? [
-            face(
-              [p([0.17, 0.67], 0.07), p([-0.56, 0.31], 0.24), p([-0.56, 0], 0.25), p([0.17, 0], 0.11)],
-              [0.98, 1.13, 0.97, 0.85],
-            ),
-          ]
-        : []),
+      ...layers,
+      face([edge, inner, end, hinge], [0.93, 0.7, 0.96, 1.1]),
+      face([hinge, end, [1.37, 0.005 * s, 0.21]], [0.9, 0.96, 1.05]),
     ]
   })
 }
+
 function duck(n) {
   const spread = n === 12 ? 0.4 : 0.08
+  const tail = [2.1, n === 12 ? 0.32 : 0, 0],
+    back = [0.2, 0, 0]
+  const nape = n === 8 ? [0.12, -0.02, 0] : [-0.21, 0.83, 0]
+  const crown = n === 8 ? [-0.34, -0.64, 0] : n === 9 ? [-0.79, 1.51, 0] : [-0.72, 1.46, 0]
+  const bill = n === 8 ? [-1.72, 0, 0] : n === 9 ? [-1.75, 0.29, 0] : [-2.05, 0.78, 0]
   return sides.flatMap((s) => {
     const p = ([x, y], w = 1) => [x, y, spread * s * w]
-    const tail = p([2.1, n === 12 ? 0.32 : 0], 0.06),
-      back = p([0.2, 0], 0)
     const chest = p(n === 8 ? [-1.8, -1.12] : [-1.68, 0.04], 0.3)
     const belly = p([-1.05, -1.02]),
       rear = p([0.97, -1.02])
-    const headBase = p(n === 8 ? [-1.8, 0] : [-1.07, 0.77], 0.14)
-    const nape = p(n === 8 ? [0.2, 0] : [-0.21, 0.83], 0.02)
-    const crown = p(n === 8 ? [-0.34, -0.64] : n === 9 ? [-0.79, 1.51] : [-0.72, 1.46], 0.31)
-    const bill = p(n === 8 ? [-1.72, 0] : n === 9 ? [-1.75, 0.29] : [-2.05, 0.78], 0.02)
-    const corner = p(n === 8 ? [-0.84, -0.22] : n === 9 ? [-1.26, 0.98] : [-1.39, 1.12], 0.44)
+    const headBase = p(n === 8 ? [-1.8, 0] : [-1.07, 0.77], 0.24)
+    const corner = p(n === 8 ? [-0.84, -0.22] : n === 9 ? [-1.26, 0.98] : [-1.39, 1.12], 0)
     const lower = p([-0.2, -1.45])
-    return [
+    const layers = [
       face([chest, headBase, nape, belly], [0.9, 1, 0.84, 1.03]),
       face([headBase, crown, nape], [0.96, 1.14, 0.89]),
       face([headBase, corner, crown], [0.92, 0.91, 1.14]),
       face([headBase, bill, corner], [0.7, 1.1, 0.91]),
       face([belly, nape, back], [0.92, 1, 0.72]),
-      face([belly, back, tail, n <= 10 ? lower : rear], [0.99, 0.8, 1.11, 0.9]),
-      ...(n <= 10
-        ? []
-        : [
-            face([belly, p([0.26, 0.02], 0.85), p([-0.07, -1.02], 1.15)], [0.94, 1.15, 0.95]),
-            face([p([0.26, 0.02], 0.85), rear, tail], [1, 0.8, 1.19]),
-            face([p([0.26, 0.02], 0.85), p([-0.07, -1.02], 1.15), rear], [0.74, 1.04, 0.9], true),
-          ]),
     ]
+    if (n <= 10) layers.push(face([belly, back, tail, lower], [0.99, 0.8, 1.11, 0.9]))
+    else {
+      const wing = p([0.26, -0.01], 0.19),
+        bottom = p([-0.07, -1.02], 1.06)
+      layers.push(
+        face([belly, back, wing], [0.94, 0.87, 0.94]),
+        face([back, tail, wing], [0.85, 1.06, 0.9]),
+        face([wing, tail, rear], [1, 1.16, 0.84]),
+        face([belly, wing, bottom], [0.94, 1.13, 0.95]),
+        face([wing, bottom, rear], [0.78, 1.04, 0.94], true),
+      )
+    }
+    return layers
   })
 }
 save(
@@ -505,29 +512,7 @@ save(
     step(
       'Fold the long point behind',
       'Match the narrow tip to the opposite corner behind the kite. Turn the model over and point the folded triangle to the right.',
-      [
-        flat(
-          0,
-          [
-            [-1.25, 0.82],
-            [-0.25, 1.22],
-            [1.68, 0],
-            [-0.25, -1.22],
-            [-1.25, -0.82],
-          ],
-          [0.87, 1, 1.07, 0.95, 1],
-        ),
-        ...sides.map((s) =>
-          face(
-            [
-              [-1.25, 0.82 * s, 0],
-              [1.68, 0, 0.05],
-              [-1.25, 0.015 * s, 0.09],
-            ],
-            [1, 1, 0.82],
-          ),
-        ),
-      ],
+      duckBase(3),
       [10, 17],
     ),
     step(
@@ -586,36 +571,28 @@ save(
 )
 
 function fishBase(n) {
+  const leftPoint = n <= 5 ? [-2, 0, 0] : [0, 0, 0]
+  const point = [2, 0, 0]
   return sides.flatMap((s) => {
-    const edge = [0.02, 0.836 * s, 0],
-      valley = [0.828, 1.172 * s, 0]
-    const point = [2, 0, 0],
-      hinge = [0.828, 0.015 * s, 0.075]
-    const corner = n === 4 ? [0.6, 0.15 * s, 0.46] : [0.828, 0.025 * s, 0.075]
+    const edge = [0.02, 0.836 * s, 0]
     const moving = n === 4 || (n === 5 && s < 0)
-    const reverse = n > 3 && !moving
-    const leftPoint = n <= 5 ? [-2, 0, 0] : [0, 0, 0]
+    const reversed = n > 3 && !moving
+    const valley = reversed ? [0.67, 0.032 * s, 0.028] : [0.828, 1.172 * s, 0]
+    const hinge = [0.828, 0.015 * s, 0.075]
+    const raised = moving ? [0.75, 0.05 * s, 0.62] : [0.81, 0.04 * s, 0.083]
+    const flap = [1.97, 0.007 * s, 0.035]
+    // Unfold the pocket around its common pivot without opening a hole
+    // between the lower kite flap and the raised short edge.
     const layers = [
-      face([leftPoint, edge, hinge], [1.04, 0.99, 0.83]),
-      face([edge, point, hinge], [0.99, 1, 0.84]),
-      ...(n < 6
-        ? [face([leftPoint, point, edge], [1, 0.94, 0.81], true)]
-        : [
-            face([edge, [2, 0, -0.13], leftPoint], [0.92, 1.07, 0.77]),
-            face([edge, point, [2, 0, -0.13]], [0.92, 0.89, 0.8]),
-          ]),
+      face([leftPoint, point, edge], [1, 0.94, 0.81], n < 6),
+      face([edge, point, valley], [0.96, 1, 1.08], !reversed),
+      face([edge, valley, raised], [0.86, 0.98, 1.12]),
+      face([edge, raised, hinge], [1, 1.08, 0.79]),
+      face([edge, hinge, leftPoint], [0.99, 0.83, 1.04]),
+      face([hinge, raised, flap], [0.78, 1.15, 0.89]),
     ]
-    if (!reverse) {
-      layers.push(
-        face([point, edge, valley], [0.96, 1, 1.08], true),
-        face([edge, valley, moving ? [0.75, 0.05 * s, 0.62] : corner], [0.86, 0.98, 1.12]),
-      )
-    }
-    if (moving)
-      layers.push(
-        face([point, [1.12, 0.54 * s, 0.29], [0.75, 0.05 * s, 0.62], hinge], [0.79, 1.03, 1.15, 0.78]),
-      )
-    if (reverse) layers.push(face([edge, point, [0.67, 0.02 * s, 0.024]], [0.8, 0.78, 0.93], true))
+    if (moving) layers.push(face([flap, raised, [1.12, 0.54 * s, 0.29]], [0.79, 1.15, 1.03]))
+    if (n === 6) layers.push(face([point, valley, [2, 0.012 * s, -0.13]], [0.87, 0.8, 1.06]))
     return layers
   })
 }
@@ -626,18 +603,18 @@ function fishBody(n) {
     const top = p([0, 1.65], 0),
       lower = p([0, 0], 0.6),
       bottomCorner = p([0.94, 0])
-    const nose = p([0, 0.49], 0.3),
-      peak = p([1.22, 1.15], 0.05)
+    const nose = p([0, 0.49], n >= 15 ? 0 : 0.3),
+      peak = p([1.22, 1.15], 0)
     const seam = p([1.58, 1]),
       base = p([1.58, 0])
     const reversed = n === 16 || (n >= 17 && s < 0)
     const tail = p(reversed ? [3.52, 0.78] : [4, 0], 0)
-    const fold = p([3.55, 0.19], 0.08)
+    const fold = p([3.55, 0.19], 0)
     const topLeft = n === 14 && s > 0 ? p([-0.12, 0.97], 6) : top
     const layers = [
       face([nose, peak, seam, base], [0.94, 1.08, 0.98, 0.82]),
       face([nose, base, bottomCorner], [0.92, 0.8, 1.03]),
-      face([seam, p([3.55, 0.19], 0.06), p([3.11, 0], 0.4), base], [0.87, 1.13, 0.94, 0.98]),
+      face([seam, fold, p([3.11, 0], 0.4), base], [0.87, 1.13, 0.94, 0.98]),
       face([fold, p([3.11, 0], 0.4), tail], [0.83, 0.94, 1.05]),
       face([peak, fold, seam], [0.88, 1.06, 0.94]),
     ]
@@ -655,8 +632,8 @@ function fishBody(n) {
       if ((n === 8 || n === 9) && s > 0) {
         layers.push(face([nose, peak, p([1.19, 0.025], 2)], [1.04, 0.96, 0.84], true))
       } else layers.push(face([nose, topLeft, peak], [0.8, 1.11, 0.98]))
-    } else {
-      const lock = n === 13 || n === 14 ? [1.2, 0.14] : [0.34, 0.44]
+    } else if (n < 15) {
+      const lock = [1.2, 0.14]
       layers.push(face([nose, peak, p(lock, 0.1)], [0.96, 0.86, 0.87]))
     }
     if (n === 14 && s > 0)
@@ -664,7 +641,11 @@ function fishBody(n) {
         face([topLeft, p([1.21, 0.41], 5), p([1.2, 0.01], 5), nose], [1.06, 0.91, 0.77, 0.95], true),
       )
     if (n >= 17) {
-      layers.push(face([bottomCorner, p([1.54, 0.84], 1.85), p([1, 0.48], 2.1)], [0.97, 1, 0.84], true))
+      const fin = p([1.54, 0.84], 1.85)
+      layers.push(
+        face([bottomCorner, base, fin], [0.94, 0.88, 0.95]),
+        face([bottomCorner, fin, p([1, 0.48], 2.1)], [0.97, 1, 0.84], true),
+      )
     }
     return layers
   })
@@ -673,7 +654,7 @@ const fishSteps = [
   step(
     'Find the center',
     'Start white side up with a point facing you. Bring bottom to top and open the sheet.',
-    [flat(0, diamond, [1.1, 1, 0.97, 1], true), flat(-0.012, diamond, [1, 0.94, 1, 1.08])],
+    [flat(0, diamond, [1.1, 1, 0.97, 1], 'front')],
     [-10, 14],
     [plane(0, left, right)],
   ),
@@ -806,7 +787,7 @@ function swanFlat(n) {
       [1.05, 0.95, 0.87],
     ),
   ]
-  if (n === 3) return [...layers, flat(0.002, [L, [1, -1], R], [0.84, 0.96, 1], true)]
+  if (n === 3) return [...layers, flat(0, [L, [1, -1], R], [0.84, 0.96, 1], true)]
   const apex = n === 4 ? [-0.17, 0.17] : n === 5 ? [0.415, -0.415] : [0.71, -0.71]
   if (n === 4)
     return [
@@ -852,35 +833,29 @@ function swan(n) {
     const p = ([x, y], w = 1) => [x, y, w * s * gap]
     const tail = p(n === 7 ? [1.2, -0.43] : [1.83, 0.46], 0)
     const root = p([0.32, -0.58], 1)
-    const shoulder = p([1.14, 0.02], 0.62),
-      top = p([1.2, 0.91], 0.24)
+    const top = [1.2, 0.91, 0]
     const heel = p([1.21, -0.42], 0.8)
-    const breast = p(n <= 11 ? [-1.1, -0.29] : [-1.06, -0.52], 0.76)
-    const front = p(n <= 14 ? [-1.1, 0.93] : [-1.16, 0.45], 0.23)
-    const point = p([-3.84, 0.93], 0.01)
+    const breast = p([-1.06, -0.52], 0.76)
+    const front = n <= 14 ? [-1.1, 0.93, 0] : [-1.16, 0.45, 0]
+    const point = [-3.84, 0.93, 0]
+    // Both sides hinge along the whole back, from neck to tail.
+    const back = [face([root, top, heel], [0.91, 1.09, 0.96]), face([top, tail, heel], [0.87, 1.15, 0.89])]
+    if (n <= 11) {
+      const layers = [...back, face([point, top, root], [1, 0.92, 0.88])]
+      if (n >= 9) {
+        const edge = p([0.35, 0.55], 1.65)
+        layers.push(
+          face([point, edge, root], [1.09, 1.06, 0.93]),
+          face([root, edge, p([1.16, 0.83], 1.26)], [0.74, 0.86, 1.13]),
+        )
+      }
+      return layers
+    }
     const body = [
-      face([root, shoulder, heel], [1.04, 0.83, 0.95]),
-      face([root, top, shoulder], [0.83, 1.16, 0.99]),
-      face([top, tail, heel], [0.87, 1.15, 0.89]),
-      face([top, heel, shoulder], [0.9, 0.85, 0.91]),
+      ...back,
       face([front, root, breast], [1.05, 0.95, 0.88]),
-      face([front, shoulder, root], [0.96, 0.92, 1.04]),
-      face([front, top, shoulder], [0.98, 0.8, 0.84]),
+      face([front, top, root], [0.98, 0.8, 0.84]),
     ]
-    if (n === 7 || n === 8)
-      return [
-        face([point, top, root], [1, 0.92, 0.88]),
-        face([root, top, heel], [0.84, 0.93, 1.02]),
-        face([shoulder, tail, top], [0.91, 1.07, 0.88]),
-      ]
-    if (n <= 11)
-      return [
-        face([point, top, heel], [1, 0.95, 0.82]),
-        face([shoulder, tail, top], [0.85, 1.08, 0.9]),
-        face([point, root, heel], [1, 0.84, 0.97]),
-        face([point, p([0.35, 0.55], 1.65), root], [1.09, 1.06, 0.93]),
-        face([root, p([0.35, 0.55], 1.65), top], [0.74, 0.86, 1.13]),
-      ]
     if (n <= 14) {
       const tip = p(n === 12 ? [-2.7, 2.22] : n === 13 ? [-1.62, 3.67] : [-3.42, 2.63], 0)
       const elbow = p(n === 13 ? [-1.53, -0.08] : [-1.78, 0.02], 1.4)
@@ -888,7 +863,6 @@ function swan(n) {
         ...body,
         face([elbow, front, tip], [1, 0.89, 1.07]),
         face([elbow, breast, front], [0.93, 0.87, 0.74]),
-        face([breast, root, front], [0.79, 0.85, 1.14]),
       ]
     }
     if (n <= 19) {
@@ -916,31 +890,37 @@ function swan(n) {
       }
       return [...body, ...layers]
     }
+    const knee = p([-1.04, 0.1], 0.6)
     const bend = p([0.01, 1.08], 0.23),
-      throat = p([-0.12, 1.45], 0.08)
-    const crown = p(n === 20 ? [-0.07, 2.51] : [-0.64, 1.98], 0.08)
-    const beak = p(n === 20 ? [-0.26, 2.85] : [-1.62, 1.53], 0)
-    const bridge = p(n === 20 ? [-0.48, 2.11] : [-0.94, 1.98], 0.13)
+      throat = [-0.12, 1.45, 0]
+    const crown = n === 20 ? [-0.07, 2.51, 0] : [-0.64, 1.98, 0]
+    const beak = n === 20 ? [-0.26, 2.85, 0] : [-1.62, 1.53, 0]
+    const bridge = n === 20 ? [-0.48, 2.11, 0] : [-0.94, 1.98, 0]
     const chin = p(n === 20 ? [-0.28, 1.7] : [-0.79, 1.75], 0.36)
     const neck = [
+      face([breast, front, knee], [0.84, 1.05, 0.89]),
+      face([front, knee, bend], [1.1, 0.89, 0.82]),
       face([front, bend, throat], [0.81, 1, 0.91]),
-      face([front, p([-1.04, 0.1], 0.6), bend], [1.1, 0.89, 0.82]),
       face([bend, throat, crown, chin], [0.89, 1, 1.07, 0.77]),
       face([chin, bridge, crown], [0.92, 1.1, 0.87]),
-      face([bridge, beak, chin], [0.98, 1.15, 0.78]),
-      face([p([-1.35, 1.71], 0.19), beak, p([-1.33, 1.58], 0.19)], [0.7, 0.8, 0.74], true),
     ]
-    if (n === 20) return [...body, ...neck.slice(0, -1)]
+    if (n === 20) return [...body, ...neck, face([bridge, beak, chin], [0.98, 1.15, 0.78])]
+    const upper = [-1.35, 1.71, 0],
+      lower = p([-1.33, 1.58], 0.19)
+    neck.push(
+      face([chin, bridge, upper, lower], [0.78, 0.98, 1.15, 0.93]),
+      face([upper, beak, lower], [0.7, 0.8, 0.74], true),
+    )
     const wingTip = p(n === 21 ? [1.25, -0.13] : n === 22 ? [1.35, -0.93] : [1.87, 0.28], fan ? 2.9 : 1.65)
     const mid = p(fan ? [1.5, 0.74] : [1.15, 0.35], fan ? 1.78 : 1.28)
     const wingRoot = p([-0.63, 0.03], 0.8)
     const wings = [
-      face([wingRoot, top, mid], [0.78, 1.09, 0.94]),
+      face([wingRoot, p([1.2, 0.91], 0.69), mid], [0.78, 1.09, 0.94]),
       face([wingRoot, mid, wingTip], [1.07, 1.14, 0.87]),
       face([root, wingTip, wingRoot], [0.89, 1.04, 0.69]),
       face([root, heel, wingTip], [0.83, 0.81, 1.08]),
     ]
-    return [...body.slice(0, 5), ...neck, ...wings]
+    return [...body, ...neck, ...wings]
   })
 }
 const swanSteps = [

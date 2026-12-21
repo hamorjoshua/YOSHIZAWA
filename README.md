@@ -49,7 +49,7 @@ Prepare a separate 3D snapshot for each diagram from the provided photos or PDF.
 
 - Use the filename stem as the stable `id`. Add `title`, `difficulty`, `paper`, hex `color`, and `steps`. For a Lang model add `source.page` with the first one-based PDF page.
 - Each step has a short `title`, `description`, `view` (yaw and pitch in degrees) and `faces`. Coordinates are right, up and toward the viewer. Scale is arbitrary. The viewer fits the initial projection.
-- Give each face an ordered list of 3D `points`. Use convex polygons or split complex shapes into triangles. Separate overlapping layers. Optional `light` holds one brightness multiplier per point, and `white` shows the reverse paper color. Optional step `creases` is an array of pairs of 3D points.
+- Give each face an ordered list of 3D `points`. Use convex polygons or split complex shapes into triangles. Reuse both endpoints of each shared fold exactly. Only separate the free edges of layers. The continuity test checks that triangles form one connected sheet without holes or detached flaps. Optional `light` holds one brightness multiplier per point, and `white: true` shows the reverse paper color. Use `white: "front"` for a single two-tone panel with clockwise points as seen from the white side. Optional step `creases` is an array of pairs of 3D points.
 - A book step may override `page`. Set `diagram` to the center x, center y and width in a 762 × 1050 reference image. Check both the thumbnail and the expanded original scan.
 - Run the tests and inspect the meshes from both sides before publishing. The software depth buffer works without WebGL. PDF.js loads only when the book is opened.
 
