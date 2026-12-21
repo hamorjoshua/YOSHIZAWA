@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { buildGuide } from '../src/folds/index.js'
 import { prepare, orbit, draw } from '../src/render.js'
 import { scaleAt } from '../src/gestures.js'
 
-const read = (name) => JSON.parse(readFileSync('guides/' + name, 'utf8'))
+const read = (name) => buildGuide(JSON.parse(readFileSync('guides/' + name, 'utf8')))
 for (const file of readdirSync('guides').filter((name) => name.endsWith('.json'))) {
   test(file + ' has complete, renderable steps', () => {
     const guide = read(file)

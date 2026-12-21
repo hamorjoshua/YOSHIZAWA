@@ -23,9 +23,9 @@ import {
   RotateCw,
 } from 'lucide'
 import { playback } from './playback.js'
-import { createFold } from './folds/index.js'
+import { createFold, buildGuide } from './folds/index.js'
 import { frameFold } from './folds/frame.js'
-import { prepare, draw, orbit, angles, compose } from './render.js'
+import { prepare, draw, orbit, angles } from './render.js'
 import { gestures, scaleAt } from './gestures.js'
 import { setupBook } from './reader.js'
 
@@ -70,7 +70,7 @@ $('help').onclick = () => $('support').showModal()
 
 const guides = []
 const paths = import.meta.glob('../guides/*.json', { eager: true, import: 'default' })
-for (const data of Object.values(paths)) guides.push(data)
+for (const data of Object.values(paths)) guides.push(buildGuide(data))
 guides.sort((a, b) => (a.source?.page ?? 0) - (b.source?.page ?? 0))
 const current = () => guide.steps[index]
 let guide,
@@ -80,23 +80,12 @@ let guide,
   settle,
   preview = false
 const canvas = $('paper')
-let fold,
-  pose,
-  framing,
-  fixedView,
-  turn = 0
+let fold, pose, framing, fixedView
 const player = playback(seek, icon(Play), icon(Pause))
-const flips = (step) => Math.round(step.view[0] / 180) * 180
 function seek(t, moving) {
   pose = fold(t)
   Object.assign(camera, framing(t))
-  // A few instructions explicitly turn the paper over. Keep that part
-  // of the model's motion even when the viewer chose a fixed angle.
-  const from = flips(guide.steps[Math.max(0, index - 1)])
-  const angle = from + (flips(current()) - from) * t
   if (!fixedView) camera.matrix = angles(...pose.view)
-  else if (turn !== angle) camera.matrix = compose(camera.matrix, angles(angle - turn, 0))
-  turn = angle
   if (player.playing) {
     cancelAnimationFrame(frame)
     clearTimeout(settle)
@@ -177,7 +166,7 @@ function jump(n, immediate = false, advance = false) {
     fixedView = false
     label('Free view')
   }
-  player.load(!!animation, advance, step.creases?.length > 1 ? 4700 : 3200)
+  player.load(!!animation, advance, Math.max(3000, (step.duration ?? 1) * 2100))
 }
 function next() {
   if (index < guide.steps.length - 1) jump(index + 1, false, true)

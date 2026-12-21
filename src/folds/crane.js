@@ -1,168 +1,133 @@
-import {
-  X,
-  Y,
-  Z,
-  O,
-  crease,
-  motion,
-  mix,
-  phase,
-  reverse,
-  sequence,
-  spin,
-  transform,
-  vertices,
-} from './paper.js'
+import { Paper, O, rotation, horizontal, vertical, side, rad } from './paper.js'
+const w = 0.5,
+  d = 1 - Math.SQRT1_2
+const bottom = [0, -1]
+const signs = [-1, 1]
 
-function topFold(from, to) {
-  const fold = motion(from, to, { 3: 0, 14: 9, 16: 11 })
-  return fold.arc([3, 14, 16], [0, 0.293, 0.1], X, 165)
+// Eight 45° sectors share the center of the square. Keep the two
+// outer diamonds flat while the other two corners tuck between them.
+function collapse([x, y], t) {
+  const alpha = (Math.PI * (1 - t)) / 2
+  const c = Math.cos(alpha),
+    s = Math.sin(alpha)
+  const cosBeta = (2 * c) / (1 + c * c),
+    sinBeta = (s * s) / (1 + c * c)
+  const u = Math.min(Math.abs(x), Math.abs(y))
+  const px = Math.sign(x) * (u + (Math.abs(x) - u) * sinBeta)
+  const py = -Math.abs(y) * c - (Math.abs(x) - u) * cosBeta
+  const pz = -y * s
+  return [px, py * c - pz * s, py * s + pz * c]
 }
 
-export function crane(steps, n) {
-  const from = steps[n - 2],
-    to = steps[n - 1]
-  switch (n) {
-    case 1:
-      return sequence(...to.creases.map((line) => crease(to, line)))
-    case 2: {
-      const halves = sequence(
-        ...to.creases.map((line) =>
-          crease(
-            from,
-            line.map(([x, y]) => [x, y, 0]),
-          ),
-        ),
-      )
-      return (t) =>
-        t < 0.92 ? halves(t / 0.92) : transform(to, ([x, y, z]) => [x, y, z * phase(t, 0.92, 1)])
-    }
-    case 3: {
-      // The four corners descend around the original center. The two side
-      // points go between the outer layers as the square collapses.
-      const flat = spin(from, 45)
-      const fold = motion(flat, to, [2, 5, 4, 8, 7, 6, 1, 0, 3])
-      const apex = fold.end[0]
-      fold
-        .arc([3], O, X, -148, 0, 1, apex)
-        .arc([2], O, Z, 86, 0, 1, apex)
-        .arc([5], O, Z, -86, 0, 1, apex)
-        .arc([1, 4], O, X, -102, 0, 1, apex)
-        .arc([6, 7, 8], O, X, -24, 0, 1, apex)
-      return (t) => spin(fold(t), -45 * (1 - t))
-    }
-    case 4: {
-      const old = vertices(from)
-      const fold = motion(from, to, {
-        1: 1,
-        3: 3,
-        4: 4,
-        6: mix(old[0], old[6], 0.707),
-        7: mix(old[0], old[7], 0.3535),
-        8: 7,
-        9: 6,
-        10: mix(old[0], old[8], 0.707),
-        11: 8,
-      })
-      return fold
-        .arc([9], [0, -1, 0.88], [-0.707, 1.293, -0.34], 172, 0.15, 0.83, [0, -1, 0.09])
-        .arc([11], [0, -1, 0.88], [0.707, 1.293, -0.34], -172, 0.29, 1, [0, -1, 0.09])
-    }
-    case 5:
-      return topFold(from, to)
-    case 6: {
-      const open = reverse(topFold(steps[3], from))
-      const lift = motion(steps[3], to, [6, 0, [0, 0.293, -0.06], 1, 3, 2, 10, 4, 5, 7, 6, 8, 2, 10, 5])
-      lift.arc([11], [0, 0.293, 0.115], X, -59, 0, 1, [0, 0.15, 0.14])
-      return (t) => (t < 0.3 ? open(t / 0.3) : lift(phase(t, 0.3)))
-    }
-    case 7: {
-      const fold = motion(from, to, { 4: 4, 11: 11 })
-      return fold.arc([11], fold.start[9], X, -119, 0, 0.53).arc([4], fold.start[2], X, 172, 0.45, 1)
-    }
-    case 8: {
-      const v = vertices(from)
-      const fold = motion(from, to, {
-        3: 3,
-        5: mix(v[0], v[5], 0.53),
-        8: 7,
-        9: mix(v[6], v[8], 0.53),
-        12: 10,
-        14: mix(v[0], v[12], 0.53),
-        16: 13,
-        17: mix(v[6], v[14], 0.53),
-      })
-      return fold
-        .arc([12], [-0.585, 0.15, 0.22], Y, 157, 0, 0.55)
-        .arc([16], [0.585, 0.15, 0.22], Y, -157, 0, 0.55)
-        .arc([3], [-0.585, 0.15, -0.22], Y, -157, 0.45, 1)
-        .arc([8], [0.585, 0.15, -0.22], Y, 157, 0.45, 1)
-    }
-    case 9: {
-      // The feet of the bird base become the two tips, while the folded
-      // wings stay vertical. Spread the left and right points separately.
-      const fold = motion(from, to, [
-        [-0.025, 0.15, 0],
-        [-0.035, -1.82, 0],
-        5,
-        [-0.62, -0.32, -0.07],
-        0,
-        1,
-        2,
-        7,
-        [0.025, 0.15, 0],
-        9,
-        [0.035, -1.82, 0],
-        [-0.02, -0.93, -0.04],
-        [0.02, -0.93, -0.04],
-        [0, 0.15, -0.19],
-        [-0.39, 0.15, -0.17],
-        [0.39, 0.15, -0.17],
-        3,
-        8,
-        4,
-        14,
-        [-0.62, -0.32, 0.07],
-        0,
-        11,
-        7,
-        17,
-        [-0.02, -0.93, 0.04],
-        [0.02, -0.93, 0.04],
-        [0, 0.15, 0.19],
-        [-0.39, 0.15, 0.17],
-        [0.39, 0.15, 0.17],
-        12,
-        16,
-        13,
-      ])
-      return fold
-        .arc([1, 2, 19], fold.start[0], Z, -144, 0, 0.67, fold.end[0])
-        .arc([9, 10, 24], fold.start[8], Z, 111, 0.33, 1, fold.end[8])
-    }
-    case 10: {
-      const v = vertices(from)
-      const fold = motion(from, to, {
-        1: mix(v[0], v[1], 0.7),
-        2: 2,
-        4: 1,
-        5: mix(v[2], v[1], 0.6),
-        21: 19,
-        23: mix(v[19], v[1], 0.6),
-      })
-      return fold.arc([4, 5, 23], fold.start[1], Z, 93, 0, 1, fold.end[1])
-    }
-    case 11: {
-      const fold = motion(from, to, { 15: 15, 18: 18, 19: 19, 20: 20, 30: 30, 33: 33, 34: 34, 35: 35 })
-      return fold
-        .arc([18, 19, 20], [0, 0.09, -0.29], X, -80)
-        .arc([33, 34, 35], [0, 0.09, 0.29], X, 80)
-        .arc([15], [0, 0.09, -0.29], X, -55)
-        .arc([30], [0, 0.09, 0.29], X, 55)
-    }
-    case 12:
-      return motion(from, to, { 7: 7, 8: 8, 20: 20, 26: 26, 35: 35 })
-        .arc([20], [0, 0.09, -0.29], X, -6)
-        .arc([35], [0, 0.09, 0.29], X, 6)
+const cheek = (s) => [s * d, -d]
+const outer = (s, c) => side(bottom, cheek(s), c) * s < 0
+// Petal fold. B is the open corner, P the end of the horizontal
+// crease. The two triangles on either side of PR share R. Solve for
+// R by keeping its distances to P and both copies of B constant.
+function petal(s, front, face) {
+  const P = cheek(s),
+    R = [w * s, -w],
+    B = bottom
+  const det = side(P, R, B),
+    k = (1 - d) / d
+  return (p, t) => {
+    const a = side(P, p, B) / det,
+      b = side(P, R, p) / det
+    const c = Math.cos((t * Math.PI) / 2),
+      h = Math.sin((t * Math.PI) / 2)
+    const r = (2 * d * k * c) / (1 + k * k * c * c)
+    const y = -r * c,
+      x = s * (-d - k * y),
+      z = face * r * h
+    const angle = front ? Math.PI * t : 0
+    return [
+      P[0] + a * x - b * s * d,
+      P[1] + a * y - b * (1 - d) * Math.cos(angle),
+      a * z + b * (1 - d) * face * Math.sin(angle),
+    ]
   }
+}
+function lift(p, face) {
+  const near = (q) => q.face === face
+  for (const s of signs) p.divide(bottom, cheek(s), near)
+  p.divide(...horizontal(-d), (q) => near(q) && q.outside)
+  const hinge = rotation(...horizontal(-d), -180 * face)
+  p.move((q, c) => {
+    if (!near(q)) return
+    const s = Math.sign(c[0])
+    if (q.outside && c[1] < -d) q.wing = true
+    if (outer(s, c)) return petal(s, q.outside, face)
+    if (q.outside && c[1] < -d) return hinge
+  }, 1.5)
+}
+export function crane() {
+  const p = new Paper()
+  const view = [-14, 16]
+  p.mark(...horizontal(0), [0, 1])
+  p.mark(...vertical(0), [1, 0])
+  p.step(view, [
+    [
+      [-1, 0],
+      [1, 0],
+    ],
+    [
+      [0, -1],
+      [0, 1],
+    ],
+  ])
+  p.mark(O, [1, 1], [0, 1], -170)
+  p.mark(O, [-1, 1], [0, 1], -170)
+  p.step(view, [
+    [
+      [-0.5, -0.5],
+      [0.5, 0.5],
+    ],
+    [
+      [-0.5, 0.5],
+      [0.5, -0.5],
+    ],
+  ])
+  p.tag('outside', ([x, y]) => Math.abs(y) > Math.abs(x))
+  p.move(
+    (q, [, y]) => {
+      q.face = y < 0 ? 1 : -1
+      return collapse
+    },
+    1.7,
+    (ps) => ps.sort((a, b) => a.face * (a.outside ? 2 : 1) - b.face * (b.outside ? 2 : 1)),
+  )
+  p.step([-15, 21])
+  for (const s of signs) p.fold(bottom, cheek(s), [s, -w], 180, (q) => q.face === 1, 0.85, 'flap' + s)
+  p.step([-14, 14])
+  p.mark(...horizontal(-d), O, 171)
+  for (const s of signs) p.fold(bottom, cheek(s), O, 180, (q) => q['flap' + s], 0.42)
+  p.step(view, [[cheek(-1), cheek(1)]])
+  lift(p, 1)
+  p.step([-21, 21])
+  lift(p, -1)
+  p.step(view)
+  for (const face of signs)
+    for (const s of signs)
+      p.fold(bottom, [s * Math.tan(11.25 * rad), 0], cheek(s), 180, (q) => q.face === face, 0.7)
+  p.step([-15, 14])
+  // The two tips touch in space but belong to opposite corners of
+  // the sheet. Their material labels keep the neighboring leg still.
+  p.tag('left', ([x]) => x < 0)
+  const pivot = [0, -0.345]
+  for (const s of signs) {
+    const tip = (q) => !q.outside && !!q.left === s < 0
+    p.fold(pivot, [s, pivot[1] - (s < 0 ? 0.29 : 0.435)], bottom, 180, tip, 1, s < 0 ? 'neck' : 'tail')
+  }
+  p.step([-18, 18])
+  const beak = [-0.25, 0.05]
+  p.fold(beak, [-0.5, 0.138], [-0.35, 0.21], -180, (q) => q.neck)
+  p.step([-20, 14])
+  const line = horizontal(-0.208)
+  p.divide(...line, (q) => q.wing)
+  p.tag('spread', ([x, y], q) => q.wing && y > -0.208)
+  p.move((q) => (q.spread ? rotation(...line, 78 * q.face) : null))
+  p.step([-34, 31])
+  p.move((q) => (q.spread ? rotation(...line, 13 * q.face) : null))
+  p.step([-31, 25])
+  return p
 }

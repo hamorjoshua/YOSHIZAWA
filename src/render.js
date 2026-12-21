@@ -80,26 +80,43 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
   }
   let raster = rasters.get(canvas)
   if (raster?.image.width !== W || raster.image.height !== H) {
-    raster = { image: ctx.createImageData(W, H), depth: new Float32Array(W * H) }
+    raster = {
+      image: ctx.createImageData(W, H),
+      depth: new Float32Array(W * H),
+      layer: new Int16Array(W * H),
+    }
     rasters.set(canvas, raster)
   }
-  const { image, depth } = raster
+  const { image, depth, layer } = raster
   const data = image.data
   data.fill(0)
   depth.fill(-Infinity)
   const ink = rgb(color),
     ivory = [248, 244, 231]
-  for (const { points, light, white } of step.faces) {
-    const projected = points.map(project)
+  const pixels = step.vertices?.map(project)
+  const surfaces = step.faces.map((face) => {
+    const projected = pixels ? face.indices.map((i) => pixels[i]) : face.points.map(project)
     // A two-tone sheet has one surface; pick the visible side by winding.
-    const [first, second, third] = projected
+    // Collinear edge vertices are normal where another crease ends.
     const front =
-      (second[0] - first[0]) * (third[1] - first[1]) > (second[1] - first[1]) * (third[0] - first[0])
+      projected.reduce((sum, [x, y], i) => {
+        const [u, v] = projected[(i + 1) % projected.length]
+        return sum + x * v - y * u
+      }, 0) > 0
+    const rank = face.rank ?? 0
+    return { face, projected, front, priority: front ? -rank : rank }
+  })
+  // Test the outermost layers first. Most hidden pixels then need no
+  // shading, even on a many-layer fold magnified to fill the screen.
+  surfaces.sort((a, b) => b.priority - a.priority)
+  for (const { face, projected, front, priority } of surfaces) {
+    const { points, light, white, reverseColor, edges } = face
     const isWhite = white === 'front' ? front : white === 'back' ? !front : white
-    const [r, g, bl] = isWhite ? ivory : ink
+    const [r, g, bl] = isWhite ? (reverseColor ? rgb(reverseColor) : ivory) : ink
     // Cover subpixel paper edges even when just one panel is edge-on.
     // Leave depth untouched so every solid face takes priority over this line.
     for (let j = 0; j < projected.length; j++) {
+      if (edges && edges[j] < 0.001) continue
       const [x, y] = projected[j],
         [x1, y1] = projected[(j + 1) % projected.length]
       const dx = x1 - x,
@@ -137,33 +154,65 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
       const edge1 = Math.abs(det) / Math.hypot(vx, vy),
         edge2 = Math.abs(det) / Math.hypot(ux, uy)
       const edge3 = Math.abs(det) / Math.hypot(vx - ux, vy - uy)
-      for (let y = top; y <= bottom; y++)
-        for (let x = left; x <= right; x++) {
-          const u = ((x - a[0]) * vy - (y - a[1]) * vx) / det
-          const v = (ux * (y - a[1]) - uy * (x - a[0])) / det
+      const crease1 = i === points.length - 2 ? (edges?.at(-1) ?? 1) : 0
+      const crease2 = i === 1 ? (edges?.[0] ?? 1) : 0
+      const crease3 = edges?.[i] ?? 1
+      // Intersect each scan line with the three half-planes once.
+      // Narrow folds often occupy a small fraction of their bounds.
+      const du = vy / det,
+        dv = -uy / det,
+        ds = -du - dv
+      for (let y = top; y <= bottom; y++) {
+        const u0 = ((left - a[0]) * vy - (y - a[1]) * vx) / det
+        const v0 = (ux * (y - a[1]) - uy * (left - a[0])) / det
+        const s0 = 1 - u0 - v0
+        let lo = 0,
+          hi = right - left
+        if (du > 0) lo = Math.max(lo, (-0.00002 - u0) / du)
+        if (dv > 0) lo = Math.max(lo, (-0.00002 - v0) / dv)
+        if (ds > 0) lo = Math.max(lo, (-0.00002 - s0) / ds)
+        if (du < 0) hi = Math.min(hi, (-0.00002 - u0) / du)
+        if (dv < 0) hi = Math.min(hi, (-0.00002 - v0) / dv)
+        if (ds < 0) hi = Math.min(hi, (-0.00002 - s0) / ds)
+        if ((du === 0 && u0 < -0.00002) || (dv === 0 && v0 < -0.00002) || (ds === 0 && s0 < -0.00002))
+          continue
+        for (let x = left + Math.ceil(lo); x <= left + hi; x++) {
+          const u = u0 + (x - left) * du
+          const v = v0 + (x - left) * dv
           const s = 1 - u - v
-          if (u < -0.00002 || v < -0.00002 || s < -0.00002) continue
           const z = a[2] + uz * u + vz * v,
             k = y * W + x
-          if (z < depth[k] - 0.0001) continue
+          // Coplanar stacks have zero thickness. Resolve numerical ties
+          // using the folded order, reversed when seen from behind.
+          const gap = z - depth[k]
+          if (gap < -0.0005 || (gap <= 0.0005 && priority < layer[k])) continue
+          layer[k] = priority
           depth[k] = z
           const lightness = intensity * (l0 * s + l1 * u + l2 * v)
-          const edge = Math.min(
-            i === points.length - 2 ? u * edge1 : 100,
-            i === 1 ? v * edge2 : 100,
-            s * edge3,
-          )
+          const d1 = crease1 > 0.001 ? u * edge1 : 100
+          const d2 = crease2 > 0.001 ? v * edge2 : 100
+          const d3 = crease3 > 0.001 ? s * edge3 : 100
+          const edge = Math.min(d1, d2, d3)
+          const strength = edge === d1 ? crease1 : edge === d2 ? crease2 : crease3
           // Cellulose grain is fixed to the pixel lattice, without flicker.
           let noise = Math.imul(x, 374761393) + Math.imul(y, 668265263)
           noise = Math.imul(noise ^ (noise >>> 13), 1274126177)
           const grain = (noise >> 24) * 0.063
           const sheen =
-            grain + Math.max(0, lightness - 1) * 125 + (edge < ratio * 0.52 ? (isWhite ? -38 : 28) : 0)
+            grain +
+            Math.max(0, lightness - 1) * 125 +
+            strength *
+              (edge < ratio * 0.58
+                ? isWhite
+                  ? -48
+                  : 34
+                : -Math.max(0, 1 - edge / (ratio * 7)) * (isWhite ? 17 : 21))
           data[k * 4] = r * lightness + sheen
           data[k * 4 + 1] = g * lightness * (isWhite ? 1 : lightness) + sheen
           data[k * 4 + 2] = bl * lightness + sheen
           data[k * 4 + 3] = 255
         }
+      }
     }
   }
   ctx.putImageData(image, 0, 0)

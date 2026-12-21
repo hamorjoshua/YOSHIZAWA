@@ -16,7 +16,9 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Fish | 9–10 | 18 |
 | Swan | 11–12 | 23 |
 
-The snapshots and fold paths are hand-modeled teaching aids. Layer spacing, hidden surfaces and fold angles are approximate. Some steps change the number and spacing of visible panels, so the paths allow some stretching, especially in complex reverses. Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 33 models currently have page views only.
+Each guide starts from a flat square. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. The model assumes zero thickness. Some reverse folds and pockets use simplified hinge sequences, and there is no collision or paper stiffness simulation.
+
+Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 33 models currently have page views only.
 
 ## Run
 
@@ -47,13 +49,9 @@ Keep this build private. It contains the whole PDF and caches it on the client. 
 
 ## Add a model
 
-Prepare a separate 3D snapshot for each diagram from the provided photos or PDF. Each `guides/*.json` file is discovered at build time. Use an existing guide as the template. For the supplied models, edit `scripts/guides.js` and `scripts/diagrams.js` and run `npm run guides` to regenerate their JSON. This leaves additional files with different names intact.
-
-- Use the filename stem as the stable `id`. Add `title`, `difficulty`, `paper`, hex `color`, and `steps`. For a Lang model add `source.page` with the first one-based PDF page.
-- Each step has a short `title`, `description`, `view` (yaw and pitch in degrees) and `faces`. Coordinates are right, up and toward the viewer. Scale is arbitrary. The viewer fits the initial projection.
-- Give each face an ordered list of 3D `points`. Use convex polygons or split complex shapes into triangles. Reuse both endpoints of each shared fold exactly. Only separate the free edges of layers. The continuity test checks that triangles form one connected sheet without holes or detached flaps. Optional `light` holds one brightness multiplier per point, and `white: true` shows the reverse paper color. Use `white: "front"` for a single two-tone panel with clockwise points as seen from the white side. Optional step `creases` is an array of pairs of 3D points.
-- A book step may override `page`. Set `diagram` to the center x, center y and width in a 762 × 1050 reference image. Check both the thumbnail and the expanded original scan.
-- To add playback, register a function for the guide ID in `src/folds/index.js`. It receives the guide’s steps and the **one-based destination step**. Return a function mapping progress from 0 to 1 to a 3D pose. Omit a trajectory to leave that step static. Use `hinge` for straight folds and `crease` for fold-and-unfold actions. For layered folds use `motion` to map new vertices onto the old sheet and assign paths to shared corners. IDs follow the first appearance of each unique coordinate in the destination faces, starting at zero. Keep face and vertex order stable when regenerating guides. Add the guide to `test/folds.test.js` when all its steps have trajectories.
-- Run the tests and inspect the meshes from both sides before publishing. The software depth buffer works without WebGL. PDF.js loads only when the book is opened.
+1. Add a file in `guides/` with the guide ID, title, difficulty, paper type, color, and numbered instructions. Use the filename stem as the ID. For a book model include `source.page`, any step-specific page overrides, and diagram coordinates in `scripts/diagrams.js`. Run `npm run guides` to update the links.
+2. Write a fold sequence in `src/folds/` and register it in `src/folds/index.js`. The starting square has its four corners at (±1, 0) and (0, ±1). Coordinates point right, up, and toward the viewer. Start with `new Paper()` and call `step([yaw, pitch])` after each instruction. Each step inherits the previous folded state.
+3. Use `fold(a, b, point, degrees)` to move the side containing the point around the line through a and b. Positive angles bring the flap toward the viewer. Use `mark` for a fold that opens again. To work on one layer, identify it by its material label. For linked folds, use `move` with a rigid transform for each panel. The crane collapse and petal folds show how to keep several hinges compatible.
+4. Run the tests and inspect playback from both sides. The compiler subdivides the original plane at each crease, carries the earlier motions into the new panels, and builds one shared vertex index for all frames. Tests check the original square boundary, panel lengths, agreement at each shared hinge, and the rendered result. Inspect the linked page in the reader before publishing.
 
 DM Sans, Newsreader, Lucide and PDF.js licenses are included in `public/licenses/`.

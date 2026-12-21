@@ -1,34 +1,27 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
-import { createFold } from '../src/folds/index.js'
+import { createFold, buildGuide, sheet } from '../src/folds/index.js'
 import { draw, prepare } from '../src/render.js'
 
-// Use the coordinates *after* JSON rounding, and triangulate the same way
-// as the viewer. Two panels touching only at a corner do not form a fold.
+// The two sides of a fold may be exactly coincident in space.
+// Topology belongs to the original plane, where they are distinct.
 function checkSheet(step) {
   const vertices = new Set()
   const edges = new Map()
   const neighbors = []
-  for (const { points } of step.faces) {
-    for (let i = 1; i < points.length - 1; i++) {
-      const tri = [points[0], points[i], points[i + 1]]
-      const [a, b, c] = tri
-      const [u, v, w] = b.map((x, j) => x - a[j])
-      const [x, y, z] = c.map((v, j) => v - a[j])
-      assert.ok(Math.hypot(v * z - w * y, w * x - u * z, u * y - v * x) > 1e-10, 'collapsed triangle')
-      const index = neighbors.push([]) - 1
-      const ids = tri.map((p) => p.join(','))
-      for (let j = 0; j < 3; j++) {
-        const ends = [ids[j], ids[(j + 1) % 3]].sort()
-        vertices.add(ids[j])
-        const key = ends.join('|')
-        if (!edges.has(key)) edges.set(key, { ends, faces: [] })
-        edges.get(key).faces.push(index)
-      }
+  for (const { indices, points } of step.faces) {
+    const index = neighbors.push([]) - 1
+    for (let i = 0; i < indices.length; i++) {
+      const id = indices[i]
+      assert.equal(points[i], step.vertices[id], 'copies of a shared point diverged')
+      const ends = [id, indices[(i + 1) % indices.length]].sort()
+      vertices.add(id)
+      const key = ends.join('|')
+      if (!edges.has(key)) edges.set(key, { ends, faces: [] })
+      edges.get(key).faces.push(index)
     }
   }
-
   const rim = new Map()
   for (const { ends, faces } of edges.values()) {
     assert.ok(faces.length <= 2, 'more than two panels on a crease')
@@ -81,11 +74,11 @@ function checkSilhouette(step, view) {
 }
 
 for (const name of readdirSync('guides').filter((f) => f.endsWith('.json'))) {
-  const guide = JSON.parse(readFileSync('guides/' + name))
+  const guide = buildGuide(JSON.parse(readFileSync('guides/' + name)))
   test(guide.title + ' is a continuous sheet in every step', () => {
     for (const [index, step] of guide.steps.entries()) {
       try {
-        checkSheet(step)
+        if (sheet(guide.id)) checkSheet(step)
         for (const view of [
           step.view,
           [0, 0],

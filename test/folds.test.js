@@ -1,29 +1,64 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { createFold } from '../src/folds/index.js'
+import { createFold, sheet, buildGuide } from '../src/folds/index.js'
 import { frameFold } from '../src/folds/frame.js'
-import { hinge, vertices } from '../src/folds/paper.js'
-import { prepare } from '../src/render.js'
-
-const load = (id) => JSON.parse(readFileSync('guides/' + id + '.json'))
+import { sub, side, Paper, vertical } from '../src/folds/paper.js'
+import { draw, prepare } from '../src/render.js'
+const load = (id) => buildGuide(JSON.parse(readFileSync('guides/' + id + '.json')))
+const distance = (a, b) => Math.hypot(...sub(a, b))
+const near = (a, b, message) => assert.ok(Math.abs(a - b) < 1e-8, message)
 for (const id of ['crane', 'duck', 'fish', 'mouse', 'swan']) {
   const guide = load(id)
-  test(guide.title + ' folds can be scrubbed in either direction', () => {
-    const original = structuredClone(guide)
+  const { uv, faces, keys, sample } = sheet(id)
+  test(id + ' is made entirely from one square, with only four original outside edges', () => {
+    let area = 0,
+      perimeter = 0
+    for (const { indices, borders } of faces) {
+      const polygon = indices.map((v) => uv[v])
+      polygon.forEach((a, i) => {
+        const b = polygon[(i + 1) % polygon.length]
+        assert.ok(Math.abs(a[0]) + Math.abs(a[1]) <= 1 + 1e-9)
+        area += side([0, 0], a, b) / 2
+        if (borders[i].length === 1) {
+          // The midpoint must be on the rim too. A slit into the sheet fails.
+          const [x, y] = a.map((v, j) => (v + b[j]) / 2)
+          near(Math.abs(x) + Math.abs(y), 1, 'interior cut')
+          perimeter += distance(a, b)
+        }
+      })
+    }
+    near(area, 2)
+    near(perimeter, 4 * Math.SQRT2)
+    for (const p of sample(0, 0).vertices) near(p[2], 0)
+  })
+  test(id + ' has compatible hinges and rigid panels on every action', () => {
+    for (const { step, start, motions, paths } of keys.slice(0, -1)) {
+      for (const t of [0.001, 0.18, 0.4, 0.5, 0.72, 0.999, 1]) {
+        const points = start.map((p, i) => motions[i](p, t))
+        for (const [i, { indices }] of faces.entries()) {
+          const message = 'step ' + (step + 1) + ' panel ' + i
+          for (const [j, a] of indices.entries()) {
+            // Check both sides independently before assembling shared vertices.
+            near(distance(points[a], paths[i].fn(start[a], t)), 0, message + ' hinge')
+            for (const b of indices.slice(j + 1)) {
+              // Diagonals as well as edges rule out shear in quadrilaterals.
+              near(distance(points[a], points[b]), distance(uv[a], uv[b]), message + ' length')
+            }
+          }
+        }
+      }
+    }
+  })
+  test(guide.title + ' scrubs through the same material without endpoint jumps', () => {
     for (const [i, step] of guide.steps.entries()) {
       const fold = createFold(guide, i)
-      const message = id + ' step ' + (i + 1)
-      assert.equal(typeof fold, 'function', message)
       const frame = frameFold(fold)
-      if (i) assert.deepEqual(fold(0), guide.steps[i - 1], message)
+      const message = id + ' step ' + (i + 1)
+      if (i) assert.deepEqual(fold(0), sample(i - 1, 1), message)
       const pose = structuredClone(fold(0.342))
-      const camera = frame(0.342)
-      assert.ok([...camera.origin, ...camera.frame].every(Number.isFinite))
-      assert.ok(camera.frame[2] > 0 && camera.frame[3] > 0)
-      assert.ok(vertices(pose).flat().every(Number.isFinite))
-      assert.notDeepEqual([pose.view, vertices(pose)], [step.view, vertices(step)], message)
-      assert.deepEqual(fold(1), step, message)
+      assert.notDeepEqual(pose.vertices, step.vertices, message)
+      assert.deepEqual(fold(1).vertices, step.vertices)
       for (const t of [0, 1]) {
         const expected = prepare(fold(t))
         const actual = frame(t)
@@ -33,47 +68,96 @@ for (const id of ['crane', 'duck', 'fish', 'mouse', 'swan']) {
             message,
           )
         }
+        const limit = fold(t === 1 ? 0.99999 : 0.00001)
+        for (const [j, v] of fold(t).vertices.entries())
+          assert.ok(distance(v, limit.vertices[j]) < 1e-6, message)
       }
       fold(0.78)
-      assert.deepEqual(fold(0.342), pose, message)
-      assert.deepEqual(frame(0.342), camera, message)
+      assert.deepEqual(fold(0.342), pose)
     }
-    assert.deepEqual(guide, original)
   })
 }
-test('a square hinges at the crease and keeps its edge lengths through a half-turn', () => {
-  const paper = load('crane').steps[0]
-  const fold = hinge(
-    paper,
-    [
-      [0, -1, 0],
-      [0, 1, 0],
-    ],
-    1,
-    180,
-  )
-  const half = fold(0.5)
-  const [fixed, moving] = half.faces
-  assert.deepEqual(fixed, fold(0).faces[0])
-  assert.equal(moving.points.filter(([x, y, z]) => x === 0 && z === 0).length, 2)
-  assert.equal(moving.points.filter(([x, y, z]) => Math.abs(x) < 1e-9 && Math.abs(z) > 0.99).length, 2)
-  function lengths(pose) {
-    return pose.faces.flatMap(({ points }) =>
-      points.map((p, i) => Math.hypot(...p.map((v, j) => v - points[(i + 1) % points.length][j]))),
-    )
-  }
-  const flat = lengths(fold(0))
-  for (const t of [0.1, 0.25, 0.5, 0.75, 0.9, 1]) {
-    assert.ok(lengths(fold(t)).every((d, i) => Math.abs(flat[i] - d) < 1e-9))
-  }
+test('one half rotates through 90 degrees and meets the stationary half without welding', () => {
+  const p = new Paper()
+  p.fold(...vertical(0), [1, 0])
+  p.step([0, 0])
+  const { uv, sample } = p.compile()
+  const left = uv.findIndex((v) => v[0] === -1),
+    right = uv.findIndex((v) => v[0] === 1)
+  near(sample(0, 0.5).vertices[right][2], 1)
+  near(sample(0, 0.5).vertices[left][0], -1)
+  near(distance(sample(0, 1).vertices[right], sample(0, 1).vertices[left]), 0)
+  assert.notEqual(left, right)
 })
-test('the opening diagonal actually lifts the paper and returns flat', () => {
+test('a precrease lifts the paper and returns it flat', () => {
   const fold = createFold(load('duck'), 0)
-  const height = (t) => Math.max(...vertices(fold(t)).map((p) => Math.abs(p[2])))
-  assert.equal(height(0), 0)
-  assert.ok(height(0.18) > 1)
-  assert.equal(height(1), 0)
+  const height = (t) => Math.max(...fold(t).vertices.map((p) => Math.abs(p[2])))
+  near(height(0), 0)
+  assert.ok(height(0.33) > 0.9)
+  near(height(1), 0)
 })
 test('static guides still work without trajectories', () => {
   assert.equal(createFold({ id: 'custom', steps: [{}] }, 0), null)
+})
+
+// When a panel lands flush, depth alone cannot decide which color to
+// show. Compare the actual raster on both sides of every contact event.
+test('folded layers do not flash their reverse color on contact', () => {
+  const width = 135,
+    height = 105
+  let image
+  const context = {
+    createImageData: () => ({ data: new Uint8ClampedArray(width * height * 4), width, height }),
+    putImageData: (value) => (image = value),
+    beginPath() {},
+    lineTo() {},
+    moveTo() {},
+    stroke() {},
+  }
+  const canvas = { getContext: () => context }
+  function render(pose, back) {
+    const camera = prepare(pose, back ? [157, 18] : pose.view)
+    draw(canvas, pose, '#d83a26', camera, { width, height, ratio: 1, margin: 0.91 })
+    return image.data.slice()
+  }
+  for (const id of ['mouse', 'fish', 'swan']) {
+    const { sample, keys, steps } = sheet(id)
+    for (const [i, step] of steps.entries()) {
+      let time = 0
+      for (const { weight } of keys.slice(steps[i - 1]?.end ?? 0, step.end)) {
+        const end = (time + weight) / step.duration
+        for (const back of [false, true]) {
+          for (const [a, b] of [
+            [time / step.duration, time / step.duration + 0.001],
+            [end - 0.001, end],
+          ]) {
+            const before = render(sample(i, a), back),
+              after = render(sample(i, b), back)
+            let changed = 0,
+              covered = 0
+            for (let k = 0; k < before.length; k += 4) {
+              if (before[k + 3] && after[k + 3]) {
+                covered++
+                if (Math.abs(before[k + 1] - after[k + 1]) > 64) changed++
+              }
+            }
+            assert.ok(changed < covered * 0.025, id + ' step ' + (i + 1) + ' at ' + a)
+          }
+        }
+        time += weight
+      }
+    }
+  }
+})
+
+test('precreases leave a trace only after bending', () => {
+  const { sample, faces } = sheet('crane')
+  function interior(t) {
+    return sample(0, t).faces.flatMap((face, i) =>
+      face.edges.filter((_, j) => faces[i].borders[j].length === 2),
+    )
+  }
+  assert.ok(interior(1).some((v) => v > 0.1 && v < 0.3))
+  assert.ok(interior(1).some((v) => v < 1e-8))
+  assert.ok(interior(0).every((v) => v < 1e-8))
 })
