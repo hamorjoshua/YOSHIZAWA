@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fcfbf8" />
+    <meta
+      name="description"
+      content="Fold along in 3D. Turn each origami step in your hands and inspect the original diagrams."
+    />
+    <link rel="icon" href="./crane.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Yoshizawa · Origami in 3D</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="./crane.svg" alt="" />Yoshizawa</div>
+      <button class="library secondary" id="browse"><i data-icon="LibraryBig"></i>Library</button>
+      <button class="plain" id="help" aria-label="Help" title="Help"><i data-icon="CircleHelp"></i></button>
+    </header>
+    <main>
+      <section id="stage" aria-label="Interactive origami model">
+        <div id="shadow"></div>
+        <div
+          id="surface"
+          tabindex="0"
+          role="application"
+          aria-label="Rotate with drag or WASD. Zoom with pinch or plus and minus. Reset with R."
+        >
+          <canvas id="paper"></canvas>
+        </div>
+        <div class="identity">
+          <h1 id="title"></h1>
+          <div class="meta">
+            <i id="difficulty" data-icon="ChartNoAxesColumnIncreasing"></i><span id="level"></span><b></b
+            ><i data-icon="Square"></i><span id="size"></span>
+          </div>
+        </div>
+        <button class="float" id="expand" title="Focus mode" aria-label="Focus mode" aria-pressed="false">
+          <i data-icon="Maximize"></i>
+        </button>
+        <div id="tools">
+          <div class="float group">
+            <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="Plus"></i></button>
+            <button id="minus" title="Zoom out (-)" aria-label="Zoom out"><i data-icon="Minus"></i></button>
+          </div>
+          <button class="float" id="reset" title="Reset view (R)" aria-label="Reset view">
+            <i data-icon="RotateCcw"></i>
+          </button>
+        </div>
+        <div id="views">
+          <button class="float" id="view" aria-expanded="false" aria-controls="choices">
+            <i data-icon="Box"></i><span>Free view</span><i data-icon="ChevronDown"></i>
+          </button>
+          <div class="float" id="choices" hidden></div>
+        </div>
+        <div class="hint">
+          <i data-icon="Orbit"></i>Drag to rotate<b></b><i data-icon="Mouse"></i><span>Scroll to zoom</span>
+        </div>
+      </section>
+      <section class="instructions" aria-label="Folding instructions">
+        <div class="content">
+          <div class="explain" aria-live="polite">
+            <div class="summary">
+              <span id="count"></span>
+              <h2 id="action"></h2>
+            </div>
+            <p id="text"></p>
+            <button id="reference" hidden><i data-icon="BookOpen"></i><span></span></button>
+          </div>
+          <div class="moves">
+            <button class="secondary" id="prev" aria-label="Previous step">
+              <i data-icon="ArrowLeft"></i><span>Previous</span>
+            </button>
+            <button class="primary" id="next"><span>Next step</span><i data-icon="ArrowRight"></i></button>
+          </div>
+          <nav id="steps" aria-label="Jump to a step"></nav>
+        </div>
+      </section>
+    </main>
+    <dialog id="library">
+      <div class="bar">
+        <h2>Library</h2>
+        <button data-close aria-label="Close library"><i data-icon="X"></i></button>
+      </div>
+      <div class="scroll">
+        <h3>Reference book</h3>
+        <button id="book">
+          <i data-icon="BookOpen"></i
+          ><span>The Complete Book of Origami<small>Robert J. Lang · 37 models</small></span
+          ><i data-icon="ChevronRight"></i>
+        </button>
+        <p id="bookHint"></p>
+        <h3>3D guides</h3>
+        <div id="guides"></div>
+      </div>
+    </dialog>
+    <dialog id="support">
+      <div class="bar">
+        <h2>Using Yoshizawa</h2>
+        <button data-close aria-label="Close help"><i data-icon="X"></i></button>
+      </div>
+      <div class="scroll">
+        <h3>Inspect the paper</h3>
+        <p>
+          Drag with one finger to rotate. Pinch to zoom and slide two fingers to pan. With a mouse, scroll to
+          zoom and Shift-drag to pan. Double-tap to reset.
+        </p>
+        <h3>Follow a guide</h3>
+        <p>
+          Pick a model in Library. Tap step 1 to start, or choose any thumbnail. Your last step is saved on
+          this device. Use the book link on Lang’s models to compare with the original diagrams. Choose Fit to
+          see the whole page. The 3D shapes are hand-built approximations.
+        </p>
+        <h3>Shortcuts</h3>
+        <p>Use ← and → for steps, WASD to rotate, + and − to zoom, R to reset, and F for focus mode.</p>
+        <h3>Install</h3>
+        <p>
+          In your browser menu, choose Install app or Share → Add to Home Screen. Open the installed app once
+          online to cache the guides for offline use.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="reader">
+      <div class="bar">
+        <select aria-label="Jump to a model" id="contents"></select>
+        <button id="match" class="secondary" hidden><i data-icon="Box"></i>3D guide</button>
+        <button data-close aria-label="Close book"><i data-icon="X"></i></button>
+      </div>
+      <div id="document">
+        <canvas></canvas>
+        <p role="status"></p>
+      </div>
+      <div class="bar pager">
+        <button id="pageBack" aria-label="Previous page"><i data-icon="ChevronLeft"></i></button>
+        <label><input aria-label="PDF page" id="page" type="number" min="1" max="161" /> / 161</label>
+        <button id="pageNext" aria-label="Next page"><i data-icon="ChevronRight"></i></button>
+        <button id="smaller" aria-label="Zoom out"><i data-icon="Minus"></i></button>
+        <button id="fit">Fit</button>
+        <button id="larger" aria-label="Zoom in"><i data-icon="Plus"></i></button>
+      </div>
+    </dialog>
+    <dialog id="attach">
+      <div class="bar">
+        <h2>Link your book</h2>
+        <button data-close aria-label="Cancel"><i data-icon="X"></i></button>
+      </div>
+      <div class="scroll">
+        <p>
+          Choose the 161-page PDF of Robert J. Lang’s <em>The Complete Book of Origami</em>. The file stays in
+          this browser and links to the 3D guides.
+        </p>
+        <input type="file" id="file" accept=".pdf,application/pdf" />
+        <p role="status" id="fileInfo"></p>
+      </div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+// Orthographic paper renderer. A depth buffer keeps overlapping flaps in order
+// from either side, including in browsers with no hardware acceleration.
+const rad = Math.PI / 180
+export function angles(yaw, pitch) {
+  const a = Math.cos(yaw * rad),
+    b = Math.sin(yaw * rad)
+  const c = Math.cos(pitch * rad),
+    d = Math.sin(pitch * rad)
+  return [
+    [a, 0, b],
+    [b * d, c, -a * d],
+    [-b * c, d, a * c],
+  ]
+}
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const transform = (m, p) => m.map((row) => dot(row, p))
+export function orbit(m, dx, dy) {
+  const turn = angles(dx, dy)
+  return turn.map((row) =>
+    [0, 1, 2].map((i) =>
+      dot(
+        row,
+        m.map((axis) => axis[i]),
+      ),
+    ),
+  )
+}
+function bounds(points) {
+  const x = points.map((p) => p[0]),
+    y = points.map((p) => p[1])
+  const l = Math.min(...x),
+    r = Math.max(...x),
+    t = Math.max(...y),
+    b = Math.min(...y)
+  return [(l + r) / 2, (t + b) / 2, r - l, t - b]
+}
+function center(points) {
+  return [0, 1, 2].map((i) => {
+    const values = points.map((p) => p[i])
+    return (Math.min(...values) + Math.max(...values)) / 2
+  })
+}
+const sub = (a, b) => a.map((v, i) => v - b[i])
+export function prepare(step, view = step.view) {
+  const points = step.faces.flatMap((f) => f.points)
+  const origin = center(points)
+  const matrix = angles(...view)
+  const frame = bounds(points.map((p) => transform(matrix, sub(p, origin))))
+  return { origin, matrix, frame, zoom: 1, pan: [0, 0] }
+}
+const rgb = (color) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16))
+
+// Retain one raster per live canvas to avoid allocating full-screen buffers
+// on every pointer movement. Weak keys allow old guide strips to be collected.
+const rasters = new WeakMap()
+// Supersample still poses. During gestures use one sample per CSS pixel.
+export function draw(canvas, step, color, camera = prepare(step), options = {}) {
+  const { width = canvas.clientWidth, height = canvas.clientHeight, ratio = 2, margin = 0.88 } = options
+  const W = Math.round(width * ratio),
+    H = Math.round(height * ratio)
+  if (!W || !H) return
+  if (canvas.width !== W || canvas.height !== H) {
+    canvas.width = W
+    canvas.height = H
+  }
+  const ctx = canvas.getContext('2d')
+  const {
+    frame: [cx, cy, w, h],
+    matrix,
+    pan,
+    zoom,
+    origin,
+  } = camera
+  const scale = margin * Math.min(W / w, H / h) * zoom
+  function project(p) {
+    const [x, y, z] = transform(matrix, sub(p, origin))
+    return [(x - cx) * scale + W / 2 + pan[0] * ratio, (cy - y) * scale + H / 2 + pan[1] * ratio, z * scale]
+  }
+  let raster = rasters.get(canvas)
+  if (raster?.image.width !== W || raster.image.height !== H) {
+    raster = { image: ctx.createImageData(W, H), depth: new Float32Array(W * H) }
+    rasters.set(canvas, raster)
+  }
+  const { image, depth } = raster
+  const data = image.data
+  data.fill(0)
+  depth.fill(-Infinity)
+  let edgeOn = true
+  const ink = rgb(color),
+    ivory = [248, 244, 231]
+  for (const { points, light, white } of step.faces) {
+    const projected = points.map(project)
+    for (let i = 1; i < points.length - 1; i++) {
+      const [a, b, c] = [projected[0], projected[i], projected[i + 1]]
+      const [ux, uy, uz] = sub(b, a),
+        [vx, vy, vz] = sub(c, a)
+      const det = ux * vy - uy * vx
+      if (Math.abs(det) < 0.01) continue
+      edgeOn = false
+      const nx = uy * vz - uz * vy,
+        ny = uz * vx - ux * vz
+      const sun = ((-0.38 * nx - 0.65 * ny + 0.69 * det) * Math.sign(det)) / Math.hypot(nx, ny, det)
+      const intensity = 0.85 + sun * 0.21
+      const [r, g, bl] = white ? ivory : ink
+      const left = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0])))
+      const right = Math.min(W - 1, Math.ceil(Math.max(a[0], b[0], c[0])))
+      const top = Math.max(0, Math.floor(Math.min(a[1], b[1], c[1])))
+      const bottom = Math.min(H - 1, Math.ceil(Math.max(a[1], b[1], c[1])))
+      const l0 = light?.[0] ?? 1,
+        l1 = light?.[i] ?? 1,
+        l2 = light?.[i + 1] ?? 1
+      const edge1 = Math.abs(det) / Math.hypot(vx, vy),
+        edge2 = Math.abs(det) / Math.hypot(ux, uy)
+      const edge3 = Math.abs(det) / Math.hypot(vx - ux, vy - uy)
+      for (let y = top; y <= bottom; y++)
+        for (let x = left; x <= right; x++) {
+          const u = ((x - a[0]) * vy - (y - a[1]) * vx) / det
+          const v = (ux * (y - a[1]) - uy * (x - a[0])) / det
+          const s = 1 - u - v
+          if (u < -0.00002 || v < -0.00002 || s < -0.00002) continue
+          const z = a[2] + uz * u + vz * v,
+            k = y * W + x
+          if (z < depth[k] - 0.0001) continue
+          depth[k] = z
+          const lightness = intensity * (l0 * s + l1 * u + l2 * v)
+          const edge = Math.min(
+            i === points.length - 2 ? u * edge1 : 100,
+            i === 1 ? v * edge2 : 100,
+            s * edge3,
+          )
+          // Cellulose grain is fixed to the pixel lattice, without flicker.
+          let noise = Math.imul(x, 374761393) + Math.imul(y, 668265263)
+          noise = Math.imul(noise ^ (noise >>> 13), 1274126177)
+          const grain = (noise >> 24) * 0.063
+          const sheen =
+            grain + Math.max(0, lightness - 1) * 125 + (edge < ratio * 0.52 ? (white ? -38 : 28) : 0)
+          data[k * 4] = r * lightness + sheen
+          data[k * 4 + 1] = g * lightness * (white ? 1 : lightness) + sheen
+          data[k * 4 + 2] = bl * lightness + sheen
+          data[k * 4 + 3] = 255
+        }
+    }
+  }
+  ctx.putImageData(image, 0, 0)
+  // A perfectly flat sheet still has a visible paper edge in profile.
+  if (edgeOn) {
+    ctx.lineWidth = ratio
+    ctx.strokeStyle = color
+    ctx.beginPath()
+    for (const face of step.faces) {
+      const [first, ...rest] = face.points.map(project)
+      ctx.moveTo(first[0], first[1])
+      for (const [x, y] of rest) ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+    return
+  }
+  // Crease marks are clipped against any nearer layers.
+  for (const [from, to] of step.creases ?? []) {
+    const a = project(from),
+      b = project(to)
+    const delta = sub(b, a),
+      n = Math.ceil(Math.hypot(delta[0], delta[1]))
+    ctx.strokeStyle = '#492823a0'
+    ctx.lineWidth = 1.25 * ratio
+    ctx.beginPath()
+    for (let i = 0; i <= n; i++) {
+      const [x, y, z] = a.map((v, j) => v + (delta[j] * i) / n)
+      if ((i / ratio) % 10 > 6 || depth[Math.round(y) * W + Math.round(x)] > z + ratio * 2) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+  }
+}

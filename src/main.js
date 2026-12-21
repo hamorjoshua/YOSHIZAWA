@@ -1,0 +1,285 @@
+import './style.css'
+import {
+  createElement,
+  LibraryBig,
+  CircleHelp,
+  ChartNoAxesColumnIncreasing,
+  Square,
+  Maximize,
+  Minimize,
+  Plus,
+  Minus,
+  RotateCcw,
+  Box,
+  ChevronDown,
+  Orbit,
+  Mouse,
+  BookOpen,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  ChevronRight,
+  ChevronLeft,
+  RotateCw,
+} from 'lucide'
+import { prepare, draw, orbit } from './render.js'
+import { gestures, scaleAt } from './gestures.js'
+import { setupBook } from './reader.js'
+
+const $ = (id) => document.getElementById(id)
+const icons = {
+  LibraryBig,
+  CircleHelp,
+  ChartNoAxesColumnIncreasing,
+  Square,
+  Maximize,
+  Plus,
+  Minus,
+  RotateCcw,
+  Box,
+  ChevronDown,
+  Orbit,
+  Mouse,
+  BookOpen,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  ChevronRight,
+  ChevronLeft,
+}
+const icon = (name) => createElement(name, { 'aria-hidden': 'true' })
+for (const node of document.querySelectorAll('[data-icon]')) {
+  const svg = icon(icons[node.dataset.icon])
+  if (node.id) svg.id = node.id
+  node.replaceWith(svg)
+}
+for (const button of document.querySelectorAll('[data-close]'))
+  button.onclick = () => button.closest('dialog').close()
+for (const dialog of document.querySelectorAll('dialog'))
+  dialog.onclick = (e) => {
+    const r = dialog.getBoundingClientRect()
+    if (
+      e.target === dialog &&
+      (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+    )
+      dialog.close()
+  }
+$('browse').onclick = () => $('library').showModal()
+$('help').onclick = () => $('support').showModal()
+
+const guides = []
+const paths = import.meta.glob('../guides/*.json', { eager: true, import: 'default' })
+for (const data of Object.values(paths)) guides.push(data)
+guides.sort((a, b) => (a.source?.page ?? 0) - (b.source?.page ?? 0))
+const current = () => guide.steps[index]
+let guide,
+  index,
+  camera,
+  frame,
+  settle,
+  preview = false
+const canvas = $('paper')
+let saved = {}
+try {
+  saved = JSON.parse(localStorage.getItem('yoshizawa-progress')) ?? {}
+} catch {}
+const book = setupBook(guides, openGuide)
+function openGuide(item, at = saved[item.id] ?? 0) {
+  $('library').close()
+  guide = item
+  $('title').textContent = item.title
+  $('level').textContent = item.difficulty
+  $('size').textContent = item.paper + ' paper'
+  $('steps').style.setProperty('--cols', Math.min(12, item.steps.length))
+  $('steps').replaceChildren(
+    ...item.steps.map((step, i) => {
+      const button = document.createElement('button')
+      const number = document.createElement('span')
+      number.textContent = i + 1
+      const thumb = document.createElement('canvas')
+      button.append(number, thumb)
+      button.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + step.title)
+      button.title = step.title
+      button.onclick = () => jump(i)
+      draw(thumb, step, item.color, undefined, { width: 105, height: 72, margin: 0.9 })
+      return button
+    }),
+  )
+  jump(at, true)
+}
+for (const item of guides) {
+  const card = document.createElement('button')
+  const thumb = document.createElement('canvas'),
+    info = document.createElement('small')
+  info.textContent = item.steps.length + ' steps · ' + item.difficulty
+  card.append(thumb, item.title, info)
+  draw(thumb, item.steps.at(-1), item.color, undefined, { width: 205, height: 105 })
+  card.onclick = () => openGuide(item)
+  $('guides').append(card)
+}
+function jump(n, immediate = false) {
+  const total = guide.steps.length
+  index = Math.max(0, Math.min(n, total - 1))
+  if (!preview) {
+    saved.guide = guide.id
+    saved[guide.id] = index
+    try {
+      localStorage.setItem('yoshizawa-progress', JSON.stringify(saved))
+    } catch {}
+  }
+  const step = current()
+  $('count').textContent = 'Step ' + (index + 1) + ' of ' + total
+  $('action').textContent = step.title
+  $('text').textContent = step.description
+  $('prev').disabled = index === 0
+  const last = index === total - 1
+  $('next').replaceChildren(last ? 'Start over' : 'Next step', icon(last ? RotateCw : ArrowRight))
+  const strip = $('steps')
+  strip.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  const active = strip.children[index]
+  active.setAttribute('aria-current', 'step')
+  revealStep(immediate)
+  $('reference').hidden = !guide.source
+  if (guide.source) {
+    const page = step.page ?? guide.source.page
+    $('reference').querySelector('span').textContent = 'Lang · p. ' + (page - 7) + ' · Diagram ' + (index + 1)
+    $('reference').onclick = () => book(page, step.diagram)
+  }
+  reset()
+}
+$('next').onclick = () => jump((index + 1) % guide.steps.length)
+$('prev').onclick = () => jump(index - 1)
+function revealStep(immediate) {
+  const strip = $('steps'),
+    active = strip.children[index]
+  const left = active.getBoundingClientRect().left - strip.getBoundingClientRect().left
+  if (left < 0 || left + active.offsetWidth > strip.clientWidth)
+    strip.scrollBy({
+      left: left + (active.offsetWidth - strip.clientWidth) / 2,
+      behavior: immediate || matchMedia('(prefers-reduced-motion)').matches ? 'instant' : 'smooth',
+    })
+}
+function paint(moving = false) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight
+  if (!w || !h) return
+  const focus = document.body.classList.contains('focus')
+  const compact = w <= 700 && h > 260
+  let margin = w < 901 ? 0.63 : 0.72
+  if (focus) margin = 0.86
+  else if (compact) {
+    // Reserve space for the title and the toolbar without shrinking wide poses.
+    const [, , modelW, modelH] = camera.frame
+    margin = (0.87 * Math.min(w / modelW, (h - 148) / modelH)) / Math.min(w / modelW, h / modelH)
+  }
+  const ratio = Math.min(moving ? 1 : 2, Math.sqrt((moving ? 1200000 : 3800000) / (w * h)))
+  draw(canvas, current(), guide.color, camera, { ratio, margin })
+  $('shadow').style.opacity = Math.max(0, 1 - Math.abs(camera.zoom - 1))
+  $('shadow').style.translate = camera.pan[0] + 'px ' + camera.pan[1] + 'px'
+}
+function refresh(moving = true) {
+  cancelAnimationFrame(frame)
+  clearTimeout(settle)
+  frame = requestAnimationFrame(() => paint(moving))
+  if (moving) settle = setTimeout(() => paint(), 120)
+}
+const views = {
+  'Free view': null,
+  Front: [0, 0],
+  Back: [180, 0],
+  Left: [-90, 0],
+  Right: [90, 0],
+  Top: [0, 90],
+  Bottom: [0, -90],
+}
+function label(name) {
+  $('view').querySelector('span').textContent = name
+  for (const button of $('choices').children) button.setAttribute('aria-pressed', button.textContent === name)
+}
+function reset(name = 'Free view') {
+  camera = prepare(current(), views[name] ?? current().view)
+  label(name)
+  refresh(false)
+}
+function showMenu(show) {
+  $('choices').hidden = !show
+  $('view').setAttribute('aria-expanded', show)
+}
+for (const name of Object.keys(views)) {
+  const button = document.createElement('button')
+  button.textContent = name
+  button.onclick = () => {
+    reset(name)
+    showMenu(false)
+    $('view').focus()
+  }
+  $('choices').append(button)
+}
+$('view').onclick = () => showMenu($('choices').hidden)
+document.addEventListener('pointerdown', (e) => {
+  if (!$('views').contains(e.target)) showMenu(false)
+})
+function move(dx, dy, pan) {
+  if (pan) camera.pan = [camera.pan[0] + dx, camera.pan[1] + dy]
+  else {
+    camera.matrix = orbit(camera.matrix, dx * 0.45, dy * 0.45)
+    label('Free view')
+  }
+  refresh()
+}
+function zoom(...args) {
+  scaleAt(camera, ...args)
+  refresh()
+}
+gestures($('surface'), { move, zoom, reset })
+$('plus').onclick = () => zoom(1.25)
+$('minus').onclick = () => zoom(0.8)
+$('reset').onclick = () => reset()
+$('expand').onclick = () => {
+  const focus = document.body.classList.toggle('focus')
+  $('expand').replaceChildren(icon(focus ? Minimize : Maximize))
+  $('expand').setAttribute('aria-pressed', focus)
+  $('expand').title = focus ? 'Exit focus mode' : 'Focus mode'
+  refresh(false)
+}
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]')) return
+  const action = {
+    ArrowRight: () => jump(index + 1),
+    ArrowLeft: () => jump(index - 1),
+    Home: () => jump(0),
+    End: () => jump(guide.steps.length - 1),
+    a: () => move(-25, 0),
+    d: () => move(25, 0),
+    w: () => move(0, -25),
+    s: () => move(0, 25),
+    '+': () => zoom(1.25),
+    '=': () => zoom(1.25),
+    '-': () => zoom(0.8),
+    r: () => reset(),
+    f: $('expand').onclick,
+    Escape: () => {
+      if (!$('choices').hidden) showMenu(false)
+      else if (document.body.classList.contains('focus')) $('expand').click()
+    },
+  }[e.key]
+  if (action) {
+    e.preventDefault()
+    action()
+  }
+})
+const resume = guides.find((g) => g.id === saved.guide)
+if (resume) openGuide(resume)
+else {
+  // A first-visit example isn't progress. Opening Crane from Library starts at 1.
+  preview = true
+  openGuide(
+    guides.find((g) => g.id === 'crane'),
+    10,
+  )
+  preview = false
+}
+new ResizeObserver(() => refresh(false)).observe(canvas)
+new ResizeObserver(() => revealStep(true)).observe($('steps'))
+if (matchMedia('(pointer:coarse)').matches) document.querySelector('.hint span').textContent = 'Pinch to zoom'
+if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

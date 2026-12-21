@@ -1,0 +1,13 @@
+{
+  "name": "Yoshizawa · Origami in 3D",
+  "short_name": "Yoshizawa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffefa",
+  "theme_color": "#fcfbf8",
+  "icons": [
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+  ]
+}
