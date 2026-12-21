@@ -1,4 +1,19 @@
-import { Paper, X, O, rotation, vertical, horizontal, spin, rad } from './paper.js'
+import {
+  Paper,
+  X,
+  O,
+  rotation,
+  vertical,
+  horizontal,
+  spin,
+  rad,
+  side,
+  dot,
+  sub,
+  unit,
+  cross,
+  flat,
+} from './paper.js'
 export const b = Math.SQRT2 - 1
 export const left = [-1, 0],
   right = [1, 0],
@@ -37,26 +52,108 @@ export function mouse() {
   p.step(view, [], 135)
   for (const s of both) p.fold([b, 0], [0, s * b], shoulder(s), 180, undefined, 1, 'short')
   p.step(view, [], 135)
-  // The two loose tips on top are the original north and south
-  // corners. Keep them with their material halves across the center fold.
-  p.tag('north', ([, y]) => y > 0)
-  for (const s of both)
-    p.fold([0.09, 0], [0, s * b], right, 180, (q) => q.kite && !!q.north === s > 0, 0.6, 'ear')
   p.fold(...vertical(0.342), right, 180, undefined, 0.45)
+  // The loose tips are the stacks just folded over the short edges.
+  // Keep all their layers together as the ears lift off the face.
+  p.tag('north', ([, y]) => y > 0)
+  const sign = (q) => (q.north ? 1 : -1)
+  const root = [-0.08, 0]
+  for (const s of both) {
+    const tip = (q) => q.short && sign(q) === s
+    const end = [0, s * b]
+    p.divide(root, end, tip)
+    p.tag('ear', (v, q) => tip(q) && side(root, end, v) * s > 0)
+  }
+  // Start the center fold a little so the ears have room to swing
+  // past each other. Each ear hinge travels with its own half.
+  const bend = 18
+  const lean = (s) => rotation(O, X, -bend * s)
+  p.move((q) => lean(sign(q)), 0.4)
+  p.move((q) => {
+    if (!q.ear) return
+    const s = sign(q)
+    return rotation(root, lean(s)([0, s * b, 0]), s * 92)
+  })
   p.turn(over, 1, true)
   p.step(view, [], 45)
   p.move(
-    (q) => (q.north ? null : rotation(O, X, -180)),
+    (q) => rotation(O, X, q.north ? bend : 180 - bend),
     1,
-    (ps) => [...ps.filter((q) => !q.north).reverse(), ...ps.filter((q) => q.north)],
+    (ps) => [...ps.filter((q) => q.north), ...ps.filter((q) => !q.north).reverse()],
+  )
+  p.move(
+    (q) => (q.ear ? rotation(root, [0, -b], sign(q) * 88) : null),
+    0.55,
+    (ps) => [
+      ...ps.filter((q) => q.ear && q.north).reverse(),
+      ...ps.filter((q) => !q.ear),
+      ...ps.filter((q) => q.ear && !q.north).reverse(),
+    ],
   )
   p.step(view)
   p.fold(...vertical(-0.45), left, 46)
   p.step([-22, 32])
-  const tilt = rotation([0.09, 0], [0, -b], 28)
-  p.move((q) => (q.ear ? (q.north ? tilt : rotation([0.09, 0], [0, -b], -28)) : null))
-  p.step([23, 18])
+  // Open the bottom edges below the tail hinge, independently of the ear tips.
+  const baseLine = [
+    [-0.45, -0.232],
+    [0.342, -0.024],
+  ]
+  p.divide(...baseLine)
+  const earLine = [root, [0.012, -0.078]]
+  p.divide(...earLine, (q) => q.ear)
+  p.move((q, v) => {
+    const s = sign(q)
+    if (q.ear && side(...earLine, v) > 0) return rotation(...earLine, -s * 29)
+    if (side(...baseLine, v) < 0) return rotation(...baseLine, s * 17)
+  })
+  p.step([-32, 4])
   return p
+}
+
+// The duck's neck and beak each wrap around both sides of the body.
+// Swing the two copies of the old hinge in opposite directions about
+// the bisector. Their common spine stays perpendicular to both hinges.
+function swivel(p, pivot, heading, delta, flap, select = () => true) {
+  const origin = flat(pivot)
+  const crease = axis(origin, heading + delta / 2)
+  const sign = Math.sign(delta)
+  const end = flat(axis(origin, heading)[1])
+  const hinge = sub(end, origin)
+  const spine = cross([0, 0, sign], hinge)
+  p.divide(...crease, select)
+  const cheeks = new Set()
+  p.move(
+    (panel, center) => {
+      if (!select(panel)) return
+      const turn = rotation(...crease, (panel.back ? sign : -sign) * 180)
+      if (!flap(panel)) {
+        if (side(...crease, center) * sign >= 0) return
+        cheeks.add(panel)
+        return turn
+      }
+      return (v, t) => {
+        const next = sub(turn(end, t), origin)
+        const ridge = unit(cross([0, 0, sign], next))
+        const offset = sub(v, origin)
+        const a = dot(offset, hinge),
+          b = dot(offset, spine)
+        return origin.map((x, i) => x + a * next[i] + b * ridge[i])
+      }
+    },
+    1.65,
+    (panels) => {
+      const moving = panels.filter((q) => cheeks.has(q)).reverse()
+      const fixed = panels.filter((q) => !cheeks.has(q) && !flap(q))
+      const tips = panels.filter(flap)
+      return [
+        ...tips.filter((q) => q.back),
+        ...moving.filter((q) => q.back),
+        ...fixed,
+        ...moving.filter((q) => !q.back),
+        ...tips.filter((q) => !q.back),
+      ]
+    },
+  )
 }
 export function duck() {
   const p = start(false, 45)
@@ -80,13 +177,17 @@ export function duck() {
   p.step(view)
   // Swivel the neck. Open the old fold and close on a new line
   // through the same pivot, angled half the desired change of heading.
-  p.fold(...vertical(0), right, 180, (q) => q.point, 0.65)
-  p.fold(...axis(O, -67.5), left, 180)
+  swivel(p, O, -90, 45, (q) => q.point)
   p.step(view)
-  const a = spin(45)([0.5, 0, 0]),
-    heel = spin(45)([0.5, -0.5 * b, 0])
-  p.fold(a, heel, O, 180, (q) => q.head, 0.65)
-  p.fold(...axis(heel, 112.5), [1, 1], 180, (q) => q.point)
+  const a = spin(45)([0.5, 0, 0])
+  swivel(
+    p,
+    a,
+    -45,
+    -45,
+    (q) => q.head,
+    (q) => q.point,
+  )
   p.step(view)
   for (const s of both) p.fold(...horizontal(-0.293), down, 180 * s, (q) => !!q.back === s < 0, 0.85, 'wing')
   p.step([12, 15])

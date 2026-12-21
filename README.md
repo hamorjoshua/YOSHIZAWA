@@ -16,7 +16,9 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Fish | 9–10 | 18 |
 | Swan | 11–12 | 23 |
 
-Each guide starts from a flat square. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. The model assumes zero thickness. Some reverse folds and pockets use simplified hinge sequences, and there is no collision or paper stiffness simulation.
+Each guide starts from a flat square. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
+
+The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
 Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 33 models currently have page views only.
 

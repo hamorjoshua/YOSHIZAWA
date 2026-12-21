@@ -25,7 +25,7 @@ import {
 import { playback } from './playback.js'
 import { createFold, buildGuide } from './folds/index.js'
 import { frameFold } from './folds/frame.js'
-import { prepare, draw, orbit, angles } from './render.js'
+import { prepare, draw, orbit, angles, fitView } from './render.js'
 import { gestures, scaleAt } from './gestures.js'
 import { setupBook } from './reader.js'
 
@@ -187,19 +187,21 @@ function paint(moving = false) {
   const w = canvas.clientWidth,
     h = canvas.clientHeight
   if (!w || !h) return
+  const fitted = fitView(pose, camera)
   const focus = document.body.classList.contains('focus')
   const compact = w <= 700 || window.innerHeight <= 500
   let margin = w < 901 ? 0.66 : 0.77
   if (focus && !compact) margin = Math.min(0.84, 1 - 146 / h)
   else if (compact) {
     // Reserve space for the title and the toolbar without shrinking wide poses.
-    const [, , modelW, modelH] = camera.frame
+    const [, , modelW, modelH] = fitted.frame
     margin =
-      (0.93 * Math.min((w - 86) / modelW, (h - (h < 355 ? 132 : 157)) / modelH)) /
+      (0.93 * Math.min((w - 100) / modelW, (h - (h < 355 ? 132 : 157)) / modelH)) /
       Math.min(w / modelW, h / modelH)
   } else margin = Math.min(margin, 1 - 126 / h)
-  const ratio = Math.min(moving ? 1 : 2, Math.sqrt((moving ? 1200000 : 3800000) / (w * h)))
-  draw(canvas, pose, guide.color, camera, { ratio, margin })
+  // Keep the same sharp edges across play/pause on small screens.
+  const ratio = Math.min(2, Math.sqrt((moving ? 850000 : 3800000) / (w * h)))
+  draw(canvas, pose, guide.color, fitted, { ratio, margin })
   $('shadow').style.opacity = Math.max(0, 1 - Math.abs(camera.zoom - 1))
   $('shadow').style.translate = camera.pan[0] + 'px ' + camera.pan[1] + 'px'
 }

@@ -52,13 +52,28 @@ function lift(p, face) {
   for (const s of signs) p.divide(bottom, cheek(s), near)
   p.divide(...horizontal(-d), (q) => near(q) && q.outside)
   const hinge = rotation(...horizontal(-d), -180 * face)
-  p.move((q, c) => {
-    if (!near(q)) return
-    const s = Math.sign(c[0])
-    if (q.outside && c[1] < -d) q.wing = true
-    if (outer(s, c)) return petal(s, q.outside, face)
-    if (q.outside && c[1] < -d) return hinge
-  }, 1.5)
+  p.move(
+    (q, c) => {
+      if (!near(q)) return
+      const s = Math.sign(c[0])
+      if (q.outside && c[1] < -d) q.wing = true
+      if (outer(s, c)) {
+        q.sideFlap = true
+        return petal(s, q.outside, face)
+      }
+      if (q.outside && c[1] < -d) return hinge
+    },
+    1.5,
+    (ps) => {
+      // Each petal lands on the outside of its own face. Keep its side
+      // triangles in landing order when all three layers are flush.
+      function rank(q) {
+        const layer = q.wing ? 4 : q.outside ? 3 : 1
+        return q.face * (layer + (q.sideFlap ? 1 : 0))
+      }
+      return ps.sort((a, b) => rank(a) - rank(b))
+    },
+  )
 }
 export function crane() {
   const p = new Paper()
@@ -108,7 +123,7 @@ export function crane() {
   p.step(view)
   for (const face of signs)
     for (const s of signs)
-      p.fold(bottom, [s * Math.tan(11.25 * rad), 0], cheek(s), 180, (q) => q.face === face, 0.7)
+      p.fold(bottom, [s * Math.tan(11.25 * rad), 0], cheek(s), 180 * face, (q) => q.face === face, 0.7)
   p.step([-15, 14])
   // The two tips touch in space but belong to opposite corners of
   // the sheet. Their material labels keep the neighboring leg still.
@@ -122,9 +137,10 @@ export function crane() {
   const beak = [-0.25, 0.05]
   p.fold(beak, [-0.5, 0.138], [-0.35, 0.21], -180, (q) => q.neck)
   p.step([-20, 14])
-  const line = horizontal(-0.208)
+  // Hinge above the folded neck so the wings can clear it on both sides.
+  const line = horizontal(-0.04)
   p.divide(...line, (q) => q.wing)
-  p.tag('spread', ([x, y], q) => q.wing && y > -0.208)
+  p.tag('spread', ([x, y], q) => q.wing && y > -0.04)
   p.move((q) => (q.spread ? rotation(...line, 78 * q.face) : null))
   p.step([-34, 31])
   p.move((q) => (q.spread ? rotation(...line, 13 * q.face) : null))

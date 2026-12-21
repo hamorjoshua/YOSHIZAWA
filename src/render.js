@@ -44,18 +44,34 @@ function center(points) {
 }
 const sub = (a, b) => a.map((v, i) => v - b[i])
 export function prepare(step, view = step.view) {
-  const points = step.faces.flatMap((f) => f.points)
+  const points = step.vertices ?? step.faces.flatMap((f) => f.points)
   const origin = center(points)
   const matrix = angles(...view)
   const frame = bounds(points.map((p) => transform(matrix, sub(p, origin))))
   return { origin, matrix, frame, zoom: 1, pan: [0, 0] }
+}
+// The animated frame follows the guide's camera. A manual orbit can
+// project the same tip well outside it. Retain the planned scale and
+// center whenever they fit, correcting only the overflowing axes.
+// Apply the user's pan and zoom afterwards so inspection stays unrestricted.
+export function fitView(step, camera) {
+  const { origin, matrix } = camera
+  const points = step.vertices ?? step.faces.flatMap((f) => f.points)
+  const box = bounds(points.map((p) => transform(matrix, sub(p, origin))))
+  const frame = camera.frame.slice()
+  for (let i = 0; i < 2; i++) {
+    frame[i + 2] = Math.max(frame[i + 2], box[i + 2])
+    const room = (frame[i + 2] - box[i + 2]) / 2
+    frame[i] = Math.max(box[i] - room, Math.min(box[i] + room, frame[i]))
+  }
+  return { ...camera, frame }
 }
 const rgb = (color) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16))
 
 // Retain one raster per live canvas to avoid allocating full-screen buffers
 // on every pointer movement. Weak keys allow old guide strips to be collected.
 const rasters = new WeakMap()
-// Supersample still poses. During gestures use one sample per CSS pixel.
+// Supersample within the viewer's pixel budget.
 export function draw(canvas, step, color, camera = prepare(step), options = {}) {
   const { width = canvas.clientWidth, height = canvas.clientHeight, ratio = 2, margin = 0.88 } = options
   const W = Math.round(width * ratio),
@@ -98,21 +114,24 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
     const projected = pixels ? face.indices.map((i) => pixels[i]) : face.points.map(project)
     // A two-tone sheet has one surface; pick the visible side by winding.
     // Collinear edge vertices are normal where another crease ends.
-    const front =
-      projected.reduce((sum, [x, y], i) => {
-        const [u, v] = projected[(i + 1) % projected.length]
-        return sum + x * v - y * u
-      }, 0) > 0
+    const area = projected.reduce((sum, [x, y], i) => {
+      const [u, v] = projected[(i + 1) % projected.length]
+      return sum + x * v - y * u
+    }, 0)
+    const front = area > 0
     const rank = face.rank ?? 0
-    return { face, projected, front, priority: front ? -rank : rank }
+    return { face, projected, front, edgeOn: Math.abs(area) < 1e-5, priority: front ? -rank : rank }
   })
   // Test the outermost layers first. Most hidden pixels then need no
   // shading, even on a many-layer fold magnified to fill the screen.
   surfaces.sort((a, b) => b.priority - a.priority)
-  for (const { face, projected, front, priority } of surfaces) {
+  for (const { face, projected, front, edgeOn, priority } of surfaces) {
     const { points, light, white, reverseColor, edges } = face
     const isWhite = white === 'front' ? front : white === 'back' ? !front : white
-    const [r, g, bl] = isWhite ? (reverseColor ? rgb(reverseColor) : ivory) : ink
+    const [r, g, bl] = isWhite && !edgeOn ? (reverseColor ? rgb(reverseColor) : ivory) : ink
+    // Exactly side-on, rounding can flip the winding from frame to
+    // frame. Give the silhouette a consistent one-CSS-pixel ink line.
+    const thickness = edgeOn ? Math.max(1, Math.round(ratio)) : 1
     // Cover subpixel paper edges even when just one panel is edge-on.
     // Leave depth untouched so every solid face takes priority over this line.
     for (let j = 0; j < projected.length; j++) {
@@ -125,13 +144,17 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
       for (let i = 0; i <= count; i++) {
         const px = Math.round(x + (dx * i) / count),
           py = Math.round(y + (dy * i) / count)
-        if (px < 0 || px >= W || py < 0 || py >= H) continue
-        const index = (py * W + px) * 4
-        if (data[index + 3]) continue
-        data[index] = r * 0.8
-        data[index + 1] = g * 0.8
-        data[index + 2] = bl * 0.8
-        data[index + 3] = 255
+        for (let k = 0; k < thickness; k++) {
+          const x = px + (Math.abs(dx) < Math.abs(dy) ? k : 0)
+          const y = py + (Math.abs(dx) < Math.abs(dy) ? 0 : k)
+          if (x < 0 || x >= W || y < 0 || y >= H) continue
+          const index = (y * W + x) * 4
+          if (data[index + 3]) continue
+          data[index] = r * 0.8
+          data[index + 1] = g * 0.8
+          data[index + 2] = bl * 0.8
+          data[index + 3] = 255
+        }
       }
     }
     for (let i = 1; i < points.length - 1; i++) {
@@ -197,16 +220,16 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
           // Cellulose grain is fixed to the pixel lattice, without flicker.
           let noise = Math.imul(x, 374761393) + Math.imul(y, 668265263)
           noise = Math.imul(noise ^ (noise >>> 13), 1274126177)
-          const grain = (noise >> 24) * 0.063
+          const grain = (noise >> 24) * 0.032
           const sheen =
             grain +
             Math.max(0, lightness - 1) * 125 +
             strength *
-              (edge < ratio * 0.58
+              (edge < ratio * 0.5
                 ? isWhite
-                  ? -48
-                  : 34
-                : -Math.max(0, 1 - edge / (ratio * 7)) * (isWhite ? 17 : 21))
+                  ? -42
+                  : 34 * strength
+                : -Math.max(0, 1 - edge / (ratio * 3.5)) * (isWhite ? 22 : 28))
           data[k * 4] = r * lightness + sheen
           data[k * 4 + 1] = g * lightness * (isWhite ? 1 : lightness) + sheen
           data[k * 4 + 2] = bl * lightness + sheen

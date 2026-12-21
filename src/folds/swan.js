@@ -35,7 +35,7 @@ export function swan() {
   p.fold(...vertical(b), right, 180, (q) => q.tail, 0.65, 'pivot')
   p.fold(...axis([b, 0], 75), left, 180, (q) => q.pivot)
   p.step([16, 18])
-  const slope = Math.tan(11.25 * rad)
+  const slope = Math.tan(11.8 * rad)
   for (const s of both) p.fold(left, [0, -slope], down, 180 * s, (q) => !!q.north === s > 0, 1, 'slim')
   p.step(view)
   const base = [-0.2, 0]
@@ -52,7 +52,9 @@ export function swan() {
   const heading = 12
   p.fold(...axis(fold, 60), up, 180, (q) => q.neck, 1, 'long')
   p.step(view)
-  p.hold(axis(fold, 60), (q) => q.long, 42)
+  // Reopen the previous hinge toward the viewer. The tip doubles
+  // back on this side of the neck before the beak pleat closes.
+  p.hold(axis(fold, 60), (q) => q.long, -42)
   p.step([-12, 36])
   const at = (x) => along(fold, heading, x)
   const across = (x) => axis(at(x), heading + 90)
@@ -69,21 +71,27 @@ export function swan() {
   p.step(view)
   const crown = along(rise, 92, 0.155)
   p.fold(...axis(crown, 148), up, 180, (q) => q.head)
-  const secondary = [base, [b, -0.1]]
-  for (const s of both)
-    p.fold(...secondary, up, 180 * s, (q) => q.slim && !q.neck && !!q.north === s > 0, 0.75, 'second')
+  // Fold the exposed feather stack twice, clear of the neck. The
+  // second crease carries the first one along as the wing opens.
+  const wingBase = [-0.07, 0.057]
+  const secondary = [wingBase, [b, -0.08]]
+  const wing = [wingBase, [b, -0.19]]
+  const feather = (s) => (q) => q.slim && !q.neck && !!q.north === s > 0
+  for (const s of both) p.fold(...secondary, up, 180 * s, feather(s), 0.75, 'second')
   p.step(view)
-  const wing = [base, [b, -0.19]]
-  for (const s of both)
-    p.fold(...wing, up, 180 * s, (q) => q.kite && !q.slim && !q.neck && !!q.north === s > 0, 0.75, 'wing')
+  for (const s of both) p.fold(...wing, up, 180 * s, feather(s), 0.75, 'wing')
   p.step([-17, 26])
-  p.move((q) =>
-    q.wing
-      ? rotation(...wing, q.north ? -106 : 106)
-      : q.second
-        ? rotation(...secondary, q.north ? -134 : 134)
-        : null,
-  )
+  p.move((q) => {
+    if (!q.wing) return
+    const s = q.north ? 1 : -1
+    const lift = rotation(...wing, -s * 108)
+    if (!q.second) return lift
+    // At rest the wing has turned through 180 degrees. Reflect the
+    // secondary crease into that frame and let the tip trail the wing.
+    const local = rotation(...wing, 180 * s)
+    const fan = rotation(...secondary.map(([x, y]) => local([x, y, 0])), -s * 70)
+    return (v, t) => lift(fan(v, t * t), t)
+  })
   p.step([25, 25])
   return p
 }

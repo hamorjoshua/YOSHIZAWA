@@ -220,6 +220,8 @@ b {
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Separate the pale side of the sheet from the workspace at its outline. */
+  filter: drop-shadow(0 0 0.8px #4b352d73);
 }
 #shadow {
   position: absolute;

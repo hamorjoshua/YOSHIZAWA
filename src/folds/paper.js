@@ -16,6 +16,7 @@ export const rad = Math.PI / 180
 export const flat = ([x, y, z = 0]) => [x, y, z]
 const eps = 1e-8
 const still = (p) => p
+const smooth = (t) => t * t * (3 - 2 * t)
 const all = () => true
 export const middle = (points) => points.reduce((a, b, i) => mix(a, b, 1 / (i + 1)))
 export const side = ([x, y], [u, v], [a, b]) => (u - x) * (b - y) - (v - y) * (a - x)
@@ -140,7 +141,7 @@ export class Paper {
     if (p.points.some((v) => Math.abs(v[2]) > eps)) return p.history.at(-1).rank
     return (i + 1) * winding(p.points)
   }
-  move(transform, weight = 1, order) {
+  move(transform, weight = 1, order, timing = smooth) {
     const motions = this.panels.map((p) => transform(p, middle(p.points)) ?? still)
     this.panels.forEach((p, i) => {
       const fn = motions[i]
@@ -148,7 +149,7 @@ export class Paper {
       p.points = p.points.map((v) => fn(v, 1))
     })
     if (order) this.panels = order(this.panels)
-    this.actions.push({ weight, step: this.steps.length })
+    this.actions.push({ weight, step: this.steps.length, timing })
   }
   // Fold toward (+) or away from (-) the printed face. Only the
   // requested material may travel, and the hinge itself is stationary.
@@ -171,7 +172,7 @@ export class Paper {
           },
     )
   }
-  mark(a, b, inside, angle = 170, filter = all, weight = 1) {
+  mark(a, b, inside, angle = 170, filter = all, weight = 1.45) {
     this.divide(a, b, filter)
     const turn = around(a, b, inside, angle)
     this.move(
@@ -180,10 +181,15 @@ export class Paper {
           ? (v, t) => turn(v, Math.sin(Math.PI * t) ** 2)
           : null,
       weight,
+      // The sine curve already eases both halves of the precrease.
+      // Easing its clock again made the tip rush through each swing.
+      undefined,
+      (t) => t,
     )
   }
   turn(fn, weight = 0.55, flip = false) {
     this.move(() => fn, weight, flip ? (ps) => ps.reverse() : null)
+    this.actions.at(-1).turn = true
   }
   // Keep a folded section lifted while operating in its local plane.
   // Conjugate each intervening hinge by the lift, then close the section.
@@ -231,14 +237,17 @@ export class Paper {
       return { ...action, paths, start, motions }
     })
     keys.push({ start: points, paths: panels.map((p, i) => ({ rank: this.rank(p, i) })) })
-    // Remember the first bend of each edge. A precrease leaves a faint
-    // impression after opening. Future creases stay invisible, even
-    // when scrubbing backwards from the finished model.
+    // A precrease stays visible for its instruction, then fades away.
+    // Derive this from the playhead so reverse scrubbing is identical.
     const normal = (points) => {
       const c = middle(points)
       return unit(cross(sub(points[0], c), sub(points[1], c)))
     }
-    const bend = ([a, b], normals) => Math.min(1, Math.max(0, 1 - dot(normals[a], normals[b])) * 3)
+    const bend = ([a, b], normals) => {
+      const cosine = dot(normals[a], normals[b])
+      // Open hinges catch light. A closed fold gets only a soft shadow.
+      return Math.min(1, Math.max(0, 1 - cosine) * 3, 0.26 + 1.4 * (1 + cosine))
+    }
     const firstBend = new Map()
     for (const [j, { start, motions }] of keys.slice(0, -1).entries()) {
       const halfway = start.map((v, i) => motions[i](v, 0.5))
@@ -246,7 +255,7 @@ export class Paper {
       for (const { borders } of faces)
         for (const pair of borders) {
           if (pair.length === 2 && !firstBend.has(pair) && bend(pair, normals) > 0.01)
-            firstBend.set(pair, j + 0.5)
+            firstBend.set(pair, { start: j + 0.5, end: this.steps[keys[j].step].end })
         }
     }
     const evaluate = (j, t, view, roll, creases = []) => {
@@ -268,8 +277,10 @@ export class Paper {
       const normals = geometry.map((f) => normal(f.points))
       for (const [i, { borders }] of faces.entries()) {
         geometry[i].edges = borders.map((pair) => {
-          if (pair.length === 1) return 1
-          const impression = firstBend.get(pair) <= j + t ? 0.18 : 0
+          if (pair.length === 1) return 0.64
+          const mark = firstBend.get(pair)
+          const age = mark && j + t >= mark.start ? Math.max(0, j + t - mark.end) : 1
+          const impression = 0.18 * Math.max(0, 1 - 3 * age)
           return Math.max(impression, bend(pair, normals))
         })
       }
@@ -281,14 +292,18 @@ export class Paper {
       const start = prev?.end ?? 0
       if (t <= 0) return evaluate(start, 0, prev?.view ?? step.view, prev?.roll ?? step.roll, prev?.creases)
       if (t >= 1) return evaluate(step.end, 0, step.view, step.roll, step.creases)
-      const smooth = (x) => x * x * (3 - 2 * x)
       const view = mix(prev?.view ?? step.view, step.view, smooth(t))
-      const roll = step.roll + ((prev?.roll ?? step.roll) - step.roll) * (1 - smooth(t))
+      // When the instruction ends with turning the sheet over, keep
+      // earlier detail work steady until that turn actually begins.
+      const last = keys[step.end - 1]
+      const turnTime = last?.turn ? Math.max(0, 1 - ((1 - t) * step.duration) / last.weight) : t
+      const roll = step.roll + ((prev?.roll ?? step.roll) - step.roll) * (1 - smooth(turnTime))
       if (start === step.end) return evaluate(start, 0, view, roll)
       let time = step.duration * t,
         j = start
       while (j < step.end - 1 && time >= keys[j].weight) time -= keys[j++].weight
-      return evaluate(j, smooth(Math.min(1, time / keys[j].weight)), view, roll)
+      const { timing, weight } = keys[j]
+      return evaluate(j, timing(Math.min(1, time / weight)), view, roll)
     }
     return { uv, faces, keys, sample, steps: this.steps }
   }

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { buildGuide } from '../src/folds/index.js'
 import { prepare, orbit, draw } from '../src/render.js'
-import { scaleAt } from '../src/gestures.js'
+import { gestures, scaleAt } from '../src/gestures.js'
 
 const read = (name) => buildGuide(JSON.parse(readFileSync('guides/' + name, 'utf8')))
 for (const file of readdirSync('guides').filter((name) => name.endsWith('.json'))) {
@@ -58,4 +58,53 @@ test('zoom holds the pinch center fixed, even at its limits', () => {
     assert.ok(Math.abs((53 - state.pan[0]) / state.zoom - 41) < 1e-9)
     assert.ok(Math.abs((-6 - state.pan[1]) / state.zoom + 15) < 1e-9)
   }
+})
+
+test('pinch release and cancelled touches do not reset or rotate the viewer', () => {
+  const surface = {
+    setPointerCapture() {},
+    addEventListener() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 400, height: 300 }),
+  }
+  const orbits = []
+  let resets = 0,
+    zoom = 1,
+    timeStamp = 0
+  gestures(surface, {
+    move: (x, y, pan) => {
+      if (!pan) orbits.push([x, y])
+    },
+    zoom: (factor) => {
+      zoom *= factor
+    },
+    reset: () => resets++,
+  })
+  function touch(type, pointerId, clientX) {
+    timeStamp += 15
+    surface['onpointer' + type]({ button: 0, pointerId, clientX, clientY: 120, timeStamp })
+  }
+  const tap = (x) => {
+    touch('down', 1, x)
+    touch('up', 1, x)
+  }
+  tap(100)
+  touch('down', 1, 100)
+  touch('down', 2, 200)
+  touch('move', 2, 250)
+  touch('up', 2, 250)
+  touch('move', 1, 103)
+  touch('up', 1, 103)
+  tap(100)
+  tap(200)
+  touch('down', 1, 200)
+  touch('cancel', 1, 200)
+  tap(200)
+  assert.equal(resets, 0)
+  assert.equal(zoom, 1.5)
+  assert.deepEqual(orbits, [])
+  tap(202)
+  assert.equal(resets, 1)
+  touch('down', 1, 200)
+  touch('move', 1, 230)
+  assert.deepEqual(orbits, [[30, 0]])
 })

@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { createFold, sheet, buildGuide } from '../src/folds/index.js'
 import { frameFold } from '../src/folds/frame.js'
-import { sub, side, Paper, vertical } from '../src/folds/paper.js'
-import { draw, prepare } from '../src/render.js'
+import { sub, side, Paper, vertical, dot } from '../src/folds/paper.js'
+import { draw, prepare, angles, fitView } from '../src/render.js'
 const load = (id) => buildGuide(JSON.parse(readFileSync('guides/' + id + '.json')))
 const distance = (a, b) => Math.hypot(...sub(a, b))
 const near = (a, b, message) => assert.ok(Math.abs(a - b) < 1e-8, message)
-for (const id of ['crane', 'duck', 'fish', 'mouse', 'swan']) {
+
+const models = readdirSync('guides')
+  .filter((name) => name.endsWith('.json'))
+  .map((name) => name.slice(0, -5))
+  .filter(sheet)
+for (const id of models) {
   const guide = load(id)
   const { uv, faces, keys, sample } = sheet(id)
   test(id + ' is made entirely from one square, with only four original outside edges', () => {
@@ -44,6 +49,27 @@ for (const id of ['crane', 'duck', 'fish', 'mouse', 'swan']) {
             for (const b of indices.slice(j + 1)) {
               // Diagonals as well as edges rule out shear in quadrilaterals.
               near(distance(points[a], points[b]), distance(uv[a], uv[b]), message + ' length')
+            }
+          }
+        }
+      }
+    }
+  })
+  test(id + ' keeps tips in frame at normal zoom after rotating the camera', () => {
+    for (const i of guide.steps.keys()) {
+      const fold = createFold(guide, i)
+      const tracking = frameFold(fold)
+      for (const t of [0, 0.15, 0.29, 0.4, 0.5, 0.63, 0.81, 0.94, 1]) {
+        const pose = fold(t)
+        const planned = tracking(t)
+        for (const view of [pose.view, [90, 0], [180, 0], [0, 90], [48, -65], [-112, 23]]) {
+          const camera = { ...planned, matrix: angles(...view), zoom: 1, pan: [0, 0] }
+          const { frame, matrix, origin } = fitView(pose, camera)
+          for (const point of pose.vertices) {
+            const offset = sub(point, origin)
+            for (const axis of [0, 1]) {
+              const distance = Math.abs(dot(matrix[axis], offset) - frame[axis])
+              assert.ok(distance <= frame[axis + 2] / 2 + 1e-8, id + ' step ' + (i + 1) + ' at ' + t)
             }
           }
         }
@@ -93,7 +119,11 @@ test('a precrease lifts the paper and returns it flat', () => {
   const fold = createFold(load('duck'), 0)
   const height = (t) => Math.max(...fold(t).vertices.map((p) => Math.abs(p[2])))
   near(height(0), 0)
-  assert.ok(height(0.33) > 0.9)
+  // Each half swing covers 170 degrees. At the quarter points the
+  // corner is 85 degrees above the table, moving at its fastest.
+  near(height(0.25), Math.sin((85 * Math.PI) / 180))
+  near(height(0.5), Math.sin((170 * Math.PI) / 180))
+  near(height(0.75), height(0.25))
   near(height(1), 0)
 })
 test('static guides still work without trajectories', () => {
@@ -120,7 +150,7 @@ test('folded layers do not flash their reverse color on contact', () => {
     draw(canvas, pose, '#d83a26', camera, { width, height, ratio: 1, margin: 0.91 })
     return image.data.slice()
   }
-  for (const id of ['mouse', 'fish', 'swan']) {
+  for (const id of models) {
     const { sample, keys, steps } = sheet(id)
     for (const [i, step] of steps.entries()) {
       let time = 0
@@ -160,4 +190,18 @@ test('precreases leave a trace only after bending', () => {
   assert.ok(interior(1).some((v) => v > 0.1 && v < 0.3))
   assert.ok(interior(1).some((v) => v < 1e-8))
   assert.ok(interior(0).every((v) => v < 1e-8))
+})
+
+test('precrease marks fade on the following instruction and return on rewind', () => {
+  const p = new Paper()
+  p.mark(...vertical(0), [1, 0])
+  p.step([0, 0])
+  p.turn((v) => v)
+  p.step([0, 0])
+  const { faces, sample } = p.compile()
+  const crease = faces[0].borders.findIndex((pair) => pair.length === 2)
+  const trace = (t) => sample(1, t).faces[0].edges[crease]
+  assert.ok(trace(0) > trace(0.2) && trace(0.2) > 0)
+  near(trace(1), 0)
+  near(trace(0), sample(0, 1).faces[0].edges[crease])
 })
