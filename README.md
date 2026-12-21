@@ -1,5 +1,7 @@
 # Yoshizawa
 
+[<img src="public/icon-192.png" width="96" height="96" alt="Open Yoshizawa">](https://hamorjoshua.github.io/YOSHIZAWA/)
+
 An installable origami viewer. Drag the paper to turn it, pinch or scroll to zoom, and slide with two fingers or Shift-drag to pan. Double-tap to reset. Choose a step from the strip or use the arrow keys. The last step for each guide stays on this device.
 
 The opening pose previews the traditional Paper Crane. Choose it from Library to start at the beginning. The other guides follow the diagram numbers in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
@@ -26,7 +28,7 @@ npm run dev
 
 For installation and offline checks, run `npm run build` and `npm run preview`. Vite produces a static, relative-path site in `dist/`. Use HTTPS or localhost. The service worker caches the production assets. Close previous tabs and reopen to use a newly installed version. On iOS, use Share → Add to Home Screen. Open the installed app online once before going offline.
 
-The GitHub Actions workflow tests pushes to main and pull requests. To publish the standard build, set the repository's Pages source to GitHub Actions and manually run **Build Yoshizawa** on main.
+GitHub Actions tests pull requests and publishes the standard build to [GitHub Pages](https://hamorjoshua.github.io/YOSHIZAWA/) after successful tests on main. You can also run **Build Yoshizawa** manually on main.
 
 ## Link a personal copy
 
