@@ -15,7 +15,9 @@ export function angles(yaw, pitch) {
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const transform = (m, p) => m.map((row) => dot(row, p))
 export function orbit(m, dx, dy) {
-  const turn = angles(dx, dy)
+  return compose(angles(dx, dy), m)
+}
+export function compose(turn, m) {
   return turn.map((row) =>
     [0, 1, 2].map((i) =>
       dot(
@@ -93,7 +95,7 @@ export function draw(canvas, step, color, camera = prepare(step), options = {}) 
     const [first, second, third] = projected
     const front =
       (second[0] - first[0]) * (third[1] - first[1]) > (second[1] - first[1]) * (third[0] - first[0])
-    const isWhite = white === 'front' ? front : white
+    const isWhite = white === 'front' ? front : white === 'back' ? !front : white
     const [r, g, bl] = isWhite ? ivory : ink
     // Cover subpixel paper edges even when just one panel is edge-on.
     // Leave depth untouched so every solid face takes priority over this line.

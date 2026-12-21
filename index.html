@@ -34,7 +34,7 @@
           <h1 id="title"></h1>
           <div class="meta">
             <i id="difficulty" data-icon="ChartNoAxesColumnIncreasing"></i><span id="level"></span><b></b
-            ><i data-icon="Square"></i><span id="size"></span>
+            ><i id="size-icon" data-icon="Square"></i><span id="size"></span>
           </div>
         </div>
         <button class="float" id="expand" title="Focus mode" aria-label="Focus mode" aria-pressed="false">
@@ -55,8 +55,18 @@
           </button>
           <div class="float" id="choices" hidden></div>
         </div>
-        <div class="hint">
-          <i data-icon="Orbit"></i>Drag to rotate<b></b><i data-icon="Mouse"></i><span>Scroll to zoom</span>
+        <div id="transport" class="float" role="group" aria-label="Fold playback" hidden>
+          <button id="play" aria-controls="paper" title="Play fold (Space)"></button>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            max="1000"
+            value="1000"
+            aria-label="Fold progress"
+            aria-controls="paper"
+          />
+          <span id="progress" aria-hidden="true">100%</span>
         </div>
       </section>
       <section class="instructions" aria-label="Folding instructions">
@@ -102,6 +112,12 @@
         <button data-close aria-label="Close help"><i data-icon="X"></i></button>
       </div>
       <div class="scroll">
+        <h3>Watch a fold</h3>
+        <p>
+          Next step plays the fold into that step. Use Play fold to replay it. Drag the slider in either
+          direction to pause and inspect any point. You can rotate and zoom throughout. Complex folds simplify
+          some hidden layers. With reduced motion enabled, use Play fold to start each animation.
+        </p>
         <h3>Inspect the paper</h3>
         <p>
           Drag with one finger to rotate. Pinch to zoom and slide two fingers to pan. With a mouse, scroll to
@@ -114,7 +130,10 @@
           see the whole page. The 3D shapes are hand-built approximations.
         </p>
         <h3>Shortcuts</h3>
-        <p>Use ← and → for steps, WASD to rotate, + and − to zoom, R to reset, and F for focus mode.</p>
+        <p>
+          Use Space to play or pause in the viewer. Use ← and → for steps or to scrub when the slider has
+          focus, WASD to rotate, + and − to zoom, R to reset, and F for focus mode.
+        </p>
         <h3>Install</h3>
         <p>
           In your browser menu, choose Install app or Share → Add to Home Screen. Open the installed app once

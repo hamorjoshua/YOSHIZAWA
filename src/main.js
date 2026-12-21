@@ -12,8 +12,8 @@ import {
   RotateCcw,
   Box,
   ChevronDown,
-  Orbit,
-  Mouse,
+  Play,
+  Pause,
   BookOpen,
   ArrowLeft,
   ArrowRight,
@@ -22,7 +22,10 @@ import {
   ChevronLeft,
   RotateCw,
 } from 'lucide'
-import { prepare, draw, orbit } from './render.js'
+import { playback } from './playback.js'
+import { createFold } from './folds/index.js'
+import { frameFold } from './folds/frame.js'
+import { prepare, draw, orbit, angles, compose } from './render.js'
 import { gestures, scaleAt } from './gestures.js'
 import { setupBook } from './reader.js'
 
@@ -38,8 +41,6 @@ const icons = {
   RotateCcw,
   Box,
   ChevronDown,
-  Orbit,
-  Mouse,
   BookOpen,
   ArrowLeft,
   ArrowRight,
@@ -79,6 +80,29 @@ let guide,
   settle,
   preview = false
 const canvas = $('paper')
+let fold,
+  pose,
+  framing,
+  fixedView,
+  turn = 0
+const player = playback(seek, icon(Play), icon(Pause))
+const flips = (step) => Math.round(step.view[0] / 180) * 180
+function seek(t, moving) {
+  pose = fold(t)
+  Object.assign(camera, framing(t))
+  // A few instructions explicitly turn the paper over. Keep that part
+  // of the model's motion even when the viewer chose a fixed angle.
+  const from = flips(guide.steps[Math.max(0, index - 1)])
+  const angle = from + (flips(current()) - from) * t
+  if (!fixedView) camera.matrix = angles(...pose.view)
+  else if (turn !== angle) camera.matrix = compose(camera.matrix, angles(angle - turn, 0))
+  turn = angle
+  if (player.playing) {
+    cancelAnimationFrame(frame)
+    clearTimeout(settle)
+    paint(true)
+  } else refresh(moving)
+}
 let saved = {}
 try {
   saved = JSON.parse(localStorage.getItem('yoshizawa-progress')) ?? {}
@@ -117,7 +141,7 @@ for (const item of guides) {
   card.onclick = () => openGuide(item)
   $('guides').append(card)
 }
-function jump(n, immediate = false) {
+function jump(n, immediate = false, advance = false) {
   const total = guide.steps.length
   index = Math.max(0, Math.min(n, total - 1))
   if (!preview) {
@@ -145,9 +169,20 @@ function jump(n, immediate = false) {
     $('reference').querySelector('span').textContent = 'Lang · p. ' + (page - 7) + ' · Diagram ' + (index + 1)
     $('reference').onclick = () => book(page, step.diagram)
   }
-  reset()
+  const animation = createFold(guide, index)
+  fold = animation ?? (() => step)
+  framing = frameFold(fold)
+  if (!advance) {
+    camera = prepare(step)
+    fixedView = false
+    label('Free view')
+  }
+  player.load(!!animation, advance, step.creases?.length > 1 ? 4700 : 3200)
 }
-$('next').onclick = () => jump((index + 1) % guide.steps.length)
+function next() {
+  if (index < guide.steps.length - 1) jump(index + 1, false, true)
+}
+$('next').onclick = () => (index === guide.steps.length - 1 ? jump(0) : next())
 $('prev').onclick = () => jump(index - 1)
 function revealStep(immediate) {
   const strip = $('steps'),
@@ -164,22 +199,25 @@ function paint(moving = false) {
     h = canvas.clientHeight
   if (!w || !h) return
   const focus = document.body.classList.contains('focus')
-  const compact = w <= 700 && h > 260
-  let margin = w < 901 ? 0.63 : 0.72
-  if (focus) margin = 0.86
+  const compact = w <= 700 || window.innerHeight <= 500
+  let margin = w < 901 ? 0.66 : 0.77
+  if (focus && !compact) margin = Math.min(0.84, 1 - 146 / h)
   else if (compact) {
     // Reserve space for the title and the toolbar without shrinking wide poses.
     const [, , modelW, modelH] = camera.frame
-    margin = (0.87 * Math.min(w / modelW, (h - 148) / modelH)) / Math.min(w / modelW, h / modelH)
-  }
+    margin =
+      (0.93 * Math.min((w - 86) / modelW, (h - (h < 355 ? 132 : 157)) / modelH)) /
+      Math.min(w / modelW, h / modelH)
+  } else margin = Math.min(margin, 1 - 126 / h)
   const ratio = Math.min(moving ? 1 : 2, Math.sqrt((moving ? 1200000 : 3800000) / (w * h)))
-  draw(canvas, current(), guide.color, camera, { ratio, margin })
+  draw(canvas, pose, guide.color, camera, { ratio, margin })
   $('shadow').style.opacity = Math.max(0, 1 - Math.abs(camera.zoom - 1))
   $('shadow').style.translate = camera.pan[0] + 'px ' + camera.pan[1] + 'px'
 }
 function refresh(moving = true) {
   cancelAnimationFrame(frame)
   clearTimeout(settle)
+  if (player.playing) return
   frame = requestAnimationFrame(() => paint(moving))
   if (moving) settle = setTimeout(() => paint(), 120)
 }
@@ -197,7 +235,10 @@ function label(name) {
   for (const button of $('choices').children) button.setAttribute('aria-pressed', button.textContent === name)
 }
 function reset(name = 'Free view') {
-  camera = prepare(current(), views[name] ?? current().view)
+  fixedView = !!views[name]
+  camera.matrix = angles(...(views[name] ?? pose.view))
+  camera.pan = [0, 0]
+  camera.zoom = 1
   label(name)
   refresh(false)
 }
@@ -222,6 +263,7 @@ document.addEventListener('pointerdown', (e) => {
 function move(dx, dy, pan) {
   if (pan) camera.pan = [camera.pan[0] + dx, camera.pan[1] + dy]
   else {
+    fixedView = true
     camera.matrix = orbit(camera.matrix, dx * 0.45, dy * 0.45)
     label('Free view')
   }
@@ -244,9 +286,21 @@ $('expand').onclick = () => {
 }
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]')) return
+  if (e.key === ' ' && !e.target.closest('button')) {
+    e.preventDefault()
+    if (!e.repeat) player.toggle()
+    return
+  }
+  if (
+    e.target === $('scrub') &&
+    ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(e.key)
+  )
+    return
   const action = {
-    ArrowRight: () => jump(index + 1),
-    ArrowLeft: () => jump(index - 1),
+    ArrowRight: next,
+    ArrowLeft: () => {
+      if (index > 0) jump(index - 1)
+    },
     Home: () => jump(0),
     End: () => jump(guide.steps.length - 1),
     a: () => move(-25, 0),
@@ -281,5 +335,4 @@ else {
 }
 new ResizeObserver(() => refresh(false)).observe(canvas)
 new ResizeObserver(() => revealStep(true)).observe($('steps'))
-if (matchMedia('(pointer:coarse)').matches) document.querySelector('.hint span').textContent = 'Pinch to zoom'
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

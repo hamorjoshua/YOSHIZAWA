@@ -141,6 +141,7 @@ main {
   min-height: 0;
 }
 #stage {
+  container-type: size;
   position: relative;
   flex: 1;
   min-height: 345px;
@@ -171,8 +172,7 @@ h1,
     serif;
   letter-spacing: -0.023em;
 }
-.meta,
-.hint {
+.meta {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -209,7 +209,7 @@ b {
 }
 #surface {
   position: absolute;
-  inset: 0;
+  inset: 0 0 40px;
 }
 #surface:active,
 #document:active {
@@ -295,6 +295,7 @@ b {
 }
 #choices {
   max-height: min(60dvh, 320px);
+  max-height: min(320px, 100cqh - 100px);
   overflow: auto;
   position: absolute;
   bottom: calc(100% + 8px);
@@ -311,21 +312,83 @@ b {
 #choices [aria-pressed='true'] {
   color: var(--red);
 }
-.hint {
+#transport {
   position: absolute;
-  bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
-  pointer-events: none;
-  white-space: nowrap;
-  font-size: 13.5px;
-  color: #78766e;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  width: min(430px, 48%);
+  padding: 3px 15px 3px 3px;
+  gap: 12px;
+  user-select: none;
 }
-.hint svg {
+#play {
+  min-width: 103px;
+  gap: 8px;
+  font-size: 14px;
+  color: #bb301f;
+}
+#play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+#progress {
+  min-width: 39px;
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--sub);
+}
+#scrub {
+  --at: 100%;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  margin: 0;
+  height: 42px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 5px;
+}
+#scrub::-webkit-slider-runnable-track {
+  border-radius: 4px;
+  height: 5px;
+  background: linear-gradient(to right, var(--red) var(--at), #e3e0d8 var(--at));
+}
+#scrub::-moz-range-track {
+  border-radius: 4px;
+  height: 5px;
+  background: linear-gradient(to right, var(--red) var(--at), #e3e0d8 var(--at));
+}
+#scrub::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -6px;
+  border-radius: 50%;
   width: 17px;
+  height: 17px;
+  background: var(--red);
+  border: 2px solid var(--shell);
+  box-shadow:
+    0 0 0 1px #802c2033,
+    0 1px 3px #48201533;
 }
-.hint b {
-  margin: 0 7px;
+#scrub::-moz-range-thumb {
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  background: var(--red);
+  border: 2px solid var(--shell);
+  box-shadow:
+    0 0 0 1px #802c2033,
+    0 1px 3px #48201533;
+}
+.focus #transport {
+  bottom: calc(18px + var(--safe));
 }
 .instructions {
   border-top: 1px solid var(--line);
@@ -450,8 +513,7 @@ p {
 }
 body.focus header,
 body.focus .instructions,
-body.focus .identity,
-body.focus .hint {
+body.focus .identity {
   display: none;
 }
 .focus #stage {
@@ -611,8 +673,9 @@ small,
   #prev span {
     display: none;
   }
-  .hint {
-    left: 55%;
+  #transport {
+    left: 54%;
+    width: 46%;
   }
   #count {
     padding-right: 12px;
@@ -680,43 +743,6 @@ small,
     min-width: 40px;
     min-height: 40px;
     border-radius: 10px;
-  }
-  #tools {
-    top: auto;
-    bottom: 16px;
-    display: flex;
-    gap: 8px;
-    transform: none;
-  }
-  .group {
-    display: flex;
-  }
-  .group button {
-    width: 40px !important;
-  }
-  #plus:after {
-    top: 8px;
-    bottom: 8px;
-    height: auto;
-    width: 1px;
-    left: auto;
-    right: -1px;
-  }
-  #minus {
-    order: -1;
-    border-right-color: var(--line);
-    border-radius: 0 !important;
-  }
-  #views {
-    bottom: 16px;
-  }
-  #view {
-    font-size: 13px;
-    padding: 0 11px;
-    gap: 7px;
-  }
-  .hint {
-    display: none;
   }
   #shadow {
     bottom: 21%;
@@ -790,9 +816,6 @@ small,
   #smaller {
     margin-left: 2px;
   }
-  .focus #tools {
-    bottom: calc(20px + var(--safe));
-  }
 }
 @media (max-height: 710px) and (min-width: 701px) {
   header {
@@ -809,8 +832,8 @@ small,
   #views {
     bottom: 15px;
   }
-  .hint {
-    bottom: 26px;
+  #transport {
+    bottom: 12px;
   }
   #stage {
     min-height: 280px;
@@ -830,24 +853,11 @@ small,
     min-width: 0;
     min-height: 0;
   }
-  #tools {
-    right: 10px;
-    bottom: 8px;
-    top: auto;
-    transform: none;
-    display: flex;
-  }
-  .group {
-    display: flex;
-  }
   #expand {
     top: 8px;
     right: 10px;
   }
-  #views {
-    bottom: 8px;
-    left: 8px;
-  }
+
   .identity {
     top: 10px;
     left: 12px;
@@ -855,7 +865,6 @@ small,
   h1 {
     font-size: 24px;
   }
-  .hint,
   .meta {
     display: none;
   }
@@ -942,15 +951,117 @@ small,
   #guides small {
     font-size: 11px;
   }
+  .meta {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .meta b {
+    margin: 0 2px;
+  }
+}
+
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  #surface {
+    inset: 0;
+  }
+  #transport {
+    bottom: 14px;
+    left: 50%;
+    width: min(440px, 100% - 2 * var(--gap));
+    gap: 8px;
+    padding: 0 12px 0 0;
+  }
+  #play {
+    min-width: 94px;
+    font-size: 13px;
+  }
   #tools {
+    gap: 7px;
+    right: max(8px, var(--gap) - 6px);
+  }
+  .group button {
+    width: 38px !important;
+    min-width: 38px !important;
+  }
+  #views,
+  .focus #views {
+    top: 20px;
+    bottom: auto;
+    left: auto;
+    right: calc(var(--gap) + 49px);
+  }
+  .focus #views {
+    top: calc(24px + var(--safe-top));
+  }
+  #view {
+    padding: 0 8px;
     gap: 3px;
+    min-height: 40px;
+    border-radius: 10px;
+  }
+  #view span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #choices {
+    top: calc(100% + 6px);
+    bottom: auto;
+    right: 0;
+    min-width: 128px;
+    max-height: min(320px, 100cqh - 145px);
+  }
+  #views {
+    z-index: 1;
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  #choices {
-    max-height: calc(100dvh - 125px);
+  #views,
+  .focus #views {
+    top: 8px;
+    right: 62px;
   }
-  #plus:after {
+  .focus #expand {
+    top: 8px;
+  }
+  #transport {
+    bottom: 6px;
+    width: min(440px, 100% - 20px);
+  }
+  #tools {
+    right: 10px;
+    gap: 4px;
+  }
+  #tools button,
+  #expand {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  #choices {
+    max-height: min(320px, 100cqh - 120px);
+  }
+}
+
+@media (max-width: 405px) and (orientation: portrait) {
+  h1 {
+    font-size: clamp(23px, 7.4vw, 30px);
+  }
+  #view svg:last-child {
+    display: none;
+  }
+  #views,
+  .focus #views {
+    right: calc(var(--gap) + 47px);
+  }
+}
+@media (max-width: 355px) and (orientation: portrait) {
+  .meta b,
+  .meta #size,
+  .meta #size-icon {
     display: none;
   }
 }

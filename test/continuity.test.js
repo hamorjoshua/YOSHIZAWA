@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { createFold } from '../src/folds/index.js'
 import { draw, prepare } from '../src/render.js'
 
 // Use the coordinates *after* JSON rounding, and triangulate the same way
@@ -100,6 +101,22 @@ for (const name of readdirSync('guides').filter((f) => f.endsWith('.json'))) {
       } catch (error) {
         error.message = 'Step ' + (index + 1) + ' (' + step.title + '): ' + error.message
         throw error
+      }
+    }
+  })
+  test(guide.title + ' stays connected while folding', () => {
+    for (const [index, step] of guide.steps.entries()) {
+      const fold = createFold(guide, index)
+      if (!fold) continue
+      for (const t of [0.03, 0.18, 0.37, 0.5, 0.68, 0.86, 0.97]) {
+        try {
+          const pose = fold(t)
+          checkSheet(pose)
+          for (const view of [pose.view, [40, -37], [147, 53]]) checkSilhouette(pose, view)
+        } catch (error) {
+          error.message = 'Step ' + (index + 1) + ' (' + step.title + ') at ' + t + ': ' + error.message
+          throw error
+        }
       }
     }
   })
