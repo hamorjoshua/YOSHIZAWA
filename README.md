@@ -28,6 +28,10 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Dragonfly | 34–36 | 31 |
 | Bald Eagle | 37–40 | 31 |
 
+**Library → Other 3D guides → Penguin** follows the 28 numbered steps on printed pages 108–113. Start with a black and white square, white side up. A 10-inch square makes a bird about 6 inches tall. The guide works offline without a PDF.
+
+Use **Book fold** for the beak pocket, body pleats, tail and foot tucks. The **3D variation** reopens the top corner to make a long kite, forms the two beak tips with a crimp and turns out each toe for balance.
+
 **Library → Flowers** has three independent guides adapted from James Minoru Sakoda’s chapter “Beginning Lessons on Paper Folding.” Each starts with a square and saves its own step. The page numbers refer to the printed pages. No PDF is needed.
 
 | Flower | Printed pages | 3D steps |

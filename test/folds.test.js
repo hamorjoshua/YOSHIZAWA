@@ -171,6 +171,33 @@ function contacts(id) {
   return vertices.filter(([, y]) => y - floor < 1e-8)
 }
 
+test('the penguin opens its beak and spreads the two side corners into wings', () => {
+  const { uv, sample, steps } = sheet('penguin')
+  assert.equal(steps.length, 28)
+  const { vertices } = sample(steps.length - 1, 1)
+  const corner = (x, y) => vertices[uv.findIndex(([u, v]) => u === x && v === y)]
+  const [billX, billY] = corner(0, 1)
+  assert.ok(billX < -0.25 && billY > 0.35)
+  assert.ok(vertices.some(([x, y]) => x < billX && y > billY + 0.03), 'missing upper beak')
+  assert.ok(corner(0, -1)[0] > 0.4, 'tail should project behind the legs')
+
+  const left = corner(-1, 0)
+  const right = corner(1, 0)
+  near(left[0], right[0])
+  near(left[1], right[1])
+  near(left[2], -right[2])
+  assert.ok(Math.abs(left[2]) > 0.02)
+})
+
+test('the penguin rests on two separate level soles', () => {
+  const floor = contacts('penguin')
+  for (const s of [-1, 1]) {
+    const sole = floor.filter(([, , z]) => s * z > 0.05)
+    const xs = sole.map(([x]) => x)
+    assert.ok(Math.max(...xs) - Math.min(...xs) > 0.04, 'missing flat sole on side ' + s)
+  }
+})
+
 // Look through a flat stack from back to front. Identify material using
 // its original side and whether it moved between two diagram positions.
 function layersAt(sample, step, point) {
