@@ -173,21 +173,38 @@ function contacts(id) {
 
 // Look through a flat stack from back to front. Identify material using
 // its original side and whether it moved between two diagram positions.
-// Adjacent panels of the same packet count as one layer here.
-function layerStack(id, before, step, point) {
-  const { uv, sample } = sheet(id)
-  const open = sample(before - 1, 1).vertices
-  const layers = sample(step - 1, 1)
+function layersAt(sample, step, point) {
+  return sample(step - 1, 1)
     .faces.filter(({ points, rank }) =>
       points.every((a, j) => Math.sign(rank) * side(a, points[(j + 1) % points.length], point) > 1e-8),
     )
     .sort((a, b) => Math.abs(a.rank) - Math.abs(b.rank))
-    .map(({ points, indices }) => {
-      const far = middle(indices.map((i) => uv[i]))[1] < 0
-      const folded = points.some((p, j) => distance(p, open[indices[j]]) > 1e-8)
-      if (folded) return far ? 'far tip' : 'near tip'
-      return far ? 'back' : 'front'
-    })
+}
+
+// Compare a stack to its last flat pose by following the same pieces of
+// paper. A rear tuck has the same outline as a sink, but leaves a moved
+// layer exposed on the back.
+function assertEnclosed(id, before, after, point) {
+  const { sample } = sheet(id)
+  const flat = sample(before - 1, 1).vertices
+  const moved = layersAt(sample, after, point).map(({ indices, points }) =>
+    indices.some((i, j) => distance(flat[i], points[j]) > 1e-8),
+  )
+  assert.ok(moved.includes(true))
+  assert.equal(moved[0], false)
+  assert.equal(moved.at(-1), false)
+}
+
+// Adjacent panels of the same packet count as one layer here.
+function layerStack(id, before, step, point) {
+  const { uv, sample } = sheet(id)
+  const open = sample(before - 1, 1).vertices
+  const layers = layersAt(sample, step, point).map(({ points, indices }) => {
+    const far = middle(indices.map((i) => uv[i]))[1] < 0
+    const folded = points.some((p, j) => distance(p, open[indices[j]]) > 1e-8)
+    if (folded) return far ? 'far tip' : 'near tip'
+    return far ? 'back' : 'front'
+  })
   return layers.filter((layer, i) => layer !== layers[i - 1])
 }
 
@@ -257,6 +274,24 @@ test('the swan wraps the neck outside, reverses it inside and keeps the beak bet
   }
 })
 
+test('King Tut sinks the original center inside the rim and frees two separate ornaments', () => {
+  const { sample, uv } = sheet('kingTut')
+  const center = uv.findIndex(([x, y]) => x === 0 && y === 0)
+  const rim = Math.SQRT1_2 - 1
+  near(sample(11, 1).vertices[center][1], 2 * rim)
+  for (const sign of [-1, 1]) assertEnclosed('kingTut', 10, 12, [sign * 0.043, -0.42])
+
+  const tips = uv.flatMap(([x, y], i) =>
+    Math.abs(x - 1) + Math.abs(y) < 1e-8 || Math.abs(y - 1) + Math.abs(x) < 1e-8 ? [i] : [],
+  )
+  assert.equal(tips.length, 2)
+  const folded = sample(19, 1).vertices
+  near(distance(folded[tips[0]], folded[tips[1]]), 0)
+  const [a, b] = tips.map((i) => sample(21, 1).vertices[i])
+  assert.ok(a[0] * b[0] < 0)
+  for (const i of tips) assert.ok(sample(21, 1).vertices[i][1] < sample(20, 1).vertices[i][1])
+})
+
 test('King Tut opens a symmetric crown and lifts the face clear of the headdress', () => {
   const { sample } = sheet('kingTut')
   const crown = sample(10, 1).vertices
@@ -276,6 +311,14 @@ test('the gerbil reverses the tail and rests on both feet and its seat', () => {
   const tail = uv.findIndex(([, y]) => y === 1)
   near(sample(4, 1).vertices[tail][1], 1)
   near(sample(5, 1).vertices[tail][0], 1 / Math.sqrt(3) - 1)
+  const raised = sample(10, 1).vertices[tail]
+  assert.ok(raised[1] > 0.55)
+  const nose = uv.findIndex(([x, y]) => x === 0 && y === -1)
+  assert.ok(sample(12, 1).vertices[nose][1] < sample(11, 1).vertices[nose][1])
+  const wrap = sample(13, 0.5).vertices
+  for (const sign of [-1, 1]) assert.ok(wrap.some(([x, y, z]) => x < 0 && y > 0.4 && sign * z > 0.01))
+  const bent = sample(13, 1).vertices[tail]
+  assert.ok(bent[0] < raised[0] && bent[1] < raised[1])
   const floor = contacts('gerbil')
   assert.ok(floor.some(([x]) => x < 0))
   for (const sign of [-1, 1]) {
@@ -364,6 +407,20 @@ test('the seated lady releases all four corners into two matching pairs', () => 
   }
 })
 
+test('the nun reverses both sleeves inside before bowing the hood and tucking the arms', () => {
+  const { uv, sample } = sheet('nun')
+  assertEnclosed('nun', 12, 13, [-0.24, -0.27])
+  for (const sign of [-1, 1]) {
+    const corner = uv.findIndex(([x, y]) => x === sign && Math.abs(y - 0.5) < 1e-8)
+    const hand = uv.findIndex(([x, y]) => x === sign && Math.abs(y - 11 / 12) < 1e-8)
+    near(distance(sample(11, 1).vertices[corner], [0, -0.55, 0]), 0)
+    near(distance(sample(12, 1).vertices[corner], [-0.4, -0.15, 0]), 0)
+    assert.ok(sample(13, 1).vertices[hand][0] < -0.55)
+  }
+  const hood = uv.findIndex(([x, y]) => x === 0 && y === 1)
+  assert.ok(sample(13, 1).vertices[hood][1] < sample(12, 1).vertices[hood][1] - 0.1)
+})
+
 test('the nun rests on the hem with both feet projecting to the left', () => {
   const floor = contacts('nun')
   assert.ok(
@@ -379,6 +436,22 @@ test('the kangaroo stands on its tail and both feet', () => {
   for (const side of [-1, 0, 1]) {
     const xs = stance(side).map(([x]) => x)
     assert.ok(Math.max(...xs) - Math.min(...xs) > 0.09, 'missing flat contact on side ' + side)
+  }
+})
+
+test('the rocket tucks both pairs of center triangles inside the base', () => {
+  const { sample, uv } = sheet('rocket')
+  assertEnclosed('rocket', 7, 8, [0.011, -0.855])
+  assertEnclosed('rocket', 10, 11, [0.012, -0.94])
+  for (const sign of [-1, 1]) {
+    const first = uv.findIndex(([x, y]) => x === 0 && y === sign)
+    const second = uv.findIndex(([x, y]) => x === sign && y === 0)
+    const turned = sample(7, 1).vertices
+    assert.ok(turned[first][1] > -0.8)
+    near(turned[second][1], -1)
+    const closed = sample(10, 1).vertices
+    near(distance(closed[first], turned[first]), 0)
+    assert.ok(closed[second][1] > -0.92)
   }
 })
 

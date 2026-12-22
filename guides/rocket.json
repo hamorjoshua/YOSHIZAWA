@@ -55,12 +55,13 @@
     },
     {
       "title": "Tuck in the sides",
-      "description": "Fold the outside edges into the model on both faces. The animation turns the layers like pages and uses two narrow folds to keep the leg tips free.",
+      "description": "Open a gap between the outside layers. Turn each side edge away from you and into the gap as far as it will go. Keep the four bottom points loose. Repeat behind.",
       "diagram": [
         286,
         483,
         166
-      ]
+      ],
+      "animation": "Turn the layers like pages. Use two narrow folds on each side to tuck the edges and leave the leg tips free."
     },
     {
       "title": "Swing the legs out",
@@ -72,8 +73,8 @@
       ]
     },
     {
-      "title": "Fold up the center",
-      "description": "Bring the small triangle between the legs up on each face. Lang tucks it inside. The animation leaves the reverse color visible.",
+      "title": "Hide the center triangles",
+      "description": "Lift the triangle between the front legs just enough to reach underneath. Mountain-fold the tip up inside. Close the layers over the tucked point and repeat on the back.",
       "diagram": [
         656,
         478,
@@ -90,31 +91,34 @@
       ]
     },
     {
-      "title": "Narrow each leg",
-      "description": "Fold the long edges toward the middle of each pointed leg. The animation uses a narrow fold in place of the swivel at the base. Repeat behind.",
+      "title": "Swivel the leg bases",
+      "description": "Bring each lower edge of the kite up to narrow a leg. Let the bottom triangle swing up with it. Squash the pocket that opens at the joint and remake the small pleats from step 7. Repeat behind.",
       "diagram": [
         287,
         639,
         160
-      ]
+      ],
+      "animation": "Fold the long edges toward the middle of each pointed leg. Repeat on the back, keeping the bases narrow."
     },
     {
-      "title": "Finish the base",
-      "description": "Fold up the two remaining bottom triangles. Separate the layers at the base just enough to get a finger between them.",
+      "title": "Open the base",
+      "description": "Tuck the two remaining triangles up inside as in step 8. Open the bottom with a fingertip. Space the four legs evenly around the body so each tip can touch the table.",
       "diagram": [
         472,
         636,
         158
-      ]
+      ],
+      "animation": "Lift each of the remaining triangles, turn its point up underneath and close the layers over it. The base opens in the last step."
     },
     {
-      "title": "Spread the landing legs",
-      "description": "Open the base and space the four legs around the body. Flare the ends outward so the four tips can support the rocket.",
+      "title": "Stand the rocket",
+      "description": "Set the rocket on all four points. Look down from above and adjust the spacing until the body stands straight.",
       "diagram": [
         651,
         634,
         155
-      ]
+      ],
+      "animation": "Open the base and space the four legs around the body. Flare the ends outward so the four tips can support the rocket."
     }
   ]
 }

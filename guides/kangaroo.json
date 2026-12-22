@@ -100,12 +100,13 @@
     },
     {
       "title": "Reverse the tail down",
-      "description": "Reopen the right flaps. Reverse the upright point down and left along the hidden diagonal. The animation also sets the tail tip early to clear the hind legs.",
+      "description": "Reverse the upright tail point down and left along the diagonal hidden under the top layer. Reopen the two valley folds on the right. Leave the tail tip long for now.",
       "diagram": [
         583,
         625,
         180
-      ]
+      ],
+      "animation": "Reopen the right flaps. Reverse the upright point down and left along the hidden diagonal. The animation also sets the tail tip early to clear the hind legs."
     },
     {
       "title": "Start the hind legs",
@@ -139,23 +140,25 @@
     },
     {
       "title": "Shape the four legs",
-      "description": "Rabbit-ear the two short points down to form the arms. Bend the lower part of each hind leg forward to make a long, flat foot.",
+      "description": "Rabbit-ear a short flap toward the right. Bisect its right angle and pinch a second crease one third of the way from the top edge to the vertical. Join their meeting point to the belly. Reverse the lower two thirds of the long leg forward. Repeat behind.",
       "page": 25,
       "diagram": [
         130,
         296,
         258
-      ]
+      ],
+      "animation": "Rabbit-ear the two short points down to form the arms. Bend the lower part of each hind leg forward to make a long, flat foot."
     },
     {
-      "title": "Lift the neck",
-      "description": "Line up the tail with the soles. Tuck in the toes and turn the tiny paws forward. Lift the remaining long point along the sloping neck crease.",
+      "title": "Set the feet, tail and neck",
+      "description": "Reverse the tail so its underside lines up with both soles. Reverse the rear toes inward to blunt them and the front tips forward for paws. Reverse the long neck point up.",
       "page": 25,
       "diagram": [
         380,
         285,
         264
-      ]
+      ],
+      "animation": "The tail tip is already folded. Align it with the soles, tuck the toes, turn the paws forward and lift the long neck point."
     },
     {
       "title": "Flatten the neck",
@@ -198,34 +201,37 @@
       ]
     },
     {
-      "title": "Separate the ear",
-      "description": "Gather the layers at the top of the neck. Fold the narrow point back over the head to separate the ear from the muzzle.",
+      "title": "Separate the ears",
+      "description": "Pinch the neck into a rabbit ear through all its layers. Let the long head flap and the two shorter ear layers separate as the neck narrows.",
       "page": 25,
       "diagram": [
         651,
         439,
         150
-      ]
+      ],
+      "animation": "Gather the layers at the top of the neck. Fold the narrow point back over the head to separate the ear from the muzzle."
     },
     {
       "title": "Set the head angle",
-      "description": "Settle the head and press the layers flat. Lift the narrow point above the head, leaving a short, square end for the muzzle.",
+      "description": "Swing the longer flap down for the muzzle. Hold the ears up as you let the new creases form at the neck. Flatten the head on both sides.",
       "page": 25,
       "diagram": [
         118,
         607,
         164
-      ]
+      ],
+      "animation": "Settle the head and press the layers flat. Lift the narrow point above the head, leaving a short, square end for the muzzle."
     },
     {
-      "title": "Tip the ear forward",
-      "description": "Bend the slender tip toward the muzzle. Keep the front of the face blunt, then turn the kangaroo back to face right.",
+      "title": "Shape the ears and muzzle",
+      "description": "Bring both ear tips forward with small valley folds. Reverse the point of the muzzle inside to shorten the face, then turn the model over.",
       "page": 25,
       "diagram": [
         332,
         604,
         188
-      ]
+      ],
+      "animation": "Bend the slender tip toward the muzzle. Keep the front of the face blunt, then turn the kangaroo back to face right."
     },
     {
       "title": "Stand the kangaroo",

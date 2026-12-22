@@ -64,42 +64,46 @@
     },
     {
       "title": "Release the hidden point",
-      "description": "Open the pocket again. Let the innermost layer swing out as the sides come back together. A new sharp point extends to the right.",
+      "description": "Open the last fold partway. Peel the cover layer out and around the edge so its inner face turns outward. Close the sides with a new point extending right.",
       "diagram": [
         558,
         744,
         316
-      ]
+      ],
+      "animation": "Open the pocket again. Let the innermost layer swing out as the sides come back together. A new sharp point extends to the right."
     },
     {
-      "title": "Prepare the reverse",
-      "description": "Open the center until you can see the small triangle. Bend its point down and reopen it to mark the crease for the squash.",
+      "title": "Reverse the point down",
+      "description": "Open the point just enough to push it down between the sides. Continue the diagonal crease under the covering layer to the center line. The tip reaches the base.",
       "page": 33,
       "diagram": [
         198,
         91,
         316
-      ]
+      ],
+      "animation": "Open the center until you can see the small triangle. Bend its point down and reopen it to mark the crease for the squash."
     },
     {
       "title": "Spread the pocket",
-      "description": "Bring the small point down again. Separate the outer corners and let the two sides of the pocket rise as you draw them together.",
+      "description": "Pull the two low flaps apart until they stop. Let the top of the pocket rise as you begin to press the point between them flat.",
       "page": 33,
       "diagram": [
         570,
         91,
         316
-      ]
+      ],
+      "animation": "Bring the small point down again. Separate the outer corners and let the two sides of the pocket rise as you draw them together."
     },
     {
-      "title": "Press the center flat",
-      "description": "Guide the raised folds toward the middle. Flatten the pocket into a small diamond with its bottom point on the long edge.",
+      "title": "Flatten the spread squash",
+      "description": "Hold both lower corners down. Press the raised tip toward the table. Spread the three corners of the little flat triangle outward until the entire pocket lies flat, then sharpen its creases.",
       "page": 33,
       "diagram": [
         198,
         289,
         316
-      ]
+      ],
+      "animation": "Guide the raised folds toward the middle. Flatten the pocket into a small diamond with its bottom point on the long edge."
     },
     {
       "title": "Narrow the diamond",
@@ -142,14 +146,15 @@
       ]
     },
     {
-      "title": "Narrow the shoulders",
-      "description": "Fold in the remaining sloping edges from the top point. Match the width of the lower half.",
+      "title": "Reverse the remaining edges",
+      "description": "Reverse each exposed edge inside. Pinch the two sloping creases first, then let a short vertical valley form between them as the layers close.",
       "page": 33,
       "diagram": [
         442,
         667,
         146
-      ]
+      ],
+      "animation": "Fold in the remaining sloping edges from the top point. Match the width of the lower half."
     },
     {
       "title": "Close the body",
@@ -173,83 +178,91 @@
     },
     {
       "title": "Bring the legs forward",
-      "description": "Take one short point from each side and angle it out to the right. Keep the single tail point facing down.",
+      "description": "Part the layers at the base of the short point. Reverse the point forward between them, then do the same on the back.",
       "page": 34,
       "diagram": [
         289,
         170,
         228
-      ]
+      ],
+      "animation": "Take one short point from each side and angle it out to the right. Keep the single tail point facing down."
     },
     {
-      "title": "Mark the ankles",
-      "description": "Fold and reopen the end of each leg to mark matching ankle creases. Leave the leg tips extended.",
+      "title": "Open both leg points",
+      "description": "Open the near leg along its length. Flatten it into a broad point with the center crease showing. Turn the bird over and open the far leg the same way.",
       "page": 34,
       "diagram": [
         487,
         170,
         228
-      ]
+      ],
+      "animation": "Fold and reopen the end of each leg to mark matching ankle creases. Leave the leg tips extended."
     },
     {
-      "title": "Tuck the tips",
-      "description": "Fold both tips back at the marks. Keep the two folds aligned so the feet will be the same length.",
+      "title": "Narrow the legs",
+      "description": "Fold the two long edges of the open point in to its center crease. Match the edges at the tip and repeat on the far leg.",
       "page": 34,
       "diagram": [
         661,
         170,
         228
-      ]
+      ],
+      "animation": "Fold both tips back at the marks. Keep the two folds aligned so the feet will be the same length."
     },
     {
       "title": "Lower the wings",
-      "description": "Swing each long top flap down over its own side of the body. Keep the folded feet clear.",
+      "description": "Close each narrow leg in half on its center crease. Bring the long point down from the top over the folded leg on each side. Leave the ends of the legs free.",
       "page": 34,
       "diagram": [
         133,
         506,
         228
-      ]
+      ],
+      "animation": "Swing each long top flap down over its own side of the body. Keep the folded feet clear."
     },
     {
       "title": "Sweep the wings back",
-      "description": "Lift each wing again and lower it on a slant. Both tips should reach back to the left while the tail still points down.",
+      "description": "Pivot the long wing to the left. Let its shoulder slide right as the wing turns. Flatten the new creases and match the wing behind it.",
       "page": 34,
       "diagram": [
         285,
         506,
         228
-      ]
+      ],
+      "animation": "Lift each wing again and lower it on a slant. Both tips should reach back to the left while the tail still points down."
     },
     {
       "title": "Shape the head and feet",
-      "description": "Fold the top point down on a slant. Turn the tip of each foot forward across the ankle fold.",
+      "description": "Reverse the top point down inside the neck. Fold the sharp shoulder tip behind. Make a short crimp at each ankle so both feet point forward.",
       "page": 34,
       "diagram": [
         478,
         501,
         228
-      ]
+      ],
+      "animation": "Fold the top point down on a slant. Turn the tip of each foot forward across the ankle fold."
     },
     {
-      "title": "Pull out the beak",
-      "description": "Turn the end of the head flap back out to the right. Keep the point narrow and just clear of the neck.",
+      "title": "Draw out the beak",
+      "description": "Part the head layers and find the hidden point. Reverse it out through the front edge of the face, then close the head around the base of the beak.",
       "page": 34,
       "diagram": [
         131,
         761,
         123
-      ]
+      ],
+      "animation": "Turn the end of the head flap back out to the right. Keep the point narrow and just clear of the neck."
     },
     {
       "title": "Round the crown",
-      "description": "Fold the small rear corner of the head behind the neck to soften the outline.",
+      "description": "Tuck the sharp corners of the head inward with small mountain folds. Keep the beak level while you press the new edges.",
       "page": 34,
       "diagram": [
         339,
         761,
         115
-      ]
+      ],
+      "animation": "Fold the small rear corner of the head behind the neck to soften the outline."
     },
     {
       "title": "Open the stance",

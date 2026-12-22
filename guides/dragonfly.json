@@ -64,23 +64,25 @@
       ]
     },
     {
-      "title": "Open the left pocket",
-      "description": "Hold the right side flat. Separate the layers at the left shoulder and ease the paper out from under the top flap. The animation opens the whole left half for clearance.",
+      "title": "Spread-sink the left corner",
+      "description": "Hold the right half together. Open the left shoulder, push its corner inward and spread the paper under the covering layer. Flatten the edges of the pocket.",
       "diagram": [
         650,
         712,
         181
-      ]
+      ],
+      "animation": "Hold the right side flat. Separate the layers at the left shoulder and ease the paper out from under the top flap. The animation opens the whole left half for clearance."
     },
     {
       "title": "Stretch the lower layer",
-      "description": "Draw out the loose corner and spread the layers around it. Let the outer edges return to the center. Keep the long front flap free at the bottom.",
+      "description": "Take only the uppermost layer of the bottom point and pull straight down. Let the loose paper slide out from under the central hood until the small square is exposed.",
       "page": 42,
       "diagram": [
         124,
         121,
         182
-      ]
+      ],
+      "animation": "Draw out the loose corner and spread the layers around it. Let the outer edges return to the center. Keep the long front flap free at the bottom."
     },
     {
       "title": "Form the bird base",
@@ -143,64 +145,70 @@
       ]
     },
     {
-      "title": "Shape the leading tip",
-      "description": "Fold the sharp end of the wing back on a slant. Keep the bend short so the wing still projects well beyond the body.",
+      "title": "Shape the first wing root",
+      "description": "Swivel the small corner at the base of the first wing toward the right. Let the lower edge turn with it and press the tiny pocket flat. The corner should reach just past the center seam.",
       "page": 42,
       "diagram": [
         652,
         411,
         221
-      ]
+      ],
+      "animation": "Fold the sharp end of the wing back on a slant. Keep the bend short so the wing still projects well beyond the body."
     },
     {
-      "title": "Narrow the two flaps",
-      "description": "Fold in the exposed left corner at the wing root. On the right flap, bring the long lower edge inward on a crease starting at the bottom point.",
+      "title": "Expose the second wing",
+      "description": "Swing one layer from right to left across the center. Keep the first wing flat underneath and locate the long folded edge below it.",
       "page": 42,
       "diagram": [
         91,
         695,
         218
-      ]
+      ],
+      "animation": "Fold in the exposed left corner at the wing root. On the right flap, bring the long lower edge inward on a crease starting at the bottom point."
     },
     {
       "title": "Reverse the second wing",
-      "description": "Swing the right flap back to the left. Press the upper point between the layers so it comes out below the first wing.",
+      "description": "Separate the layers below the first wing. Push the lower point up and out along the diagonal. Close the layers with the new point projecting to the left just below the first.",
       "page": 42,
       "diagram": [
         251,
         692,
         222
-      ]
+      ],
+      "animation": "Swing the right flap back to the left. Press the upper point between the layers so it comes out below the first wing."
     },
     {
-      "title": "Match the wing length",
-      "description": "Fold the new tip inward at the opposite slant. Line it up with the end of the first wing.",
+      "title": "Shape the upper edge",
+      "description": "Fold the long sloping edge from the top of the body toward the center seam. Let the short edge between the wings swing to the right.",
       "page": 42,
       "diagram": [
         456,
         690,
         223
-      ]
+      ],
+      "animation": "Fold the new tip inward at the opposite slant. Line it up with the end of the first wing."
     },
     {
-      "title": "Bevel the lower corner",
-      "description": "Turn up the small outer corner of the lower wing. Press the new edge flat, leaving the two wings separate.",
+      "title": "Flatten the wing layer",
+      "description": "Take just one layer at the root of the lower wing. Fold it upward so it lies flat over the first wing. Hold the other layers still.",
       "page": 42,
       "diagram": [
         633,
         690,
         223
-      ]
+      ],
+      "animation": "Turn up the small outer corner of the lower wing. Press the new edge flat, leaving the two wings separate."
     },
     {
-      "title": "Make the right wings",
-      "description": "Repeat the two page turns on the right. Reverse the lower point out first, narrow the flaps and reverse the upper point. Match the folds at the tips to the left pair.",
+      "title": "Complete both wing pairs",
+      "description": "Fold the raised corner down again. Mirror steps 12–19 on the right, then lower the matching corner. Leave all four tips sharp until step 27.",
       "page": 43,
       "diagram": [
         107,
         125,
         221
-      ]
+      ],
+      "animation": "Repeat the two page turns on the right. Reverse the lower point out first, narrow the flaps and reverse the upper point. Match the folds at the tips to the left pair."
     },
     {
       "title": "Turn the dragonfly over",
@@ -223,24 +231,26 @@
       ]
     },
     {
-      "title": "Slim the shoulder",
-      "description": "Fold the exposed edge inward from the very top to the base of the wing. Stop at the wing crease so the wing stays flat.",
+      "title": "Swivel the shoulder",
+      "description": "Swing the right corner in toward the center seam. As the base turns, open and flatten the little triangle above it so the wing stays extended.",
       "page": 43,
       "diagram": [
         130,
         356,
         232
-      ]
+      ],
+      "animation": "Fold the exposed edge inward from the very top to the base of the wing. Stop at the wing crease so the wing stays flat."
     },
     {
-      "title": "Taper the abdomen",
-      "description": "On the flap you turned to the left, fold the lower sloping edge toward the middle. Start the crease at the bottom tip.",
+      "title": "Narrow the body",
+      "description": "Bring the long, thin lower edge inward from the bottom point. Tuck the tiny triangle immediately above the wings behind the top layer.",
       "page": 43,
       "diagram": [
         386,
         355,
         229
-      ]
+      ],
+      "animation": "On the flap you turned to the left, fold the lower sloping edge toward the middle. Start the crease at the bottom tip."
     },
     {
       "title": "Close and repeat",
@@ -253,54 +263,59 @@
       ]
     },
     {
-      "title": "Narrow the upper body",
-      "description": "Bring the two long upper edges toward the center. Let the little triangles at the shoulders lie flat against the body.",
+      "title": "Pinch the two side flaps",
+      "description": "On one side of the body, bring the long upper and lower edges toward the center together. Pinch the excess at the shoulder into a rabbit ear. Repeat on the opposite side.",
       "page": 43,
       "diagram": [
         131,
         587,
         225
-      ]
+      ],
+      "animation": "Bring the two long upper edges toward the center. Let the little triangles at the shoulders lie flat against the body."
     },
     {
-      "title": "Pleat the neck",
-      "description": "Fold the upper point behind just above the wings. Bring it up again on a nearby parallel crease. Pinch the short band between them flat.",
+      "title": "Finish the body and wingtips",
+      "description": "Tuck the small shoulder flaps inside. Pleat the head and crimp the abdomen just below the wings. Open each wingtip slightly, push its point inside and close the end along the new rim.",
       "page": 43,
       "diagram": [
         382,
         587,
         229
-      ]
+      ],
+      "animation": "The wing ends are already folded. Fold the upper point behind just above the wings, then back up on a parallel crease. Pinch the narrow band flat."
     },
     {
-      "title": "Mark the head height",
-      "description": "Bend the tip forward and open it again. Place the crease about a third of the way up from the neck pleat to the tip.",
+      "title": "Widen the head",
+      "description": "Grasp a single layer at each lower corner of the head and ease both layers outward as far as they go. Flatten the widened head with its point centered.",
       "page": 43,
       "diagram": [
         121,
         775,
         144
-      ]
+      ],
+      "animation": "Bend the tip forward and open it again. Place the crease about a third of the way up from the neck pleat to the tip."
     },
     {
-      "title": "Flatten the head",
-      "description": "Fold the point behind on the crease you just made. Keep the new top edge parallel to the neck pleat.",
+      "title": "Shorten the head",
+      "description": "Fold the top point behind across the widest part of the head. Tuck the two small corners at the base of the neck behind as well.",
       "page": 43,
       "diagram": [
         243,
         766,
         146
-      ]
+      ],
+      "animation": "Fold the point behind on the crease you just made. Keep the new top edge parallel to the neck pleat."
     },
     {
-      "title": "Shape the eyes",
-      "description": "Turn the two small corners of the head behind on matching diagonals. Leave a short straight edge between them.",
+      "title": "Reverse the eye corners",
+      "description": "Open one outer eye corner, reverse its tiny tip between the layers and press the edge flat. Match it on the opposite side. Leave a short, straight edge across the head.",
       "page": 43,
       "diagram": [
         397,
         787,
         135
-      ]
+      ],
+      "animation": "Turn the two small corners of the head behind on matching diagonals. Leave a short straight edge between them."
     },
     {
       "title": "Lift the four wings",

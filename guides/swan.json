@@ -138,54 +138,59 @@
       ]
     },
     {
-      "title": "Open the front",
-      "description": "Open the front of the neck flat. The animation spreads the whole sheet so you can see both halves of the beak.",
+      "title": "Open the front of the neck",
+      "description": "Keep the body folded. Ease the two front layers of the neck apart until the narrow tip lies open and flat.",
       "page": 19,
       "diagram": [
         136,
         280,
         241
-      ]
+      ],
+      "animation": "Spread the entire sheet to expose both halves of the neck and the beak at the left."
     },
     {
       "title": "Double back the tip",
-      "description": "Fold the long left tip back toward the body across both halves of the open neck.",
+      "description": "Turn the last quarter of the open neck back on itself. Make one crease across both halves.",
       "page": 19,
       "diagram": [
         389,
         288,
         240
-      ]
+      ],
+      "animation": "Fold the long left tip back toward the body across both halves of the open neck."
     },
     {
       "title": "Make the beak pleat",
-      "description": "Bring about three quarters of the flap back to the left, making a small pleat.",
+      "description": "Fold about three quarters of that flap back toward the tip. Pinch the short strip between the two creases flat.",
       "page": 19,
       "diagram": [
         623,
         285,
         151
-      ]
+      ],
+      "animation": "Bring about three quarters of the flap back to the left, making a small pleat."
     },
     {
       "title": "Blunt the beak",
-      "description": "Fold the very end of the point back to the right to blunt the beak.",
+      "description": "Turn the very end back toward the neck. Leave a short, flat end on the beak.",
       "page": 19,
       "diagram": [
         146,
         450,
         148
-      ]
+      ],
+      "animation": "Fold the very end of the point back to the right to blunt the beak."
     },
     {
       "title": "Close the neck",
-      "description": "Close the neck along its center crease. Keep the pleats together as you restore the earlier reverse folds.",
+      "description": "Valley-fold the front of the neck closed along its original center line. Hold the small pleat in place as the edges meet.",
       "page": 19,
       "diagram": [
         356,
         456,
         232
-      ]
+      ],
+      "animation": "Close the neck along its center crease. Keep the pleats together as you restore the earlier reverse folds."
     },
     {
       "title": "Lift the head",
