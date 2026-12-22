@@ -38,6 +38,10 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 
 For Lily with a White Center, use a square with a white reverse. The animation sinks the middle and uses white markings to show where the small folded points appear. Follow **Book fold** for the short flaps, the stem opening and the white points. Both frog-base flowers open opposite petals together in 3D.
 
+**Library → Other 3D guides → Sea Lion** follows the 39 diagrams on printed pages 44–47. Begin with a square and keep the long spine at the top once you close the strip. The guide works offline without a PDF.
+
+Use **Book fold** for the central pleats, pocket folds and final shaping by hand. The **3D variation** folds the front flippers together using two rabbit ears, keeps the body flat and spreads the four flippers to the same height.
+
 Most guides start with a square. Cap, Dragonfly and Bald Eagle use a 1:2 rectangle such as a 15 × 30 cm strip. Hold the long edges vertically for Cap and horizontally for Dragonfly and Bald Eagle. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches). For Gerbil, use an equilateral triangle with all three sides equal.
 
 The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness.

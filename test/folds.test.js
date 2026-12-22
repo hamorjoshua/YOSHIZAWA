@@ -641,3 +641,30 @@ test('the white-center lily sinks the middle above the bottom rim', () => {
   assert.ok(white.length > 0)
   assert.ok(white.every(([x, , z]) => Math.hypot(x, z) < 0.15))
 })
+
+test('the sea lion raises its muzzle and spreads the two original points into front flippers', () => {
+  const { uv, steps, sample } = sheet('seaLion')
+  assert.equal(steps.length, 39)
+  const nose = uv.findIndex(([x]) => x === -1)
+  const tips = uv.flatMap(([, y], i) => (Math.abs(y) === 1 ? [i] : []))
+  assert.equal(tips.length, 2)
+  const flat = sample(11, 1).vertices
+  near(distance(flat[tips[0]], flat[tips[1]]), 0)
+  assert.ok(flat[tips[0]][1] < -0.4)
+  const final = sample(38, 1).vertices
+  assert.ok(final[nose][1] > 0.15 && final[nose][0] > 0.45)
+  for (const i of tips) assert.ok(Math.abs(final[i][2]) > 0.1)
+})
+
+test('the sea lion balances on four flippers in two symmetric pairs', () => {
+  const points = contacts('seaLion')
+  const xs = points.map(([x]) => x)
+  const front = Math.max(...xs)
+  const rear = Math.min(...xs)
+  assert.ok(front - rear > 0.25)
+  for (const x of [front, rear]) {
+    const zs = points.filter(([u]) => Math.abs(u - x) < 1e-8).map(([, , z]) => z)
+    assert.ok(Math.max(...zs) > 0.03)
+    near(Math.min(...zs), -Math.max(...zs))
+  }
+})
