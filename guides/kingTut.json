@@ -103,8 +103,8 @@
       ]
     },
     {
-      "title": "Spread the layers",
-      "description": "Fan the folded sections apart around the long axis. Look down from above to see the creases around the point.",
+      "title": "Open the crown",
+      "description": "Fan the pleats apart and look down into the crown. Find the creases from the two previous folds. Pinch them into a continuous mountain fold around the point.",
       "page": 36,
       "diagram": [
         255,
@@ -113,8 +113,8 @@
       ]
     },
     {
-      "title": "Tuck the crown behind",
-      "description": "Close the fan and fold the whole top point behind on the marked line. This guide uses a rear tuck in place of the enclosed sink in the diagram.",
+      "title": "Sink the crown",
+      "description": "Press the center of the point down through the opening. Keep the rim at the marked height. Gather the pleats around it and close the model with the point hidden between the layers.",
       "page": 36,
       "diagram": [
         470,
@@ -123,124 +123,136 @@
       ]
     },
     {
-      "title": "Lift the front panel",
-      "description": "Bring the long front point up along the horizontal hinge. Leave the points beneath it hanging down.",
+      "title": "Bring out the center pleats",
+      "description": "Find the central pair of pleats below the sink. Open their sides, reverse both to the outside and flatten them against the front.",
       "page": 36,
       "diagram": [
         670,
         593,
         230
-      ]
+      ],
+      "animation": "Bring the long front point up along the horizontal hinge. Leave the points beneath it hanging down."
     },
     {
-      "title": "Draw out the side points",
-      "description": "Fold the two inner points up and out on matching diagonals. Their tips should extend just past the sides.",
+      "title": "Free the side points",
+      "description": "Draw the same pleats down until they stop. Pinch a narrow horizontal pleat across the broad lower flap. Keep the center seam straight.",
       "page": 37,
       "diagram": [
         114,
         151,
         211
-      ]
+      ],
+      "animation": "Open the back flap for clearance. Turn each side point out behind the front panel, then close the back over both of them. The two small points above the face stay free."
     },
     {
       "title": "Turn the mask upright",
-      "description": "Bring the center flap down over the two side folds, then rotate the model half a turn. Keep the loose flap facing you.",
+      "description": "Use the vertical crease in the lower flap as one valley of a rabbit ear. Pinch the other two valleys toward it, letting the ridge lean to one side. Flatten and rotate half a turn.",
       "page": 37,
       "diagram": [
         302,
         148,
         214
-      ]
+      ],
+      "animation": "Bring the center flap down over the two side folds, then rotate the model half a turn. Keep the loose flap facing you."
     },
     {
-      "title": "Pleat the hood",
-      "description": "Fold the tall layers behind the face down toward the back. Turn their ends partway up again to shorten the hood.",
+      "title": "Shape the headdress",
+      "description": "Reverse the upper points down. Reverse them down again inside their own layers. On each side of the rabbit ear, pull the trapped paper out from behind it.",
       "page": 37,
       "diagram": [
         480,
         152,
         212
-      ]
+      ],
+      "animation": "Fold the tall layers behind the face down toward the back. Turn their ends partway up again to shorten the hood."
     },
     {
       "title": "Form the face and beard",
-      "description": "Bring the center point down. Make a short up-and-down pleat near its end to separate the beard from the face.",
+      "description": "Open the remaining top point and push it inside the headdress. Crimp the free point along the center seam down and back out, leaving a short nose above the long beard.",
       "page": 37,
       "diagram": [
         668,
         157,
         203
-      ]
+      ],
+      "animation": "Bring the center point down. Make a short up-and-down pleat near its end to separate the beard from the face."
     },
     {
-      "title": "Raise the brow",
-      "description": "Fold the lower part of the face up just below the top edge, then back down a little higher. Leave a narrow band above the cheeks.",
+      "title": "Define the head and beard",
+      "description": "Reverse both edges of the head inward. Open the layers of the beard at the center, spread the pocket evenly to either side and squash it flat.",
       "page": 37,
       "diagram": [
         165,
         425,
         164
-      ]
+      ],
+      "animation": "Fold the lower part of the face up just below the top edge, then back down a little higher. Leave a narrow band above the cheeks."
     },
     {
-      "title": "Shorten the beard",
-      "description": "Turn the very end of the beard up against the face. Center its point between the two slanting edges.",
+      "title": "Pleat the lower face",
+      "description": "Mountain-fold both sides of the head behind. Pinch a horizontal pleat across the lower face with the beard centered underneath.",
       "page": 37,
       "diagram": [
         390,
         416,
         179
-      ]
+      ],
+      "animation": "Turn the very end of the beard up against the face. Center its point between the two slanting edges."
     },
     {
-      "title": "Tuck the side tips",
-      "description": "Fold each projecting tip behind the headdress. Check that the two sides end at the same height.",
+      "title": "Narrow the mask",
+      "description": "Fold the long edges of the face, beard and chest behind to narrow them. Bring the two points above the head forward over it in a pair of pleats.",
       "page": 37,
       "diagram": [
         580,
         423,
         176
-      ]
+      ],
+      "animation": "Fold each projecting tip behind the headdress. Check that the two sides end at the same height."
     },
     {
-      "title": "Slope the shoulders",
-      "description": "Bring the two upper corners forward on symmetric diagonals. Leave a short flat edge across the top.",
+      "title": "Raise the two ornaments",
+      "description": "Reverse the two tiny upper tips of the headdress downward. Swivel the two lower points up side by side above the forehead to make the vulture and cobra.",
       "page": 37,
       "diagram": [
         101,
         666,
         184
-      ]
+      ],
+      "animation": "Fold the upper corners behind on matching diagonals. Bring each small central point down toward the brow, then turn it up again on its own crease."
     },
     {
-      "title": "Fold the crown band",
-      "description": "Fold the top edge toward you across the width of the crown. This small band simplifies the pair of ornaments in the drawing.",
+      "title": "Shape the vulture and cobra",
+      "description": "Tuck the outside corners of the headdress and each ornament behind. Turn the ends of the two upright points down separately to suggest a beak and a cobra’s head.",
       "page": 37,
       "diagram": [
         281,
         640,
         186
-      ]
+      ],
+      "animation": "The outer corners are already behind the headdress. Fold the two projecting tips down on slightly different slants, one at a time."
     },
     {
-      "title": "Round the base",
-      "description": "Tuck the two bottom corners behind. Leave a flat section centered beneath the beard.",
+      "title": "Shape the sides and base",
+      "description": "Tuck the remaining headdress edges inside. Pinch the beard gently from the sides. Spread the front and back layers apart at the bottom to open a standing base.",
       "page": 37,
       "diagram": [
         480,
         669,
         178
-      ]
+      ],
+      "animation": "Tuck the two bottom corners behind. Leave a flat section centered beneath the beard."
     },
     {
       "title": "Give the mask depth",
-      "description": "Lift the brow and angle the cheeks and beard out along their pleats. Turn the finished mask to check the face in profile.",
+      "description": "Stand the mask upright. Check that the beard is centered, the two ornaments rise above the brow and the sides frame the face evenly.",
       "page": 37,
       "diagram": [
         672,
         670,
         156
-      ]
+      ],
+      "animation": "Lift the brow and angle the cheeks and beard out along their pleats. Turn the finished mask to check the face in profile."
     }
   ]
 }

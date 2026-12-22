@@ -1,4 +1,4 @@
-import { Paper, O, rotation, spin, vertical, horizontal, around, flat, side, sub, rad } from './paper.js'
+import { Paper, O, rotation, spin, vertical, horizontal, around, flat, side, dot, sub, rad } from './paper.js'
 import { both, view, up, down, left, right, axis } from './bases.js'
 import { rabbit } from './rabbit.js'
 
@@ -183,10 +183,11 @@ function trim(p) {
   p.step(view)
 }
 
+const tailCrease = 78
 function tail(p) {
   swingSides(p, 1)
   p.fold(...vertical(0), left, 180, (q) => q.tip, 1, 'rise')
-  p.fold(...axis([0.021, 0], 78), right, 180, (q) => q.rise)
+  p.fold(...axis([0.021, 0], tailCrease), right, 180, (q) => q.rise)
   swingSides(p, -1)
   p.step(view)
 }
@@ -207,7 +208,9 @@ function legs(p) {
   for (const s of both) p.fold(O, R, down, 180 * s, (q) => q.corner && f(q) === s)
   for (const s of both)
     p.fold(...hip, left, s * 180, (q) => q.corner && q.layer >= 2 && f(q) === s, 1, 'hind')
-  for (const s of both) p.fold(...axis([1, 0.061], -17), up, s * 180, (q) => q.upper && f(q) === s)
+  // Run the foreleg crease through the nose so the layers of the snout
+  // meet on one ridge when they turn down in the final reverse.
+  for (const s of both) p.fold(...axis(R, -17), up, s * 180, (q) => q.upper && f(q) === s)
   p.step(view)
 }
 
@@ -228,6 +231,11 @@ function stance(p) {
   p.fold(...returnLine(start), right, -180, (q) => q.rump)
   for (const s of both) p.fold(...ankle, foot, s * 180, (q) => q.hind && f(q) === s)
   p.turn(upright)
+  raiseTail(p)
+  for (const s of both) {
+    const paw = (q) => q.headEdge && f(q) === s
+    p.fold(...axis([0.79, 0.427], -7), down, 180 * s, paw)
+  }
   p.step(view)
 }
 
@@ -246,12 +254,110 @@ function finish(p) {
   p.tag('outer', ([x, y]) => y > 0.465 && x > 0.22 && side(...crest, [x, y]) > 0)
   p.fold(...crest, up, 180, (q) => q.outer)
   p.fold(...crease, down, 180, (q) => q.outer, 1, 'inner')
-  p.fold(...vertical(0.805), right, -180)
+  outsideReverse(p, (q) => q.neck, nose, 0, -60, 0.045, 'snout')
   p.step(view)
-  p.fold(...axis([-0.2, 0.378], 68), left, 180, undefined, 1, 'brush')
-  p.fold(...axis([-0.182, 0.378], 88), right, 180, (q) => q.brush)
+  outsideReverse(p, (q) => q.tailTurn, apex, tailHeading - 2 * liftAngle, 40, 0.115, 'brush')
   p.step(view)
   for (const s of both) p.fold(...vertical(0.586), right, s * 21, (q) => q.hind && f(q) === s)
   p.move((q) => (q.inner ? around(...crease, up, 38) : null))
   p.step([-21, 12])
+}
+
+// Locate a tip by its original coordinates, even when several layers overlap.
+const apex = ([, y]) => y === 1
+const nose = ([x, y]) => x === 0 && y === -1
+function locate(p, match) {
+  const panel = p.panels.find((q) => q.uv.some(match))
+  return panel.points[panel.uv.findIndex(match)]
+}
+const ray = (a) => [Math.cos(a * rad), Math.sin(a * rad), 0]
+const tailHeading = 2 * tailCrease
+const liftAngle = 23
+
+// The tail is a folded triangle with a seam along its lower edge.
+// Open one side across the pivot. Both hinges meet at the same ridge,
+// which keeps its original angle to each half as it swings inside.
+function raiseTail(p) {
+  const tip = locate(p, apex)
+  const A = ray(tailHeading)
+  const B = [A[1], -A[0], 0]
+  const P = tip.map((v, i) => v - 0.323 * A[i])
+  const k = Math.tan(liftAngle * rad)
+  const line = [P, P.map((v, i) => v + A[i] + k * B[i])]
+  const offset = (v, T) => dot(sub(v, P), T)
+  p.divide(
+    P,
+    P.map((v, i) => v + B[i]),
+    (q) => q.rise && !q.back,
+  )
+  p.divide(...line, (q) => q.rise)
+  p.tag('tailTurn', (v, q) => q.rise && offset(v, B) < k * offset(v, A))
+  p.tag('openTail', (v, q) => q.rise && !q.back && offset(v, A) > 0)
+  p.move(
+    (q) => {
+      if (!q.openTail && !q.tailTurn) return
+      return (v, t) => {
+        const x = offset(v, A),
+          y = offset(v, B)
+        const a = Math.PI * t,
+          c = Math.cos(a),
+          s = Math.sin(a)
+        const h = k * s,
+          w = Math.sqrt(1 - h * h)
+        const swing = [A[0] * (1 - 2 * h * h), A[1] * (1 - 2 * h * h), 2 * h * w]
+        const u = (k - k * w * c) / (k * k + w * w)
+        const ridge = B.map((v, i) => u * v + (1 - k * u) * (i === 2 ? h / w : A[i]))
+        const r = q.tailTurn ? y / k : x
+        return P.map((v, i) => v + y * B[i] + (x - r) * ridge[i] + r * (q.back ? A[i] : swing[i]))
+      }
+    },
+    1.65,
+    (ps) => {
+      const rank = (q) => (q.tailTurn ? (q.back ? 1 : 2) : q.openTail ? 3 : 0)
+      return [...ps.filter((q) => !q.tailTurn), ...ps.filter((q) => q.tailTurn).reverse()].sort(
+        (a, b) => rank(a) - rank(b),
+      )
+    },
+  )
+}
+// A small outside reverse. The two sides bow away from each
+// other about the bisector, then wrap over the outside of the tip.
+function outsideReverse(p, select, tip, dir, angle, length, tag) {
+  const start = ray(dir)
+  const P = locate(p, tip).map((v, i) => v - length * start[i])
+  const border = axis(P, dir + angle)
+  const middle = axis(P, dir + angle / 2)
+  const towardTip = (line, v) => side(...line, v) * angle < 0
+  p.divide(...border, select)
+  p.tag(tag, (v, q) => select(q) && towardTip(border, v))
+  p.divide(...middle, (q) => q[tag])
+  p.move(
+    (q, c) => {
+      if (!q[tag]) return
+      const inner = towardTip(middle, c)
+      const axisAngle = inner ? dir : dir + angle
+      const A = ray(axisAngle),
+        M = ray(dir + angle / 2)
+      const det = side(O, A, M)
+      return (v, t) => {
+        const amount = (1 - Math.cos(t * Math.PI)) / 2
+        const sweep = dir + 2 * angle * amount
+        const b = ray((dir + angle + sweep) / 2)
+        // The bisector D must make the same angle to the fixed edge
+        // and the turning seam. Solve its projection in the tabletop.
+        const r = Math.cos((rad * angle) / 2) / Math.cos((rad * (dir + angle - sweep)) / 2)
+        const D = [r * b[0], r * b[1], f(q) * Math.sqrt(Math.max(0, 1 - r * r))]
+        const edge = inner ? ray(sweep) : A
+        const u = side(O, sub(v, P), M) / det
+        const w = side(O, A, sub(v, P)) / det
+        return P.map((x, i) => x + u * edge[i] + w * D[i])
+      }
+    },
+    1.5,
+    (ps) => [
+      ...ps.filter((q) => q[tag] && q.back).reverse(),
+      ...ps.filter((q) => !q[tag]),
+      ...ps.filter((q) => q[tag] && !q.back).reverse(),
+    ],
+  )
 }

@@ -16,6 +16,10 @@ for (const file of readdirSync('guides').filter((name) => name.endsWith('.json')
     if (guide.source) assert.deepEqual(guide.steps.map((step) => step.diagram), diagrams[guide.id])
     for (const step of guide.steps) {
       assert.ok(step.title && step.description)
+      if ('animation' in step) {
+        assert.ok(guide.source && step.animation.trim())
+        assert.notEqual(step.animation.trim(), step.description.trim())
+      }
       if (guide.source) {
         const [x, y, w] = step.diagram
         assert.ok(x > 0 && x < 762 && y > 0 && y < 1050 && w > 0)

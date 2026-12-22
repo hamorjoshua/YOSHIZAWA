@@ -106,9 +106,28 @@ let saved = {}
 try {
   saved = JSON.parse(localStorage.getItem('yoshizawa-progress')) ?? {}
 } catch {}
+// Keep the selected wording as the reader steps through a guide. Changing
+// it leaves the paper, playback position and camera alone.
+let showVariation = false
+function instructions() {
+  const step = current()
+  $('wording').hidden = !step.animation
+  $('bookFold').setAttribute('aria-pressed', String(!showVariation))
+  $('variation').setAttribute('aria-pressed', String(showVariation))
+  $('text').textContent = showVariation && step.animation ? step.animation : step.description
+}
+$('bookFold').onclick = () => {
+  showVariation = false
+  instructions()
+}
+$('variation').onclick = () => {
+  showVariation = true
+  instructions()
+}
 const book = setupBook(guides, openGuide)
 function openGuide(item, at = saved[item.id] ?? 0) {
   $('library').close()
+  if (guide !== item) showVariation = false
   guide = item
   $('title').textContent = item.title
   $('level').textContent = item.difficulty
@@ -156,7 +175,7 @@ function jump(n, immediate = false, advance = false) {
   const step = current()
   $('count').textContent = 'Step ' + (index + 1) + ' of ' + total
   $('action').textContent = step.title
-  $('text').textContent = step.description
+  instructions()
   $('prev').disabled = index === 0
   const last = index === total - 1
   $('next').replaceChildren(last ? 'Start over' : 'Next step', icon(last ? RotateCw : ArrowRight))

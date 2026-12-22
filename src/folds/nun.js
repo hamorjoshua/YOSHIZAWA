@@ -50,6 +50,7 @@ export function nun() {
   const hem = [0, low]
   p.fold(...horizontal(waist), up, 180, undefined, 1, 'bodice')
   p.fold(...horizontal(waist - pleat), down, 180, (q) => q.bodice)
+  p.tag('strip', ([, y], q) => q.bodice && y > waist - pleat && y < waist)
   for (const s of both) p.fold(hem, [s, low + b], [s, low], 180, undefined, 1, 'toe')
   p.step(view)
   release(p)
@@ -59,34 +60,138 @@ export function nun() {
   // The raw corners just clear the foot creases. Turn the excess up
   // against the hem before closing the two halves.
   for (const s of both) p.fold(hem, [s, low + b], [0, low - 1], 180, (q) => q.toe && q.s === s, 0.55)
+  const unfolded = p.panels.slice()
   close(p)
   p.step(view)
-  const seat = [-0.48, -0.655]
-  p.fold(...horizontal(seat[1]), down, 180, undefined, 1, 'skirt')
+  // Spread the halves to release the trapped waist pleat. Open
+  // its two creases together with the hood held still. The skirt
+  // follows the second edge of the strip without turning over.
+  close(p, unfolded)
+  const free = around(...horizontal(waist - pleat), up, -180)
+  p.move(
+    (q) => {
+      if (q.strip) return free
+      if (q.bodice) return
+      return ([x, y, z], t) => {
+        const [, Y, Z] = free([0, waist, 0], t)
+        return [x, y + Y - waist, z + Z]
+      }
+    },
+    1,
+    (ps) => [...ps.filter((q) => !q.strip), ...ps.filter((q) => q.strip).reverse()],
+  )
+  close(p)
+  const seatY = waist - pleat - 0.1
+  const seat = [(seatY - crown) * b, seatY]
+  p.fold(...horizontal(seatY), down, 180, undefined, 1, 'skirt')
   p.fold(...axis(seat, 11.25), up, 180, (q) => q.skirt)
   p.step(view)
-  for (const s of both)
-    p.fold(
-      [-0.405, -0.55],
-      [0, 0.145],
-      [0, -0.55],
-      s * 180,
-      (q) => q.s === s && q.corner && !q.flank,
-      1,
-      'arm',
-    )
+  sleeves(p)
   p.step(view)
-  for (const s of both) {
-    const elbow = [-0.431, -0.522]
-    p.fold(...axis(elbow, 80), left, s * 180, (q) => q.arm && q.s === s, 1, 'hand')
-    p.fold(...axis(elbow, 75), right, s * 180, (q) => q.hand && q.s === s)
-  }
+  crimp(p)
+  hands(p)
   p.step(view)
-  const neck = [0.01, 0.055]
-  p.fold(...axis(neck, 11), up, 180, undefined, 1, 'hood')
-  p.fold(...axis(neck, 20), down, 180, (q) => q.hood)
-  p.step(view)
+  for (const s of both) p.fold(...vertical(seat[0]), left, s * 8, (q) => q.toe && q.s === s)
+  p.step([-22, 10])
   return p
+}
+
+// The hood folds back on itself along x = 0. Separate the two
+// faces of each sleeve at the horizontal through the new shoulder.
+const shoulder = -0.15
+const elbow = [0, shoulder]
+const sleeve = (q) => q.corner && !q.flank
+function sleeves(p) {
+  p.divide(elbow, [-1, shoulder - 1], sleeve)
+  p.divide(...horizontal(shoulder), (q) => q.cap && sleeve(q))
+  p.tag('reverse', ([x, y], q) => sleeve(q) && y < x + shoulder)
+  p.tag('cuff', ([, y], q) => sleeve(q) && q.cap && y < shoulder)
+  const turnsOver = (q) => Boolean(q.reverse) !== Boolean(q.cuff)
+  // The shared ridge of the pocket has unit length and makes 45°
+  // with both diagonals. Keep the inside diagonal still as the
+  // outer one rises. The ridge swings from down to left.
+  p.move(
+    (q) => {
+      if (!q.cuff && !q.reverse) return
+      const lift = around(...horizontal(shoulder), down, 180 * q.s)
+      if (!q.reverse) return lift
+      return ([x, y], t) => {
+        const a = (t * Math.PI) / 2
+        const c = Math.cos(a),
+          h = Math.sin(a)
+        const ridge = [(-h * h) / (1 + c * c), (-2 * c * c) / (1 + c * c), (q.s * 2 * h * c) / (1 + c * c)]
+        const diagonal = q.cap ? lift([-1, shoulder - 1, 0], t) : [-1, shoulder - 1, 0]
+        return flat(elbow).map((v, i) => v - x * (diagonal[i] - v) + (x + shoulder - y) * ridge[i])
+      }
+    },
+    1.35,
+    (ps) =>
+      [...ps.filter((q) => !turnsOver(q)), ...ps.filter(turnsOver).reverse()].sort(
+        (a, b) => rank(a) - rank(b),
+      ),
+  )
+  function rank(q) {
+    return q.s * (q.cuff ? (q.reverse ? 4 : 3) : q.reverse ? 2 : 1)
+  }
+  for (const s of both) p.fold(...horizontal(shoulder), up, 180 * s, (q) => q.cuff && q.s === s)
+}
+
+function hands(p) {
+  // Lift each cuff first so that the arm can fold underneath it.
+  const line = axis(elbow, 22.5)
+  for (const s of both) {
+    const cuff = (q) => q.cuff && q.s === s
+    p.hold(horizontal(shoulder), cuff, -90 * s)
+    p.fold(...line, down, -180 * s, cuff, 1, 'arm')
+    p.release()
+    const order = (q) => q.s * (q.cuff ? (q.arm ? 2 : 3) : 1)
+    p.panels.sort((a, b) => order(a) - order(b))
+  }
+}
+// The two pleats mirror one another across the spine. The lower
+// crease stays on the table. The upper crease rises on each face,
+// carrying the hood with it, while the common spine stays in XY.
+function crimp(p) {
+  const y0 = 0.036
+  const tilt = 4
+  const a = tilt * rad
+  const lower = axis([0, y0], 14)
+  const upper = axis([0, y0], tilt)
+  p.divide(...lower)
+  p.tag('neck', (v) => side(...lower, v) > 0)
+  p.divide(...upper, (q) => q.neck)
+  p.tag('head', (v, q) => q.neck && side(...upper, v) > 0)
+  p.move(
+    (q) => {
+      if (!q.neck) return
+      const hinge = around(...lower, up, 180 * q.s)
+      if (!q.head) return hinge
+      return ([x, y], t) => {
+        const [X, Y, Z] = sub(hinge([-Math.cos(a), y0 - Math.sin(a), 0], t), flat([0, y0]))
+        const w = Math.sqrt(X * X + Y * Y)
+        const turn = Math.atan2(-Y, -X) - Math.asin(Math.sin(a) / w)
+        const S = [-Math.sin(turn), Math.cos(turn), 0]
+        const W = [-Math.cos(turn), -Math.sin(turn), 0]
+        const k = Math.sqrt(1 - (Z / Math.cos(a)) ** 2)
+        const U = [k * W[0], k * W[1], Z / Math.cos(a)]
+        if (!q.cap || q.corner) return S.map((v, i) => v * (y - y0) - x * U[i] + (i === 1 ? y0 : 0))
+        // The cap is shared at the top. Solve its two folding
+        // triangles with the same constraint as the body closure.
+        const V = S.map((v, i) => (2 * k * W[i] + (k * k - 1) * v) / (1 + k * k))
+        return S.map(
+          (v, i) =>
+            v * (crown - y0) + (crown - y) * (U[i] - v) + (-x - crown + y) * V[i] + (i === 1 ? y0 : 0),
+        )
+      }
+    },
+    1.6,
+    (ps) => {
+      const order = (q) => q.s * (q.head ? 3 : q.neck ? 2 : 1)
+      return [...ps.filter((q) => !q.neck || q.head), ...ps.filter((q) => q.neck && !q.head).reverse()].sort(
+        (a, b) => order(a) - order(b),
+      )
+    },
+  )
 }
 const angle = Math.PI / 8,
   c = Math.cos(angle),
@@ -209,14 +314,20 @@ function narrow(p) {
 
 // The cap shares both slant edges with the folding sides. Its center
 // seam A turns outward while keeping the same angle to each edge.
-function close(p) {
+function close(p, unfolded) {
   const line = vertical(0)
   const turn = rotation(...line, -180)
   const center = [0, crown, 0]
+  // Opening the cap retraces its closure and restores the previous layer order.
+  const swing = unfolded ? rotation(...line, 180) : turn
   p.move(
     (q) => {
-      if (!q.cap || q.corner) return q.s > 0 ? turn : null
+      if (!q.cap || q.corner) return q.s > 0 ? swing : null
       return ([x, y], t) => {
+        if (unfolded) {
+          ;[x, y] = [q.s * (crown - y), crown + x]
+          t = 1 - t
+        }
         const a = (t * Math.PI) / 2
         const c = Math.cos(a),
           s = Math.sin(a)
@@ -226,10 +337,11 @@ function close(p) {
       }
     },
     1.9,
-    (ps) => [
-      ...ps.filter((q) => q.s < 0),
-      ...ps.filter((q) => q.s > 0 && (!q.cap || q.corner)).reverse(),
-      ...ps.filter((q) => q.s > 0 && q.cap && !q.corner),
-    ],
+    (ps) =>
+      unfolded || [
+        ...ps.filter((q) => q.s < 0),
+        ...ps.filter((q) => q.s > 0 && (!q.cap || q.corner)).reverse(),
+        ...ps.filter((q) => q.s > 0 && q.cap && !q.corner),
+      ],
   )
 }

@@ -63,93 +63,102 @@
       ]
     },
     {
-      "title": "Narrow the ends",
-      "description": "Fold down the sloping edges at the head. Swing the side flaps aside, narrow the tail on both faces and return the flaps.",
+      "title": "Narrow the head and tail",
+      "description": "On the near side, open the sloping edges of the head and tail and reverse each one down into its pocket. Flatten both long edges and repeat on the far side.",
       "diagram": [
         621,
         707,
         269
-      ]
+      ],
+      "animation": "Fold down the sloping edges at the head. Swing the side flaps aside, narrow the tail on both faces and return the flaps."
     },
     {
-      "title": "Lift the tail",
-      "description": "Open the side layers again. Fold the tail across to the right and then back on a slant so its tip rises above the base. Close the sides.",
+      "title": "Pivot the tail",
+      "description": "Swing the long left point upward. As the tail rises, open the layers beneath it and sink the little corner that bunches up at the root. Press the sides together again.",
       "page": 40,
       "diagram": [
         173,
         98,
         319
-      ]
+      ],
+      "animation": "Open the side layers again. Fold the tail across to the right and then back on a slant so its tip rises above the base. Close the sides."
     },
     {
       "title": "Look underneath",
-      "description": "Reopen the folds at the head. Spread the two outer flaps and look between them from below. Find the short free points that will become the hind legs.",
+      "description": "Look up between the long bottom edges. Find the short pair of points near the tail and the pair nested closer to the head. Keep the folded edge of the tail tucked in.",
       "page": 40,
       "diagram": [
         519,
         127,
         326
-      ]
+      ],
+      "animation": "Reopen the folds at the head. Spread the two outer flaps and look between them from below. Find the short free points that will become the hind legs."
     },
     {
-      "title": "Pull down the legs",
-      "description": "Bring the flaps back against the body. Swing each short point down for a hind leg. Fold the upper layers forward on a shallower line to make the forelegs.",
+      "title": "Shape both pairs of legs",
+      "description": "Crimp the hind leg forward. Pinch the three creases of the foreleg together into a rabbit ear, then open and squash the ear flap above it. Repeat all three moves on the far side.",
       "page": 40,
       "diagram": [
         174,
         317,
         324
-      ]
+      ],
+      "animation": "Bring the flaps back against the body. Swing each short point down for a hind leg. Fold the upper layers forward on a shallower line to make the forelegs."
     },
     {
-      "title": "Sit the gerbil upright",
-      "description": "Pleat the rear of the body to raise the back above the tail. Turn both hind feet forward and tilt the body until the seat and feet are level.",
+      "title": "Raise the tail and shape the paws",
+      "description": "Reverse the tail up between its layers and sink the center of the back. Crimp the hind feet forward. Outside-reverse each forepaw and tuck its tip inside. Sink the ear corners and crimp the nose down.",
       "page": 40,
       "diagram": [
         507,
         320,
         332
-      ]
+      ],
+      "animation": "Pleat the rump and turn the hind feet forward. Set the seat level with the feet. Open the doubled tail, turn its seam inward and close it pointing up. Fold both paw tips up."
     },
     {
-      "title": "Shape the neck",
-      "description": "Fold the head across the chest, then bring it back on a nearby crease. Keep the little forepaw below the snout. The tail was narrowed earlier in this guide.",
+      "title": "Narrow the tail and crimp the nose",
+      "description": "Fold the long edge of the raised tail inward. Tuck the excess at the root into the body. Reverse the nose down and then out again on a nearby crease to make a short crimp.",
       "page": 40,
       "diagram": [
         189,
         521,
         304
-      ]
+      ],
+      "animation": "The tail is already narrow. Fold the head across the chest and back on a nearby crease, leaving the forepaws below the snout."
     },
     {
-      "title": "Fold the ear and nose",
-      "description": "Swing the upper back corner forward and turn its tip up again to make a small ear. Fold the point of the nose behind to blunt it.",
+      "title": "Open the ears and blunt the nose",
+      "description": "Spread the layers of the near ear with a fingertip. Keep its rim rounded. Open the far ear to match, then make a small reverse fold at the very end of the nose.",
       "page": 40,
       "diagram": [
         549,
         488,
         139
-      ]
+      ],
+      "animation": "Turn the top corner forward and back to form the ear seen in profile. Spread both sides of the nose around the point and reverse its tip down."
     },
     {
-      "title": "Bend the tail tip",
-      "description": "Fold the end to the right, then return it on a steeper crease. Leave the short end pointing slightly downward.",
+      "title": "Outside-reverse the tail tip",
+      "description": "About a third of the way down the raised tail, open both layers away from the seam. Wrap them over the outside so the tip points left. Ease the layers at the tip apart.",
       "page": 40,
       "diagram": [
         135,
         691,
         213
-      ]
+      ],
+      "animation": "Watch both sides open around the seam and wrap over the tip. The animation closes the layers flat at the end of the reverse."
     },
     {
-      "title": "Open the finished model",
-      "description": "Ease the hind feet apart and lift the folded ear away from the body. Turn the gerbil to see how the feet and the long flat base support it.",
+      "title": "Balance the gerbil",
+      "description": "Set the seat and hind feet on the table. Space the feet evenly, round both ear openings and check that the tail clears the table.",
       "page": 40,
       "diagram": [
         486,
         693,
         247
-      ]
+      ],
+      "animation": "Ease the hind feet apart and lift the folded ear away from the body. Turn the model to check the contact points under the feet and seat."
     }
   ]
 }

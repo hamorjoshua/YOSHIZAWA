@@ -96,6 +96,25 @@ function spread(p, width) {
   p.move((q) => (q.foot ? hinge(q, width, 68, (v) => bend(q)(open(q)(v))) : null), 0.8)
 }
 
+// Lift the exposed triangle from the level of the leg joints. Turning
+// the tip halfway up this free span lets it clear the layers underneath.
+// On release the tip is between the cover and the rest of the body.
+// After the page turn, the original sides take the place of the faces.
+function tuck(p, span, face, tag) {
+  const rim = bottom[1] + span
+  const tip = tag + 'Tip'
+  p.divide(...horizontal(rim), face)
+  p.tag(tag, ([, y], q) => face(q) && y < rim)
+  for (const f of both) {
+    const flap = (q) => q[tag] && face(q) === f
+    p.hold(horizontal(rim), flap, -90 * f)
+    p.fold(...horizontal(rim - span / 2), bottom, -180 * f, flap, 1, tip)
+    p.release()
+    const rank = (q) => (flap(q) ? f * (q[tip] ? 1 : 2) : 0)
+    p.panels.sort((a, b) => rank(a) - rank(b))
+  }
+}
+
 export function rocket() {
   const p = new Paper(true, [
     [-1, -1],
@@ -168,8 +187,7 @@ export function rocket() {
         'foot',
       )
   p.step(view)
-  for (const f of [1, -1])
-    p.fold(...horizontal(-0.8), bottom, 180 * f, (q) => q.outside && !q.tucked && !q.foot && q.face === f)
+  tuck(p, width, (q) => (q.outside && !q.tucked && !q.foot ? q.face : 0), 'center')
   p.step(view)
   book(p, 1)
   p.step(view)
@@ -179,7 +197,7 @@ export function rocket() {
       p.fold([-s * width, -0.5], [-s * 0.386, -1], [-s * 0.42, -1], f * 180, leg, 0.75)
     }
   p.step(view)
-  for (const f of [1, -1]) p.fold(...horizontal(-0.915), bottom, f * 180, (q) => q.s === f && !q.foot)
+  tuck(p, 0.5 - 2 * width, (q) => (q.foot ? 0 : q.s), 'base')
   p.step(view)
   spread(p, width)
   p.step([-28, 23])
