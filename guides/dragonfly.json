@@ -1,0 +1,316 @@
+{
+  "id": "dragonfly",
+  "title": "Dragonfly",
+  "difficulty": "Advanced",
+  "color": "#087d78",
+  "paper": "1:2 rectangular",
+  "landscape": true,
+  "source": {
+    "page": 41
+  },
+  "steps": [
+    {
+      "title": "Make a wide triangle",
+      "description": "Lay a 1:2 rectangle horizontally, lighter side up. Fold both bottom corners behind to meet at the middle of the top edge. The lower edge now comes to a point.",
+      "diagram": [
+        191,
+        184,
+        333
+      ]
+    },
+    {
+      "title": "Bring the ends down",
+      "description": "Fold each end of the long edge to the bottom point. Line up the two straight edges along the middle of the diamond.",
+      "diagram": [
+        189,
+        455,
+        323
+      ]
+    },
+    {
+      "title": "Reverse the side corners",
+      "description": "Open the flaps again. On each side, pinch the corner inward while bringing the end back down. The lower edges meet along the center.",
+      "diagram": [
+        430,
+        460,
+        206
+      ]
+    },
+    {
+      "title": "Free the hidden layers",
+      "description": "Ease the sides open. Let the two layers from the back swing out as you close the front kite again. Look for a point sticking out on each side.",
+      "diagram": [
+        652,
+        461,
+        188
+      ]
+    },
+    {
+      "title": "Bring the points inside",
+      "description": "Open the kite far enough to reach the rear triangle. Guide the projecting point down between the layers on each side. Two smaller corners remain.",
+      "diagram": [
+        164,
+        714,
+        240
+      ]
+    },
+    {
+      "title": "Tuck the four corners",
+      "description": "Spread the layers again. Turn both small corners on each side inward along the long edges of the kite. Turn the model over.",
+      "diagram": [
+        430,
+        713,
+        187
+      ]
+    },
+    {
+      "title": "Open the left pocket",
+      "description": "Hold the right side flat. Separate the layers at the left shoulder and ease the paper out from under the top flap. The animation opens the whole left half for clearance.",
+      "diagram": [
+        650,
+        712,
+        181
+      ]
+    },
+    {
+      "title": "Stretch the lower layer",
+      "description": "Draw out the loose corner and spread the layers around it. Let the outer edges return to the center. Keep the long front flap free at the bottom.",
+      "page": 42,
+      "diagram": [
+        124,
+        121,
+        182
+      ]
+    },
+    {
+      "title": "Form the bird base",
+      "description": "Press the side creases together as you lift the free lower point to the top. Flatten the two sides of the new diamond.",
+      "page": 42,
+      "diagram": [
+        308,
+        150,
+        212
+      ]
+    },
+    {
+      "title": "Close the first half",
+      "description": "Turn the packet and swing the loose page over the center. Stack the layers of the bird base on the left.",
+      "page": 42,
+      "diagram": [
+        495,
+        123,
+        180
+      ]
+    },
+    {
+      "title": "Repeat on the right",
+      "description": "Open the right pocket, draw out the lower point and lift it to make a matching bird base. Close the pages and turn over. Keep the split edges facing you.",
+      "page": 42,
+      "diagram": [
+        681,
+        123,
+        172
+      ]
+    },
+    {
+      "title": "Turn the first page",
+      "description": "Lift just the top flap on the left. Swing it across the center to the right like a page of a book.",
+      "page": 42,
+      "diagram": [
+        117,
+        414,
+        230
+      ]
+    },
+    {
+      "title": "Expose the long point",
+      "description": "Turn one more page to the right. Find the two halves of the long lower point, one on either side of the center.",
+      "page": 42,
+      "diagram": [
+        301,
+        412,
+        231
+      ]
+    },
+    {
+      "title": "Raise the first wing",
+      "description": "Bring the last page back to the left. As it closes, guide the lower point between the layers and out to the left. Aim the tip slightly above horizontal.",
+      "page": 42,
+      "diagram": [
+        487,
+        413,
+        235
+      ]
+    },
+    {
+      "title": "Shape the leading tip",
+      "description": "Fold the sharp end of the wing back on a slant. Keep the bend short so the wing still projects well beyond the body.",
+      "page": 42,
+      "diagram": [
+        652,
+        411,
+        221
+      ]
+    },
+    {
+      "title": "Narrow the two flaps",
+      "description": "Fold in the exposed left corner at the wing root. On the right flap, bring the long lower edge inward on a crease starting at the bottom point.",
+      "page": 42,
+      "diagram": [
+        91,
+        695,
+        218
+      ]
+    },
+    {
+      "title": "Reverse the second wing",
+      "description": "Swing the right flap back to the left. Press the upper point between the layers so it comes out below the first wing.",
+      "page": 42,
+      "diagram": [
+        251,
+        692,
+        222
+      ]
+    },
+    {
+      "title": "Match the wing length",
+      "description": "Fold the new tip inward at the opposite slant. Line it up with the end of the first wing.",
+      "page": 42,
+      "diagram": [
+        456,
+        690,
+        223
+      ]
+    },
+    {
+      "title": "Bevel the lower corner",
+      "description": "Turn up the small outer corner of the lower wing. Press the new edge flat, leaving the two wings separate.",
+      "page": 42,
+      "diagram": [
+        633,
+        690,
+        223
+      ]
+    },
+    {
+      "title": "Make the right wings",
+      "description": "Repeat the two page turns on the right. Reverse the lower point out first, narrow the flaps and reverse the upper point. Match the folds at the tips to the left pair.",
+      "page": 43,
+      "diagram": [
+        107,
+        125,
+        221
+      ]
+    },
+    {
+      "title": "Turn the dragonfly over",
+      "description": "Check that you can see four distinct tips. Turn the model from side to side and keep the long points vertical.",
+      "page": 43,
+      "diagram": [
+        389,
+        124,
+        238
+      ]
+    },
+    {
+      "title": "Open the body flap",
+      "description": "Swing the uppermost right layer across to the left. Leave the wings spread out flat underneath.",
+      "page": 43,
+      "diagram": [
+        639,
+        126,
+        232
+      ]
+    },
+    {
+      "title": "Slim the shoulder",
+      "description": "Fold the exposed edge inward from the very top to the base of the wing. Stop at the wing crease so the wing stays flat.",
+      "page": 43,
+      "diagram": [
+        130,
+        356,
+        232
+      ]
+    },
+    {
+      "title": "Taper the abdomen",
+      "description": "On the flap you turned to the left, fold the lower sloping edge toward the middle. Start the crease at the bottom tip.",
+      "page": 43,
+      "diagram": [
+        386,
+        355,
+        229
+      ]
+    },
+    {
+      "title": "Close and repeat",
+      "description": "Return the flap to the right. Open the left flap and mirror the two folds on that side. Close it over the middle.",
+      "page": 43,
+      "diagram": [
+        644,
+        355,
+        225
+      ]
+    },
+    {
+      "title": "Narrow the upper body",
+      "description": "Bring the two long upper edges toward the center. Let the little triangles at the shoulders lie flat against the body.",
+      "page": 43,
+      "diagram": [
+        131,
+        587,
+        225
+      ]
+    },
+    {
+      "title": "Pleat the neck",
+      "description": "Fold the upper point behind just above the wings. Bring it up again on a nearby parallel crease. Pinch the short band between them flat.",
+      "page": 43,
+      "diagram": [
+        382,
+        587,
+        229
+      ]
+    },
+    {
+      "title": "Mark the head height",
+      "description": "Bend the tip forward and open it again. Place the crease about a third of the way up from the neck pleat to the tip.",
+      "page": 43,
+      "diagram": [
+        121,
+        775,
+        144
+      ]
+    },
+    {
+      "title": "Flatten the head",
+      "description": "Fold the point behind on the crease you just made. Keep the new top edge parallel to the neck pleat.",
+      "page": 43,
+      "diagram": [
+        243,
+        766,
+        146
+      ]
+    },
+    {
+      "title": "Shape the eyes",
+      "description": "Turn the two small corners of the head behind on matching diagonals. Leave a short straight edge between them.",
+      "page": 43,
+      "diagram": [
+        397,
+        787,
+        135
+      ]
+    },
+    {
+      "title": "Lift the four wings",
+      "description": "Ease each pair up a little where it leaves the body. Look along the abdomen to check that the two pairs rise by the same amount.",
+      "page": 43,
+      "diagram": [
+        631,
+        717,
+        282
+      ]
+    }
+  ]
+}

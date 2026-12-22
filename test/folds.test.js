@@ -33,7 +33,15 @@ const uprightSquare = {
   perimeter: 8,
   onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)),
 }
+const wideRectangle = {
+  paper: '1:2 rectangular',
+  area: 8,
+  perimeter: 12,
+  onSheet: ([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y)),
+}
 const outlines = {
+  dragonfly: wideRectangle,
+  baldEagle: wideRectangle,
   kingTut: uprightSquare,
   gerbil: {
     paper: 'Equilateral triangle',
@@ -273,6 +281,42 @@ test('the gerbil reverses the tail and rests on both feet and its seat', () => {
   for (const sign of [-1, 1]) {
     assert.ok(floor.some(([x, , z]) => x > 0.65 && sign * z > 0.02))
   }
+})
+
+test('the dragonfly turns the four original corners into two raised pairs of wings', () => {
+  const { uv, sample } = sheet('dragonfly')
+  const flat = sample(19, 1).vertices
+  const raised = sample(30, 1).vertices
+  for (const s of [-1, 1]) {
+    const tips = uv.flatMap(([x, y], i) => (x === 2 * s && Math.abs(y) === 1 ? [i] : []))
+    assert.equal(tips.length, 2)
+    for (const i of tips) {
+      assert.ok(s * flat[i][0] > 0.6)
+      assert.ok(uv[i][1] * flat[i][1] > 0.15)
+      near(flat[i][2], 0)
+      assert.ok(raised[i][2] > 0.08)
+    }
+    near(raised[tips[0]][2], raised[tips[1]][2])
+  }
+})
+
+test('the bald eagle separates the talons while keeping the two tail layers together', () => {
+  const { uv, sample } = sheet('baldEagle')
+  const profile = sample(25, 1).vertices
+  const final = sample(30, 1).vertices
+  const point = (x, y) => uv.findIndex(([a, b]) => a === x && b === y)
+  const feet = [point(-2, 1), point(2, 1)]
+  near(distance(profile[feet[0]], profile[feet[1]]), 0)
+  const [a, b] = feet.map((i) => final[i])
+  near(a[0], b[0])
+  near(a[1], b[1])
+  assert.ok(a[2] * b[2] < 0)
+  const tail = final[point(-2, -1)]
+  near(distance(tail, final[point(2, -1)]), 0)
+  const wing = final[point(0, -1)]
+  const beak = final[point(0, 1)]
+  assert.ok(wing[1] > 0 && tail[1] < 0 && tail[1] > a[1])
+  assert.ok(tail[0] < 0 && beak[0] > a[0] && beak[1] < 0)
 })
 
 test('the vulture stretches point to point and separates its two feet', () => {
