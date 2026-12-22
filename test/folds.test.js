@@ -22,6 +22,18 @@ const square = {
   onSheet: ([x, y]) => Math.abs(x) + Math.abs(y),
 }
 const outlines = {
+  seatedLady: {
+    paper: '2:3 rectangular',
+    area: 6,
+    perimeter: 10,
+    onSheet: ([x, y]) => Math.max(Math.abs(x) / 1.5, Math.abs(y)),
+  },
+  nun: {
+    paper: 'US Letter',
+    area: 88 / 17,
+    perimeter: 4 + 88 / 17,
+    onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(17 * y + 5) / 22),
+  },
   cap: {
     paper: '1:2 rectangular',
     area: 8,
@@ -134,6 +146,27 @@ function contacts(id) {
   const floor = Math.min(...vertices.map(([, y]) => y))
   return vertices.filter(([, y]) => y - floor < 1e-8)
 }
+
+test('the seated lady releases all four corners into two matching pairs', () => {
+  const { uv, sample } = sheet('seatedLady')
+  const { vertices } = sample(8, 1)
+  const corners = uv.flatMap(([x, y], i) => (Math.abs(x) === 1.5 && Math.abs(y) === 1 ? [vertices[i]] : []))
+  assert.equal(corners.length, 4)
+  for (const sign of [-1, 1]) {
+    const pair = corners.filter(([x]) => Math.sign(x) === sign)
+    assert.equal(pair.length, 2)
+    for (const point of pair) near(distance(point, [sign, 0.5, 0]), 0)
+  }
+})
+
+test('the nun rests on the hem with both feet projecting to the left', () => {
+  const floor = contacts('nun')
+  assert.ok(
+    floor.some(([x]) => x > 0.3),
+    'rear hem is lifted',
+  )
+  assert.ok(floor.filter(([x]) => x < -0.65).length >= 2, 'toe tips are lifted')
+})
 
 test('the kangaroo stands on its tail and both feet', () => {
   const points = contacts('kangaroo')
