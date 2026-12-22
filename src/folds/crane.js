@@ -74,9 +74,9 @@ export function lift(p, face, pause) {
   if (pause) p.moveThrough(motion, order, pause)
   else p.move(motion, 1.5, order)
 }
-export function crane() {
-  const p = new Paper()
-  const view = [-14, 16]
+const view = [-14, 16]
+export function squareBase(twoTone = false) {
+  const p = new Paper(twoTone)
   p.mark(...horizontal(0), [0, 1])
   p.mark(...vertical(0), [1, 0])
   p.step(view, [
@@ -103,7 +103,8 @@ export function crane() {
   ])
   p.tag('outside', ([x, y]) => Math.abs(y) > Math.abs(x))
   p.move(
-    (q, [, y]) => {
+    (q, [x, y]) => {
+      q.s = Math.sign(x)
       q.face = y < 0 ? 1 : -1
       return collapse
     },
@@ -111,6 +112,11 @@ export function crane() {
     (ps) => ps.sort((a, b) => a.face * (a.outside ? 2 : 1) - b.face * (b.outside ? 2 : 1)),
   )
   p.step([-15, 21])
+  return p
+}
+
+export function birdBase() {
+  const p = squareBase()
   for (const s of signs) p.fold(bottom, cheek(s), [s, -w], 180, (q) => q.face === 1, 0.85, 'flap' + s)
   p.step([-14, 14])
   p.mark(...horizontal(-d), O, 171)
@@ -120,6 +126,11 @@ export function crane() {
   p.step([-21, 21])
   lift(p, -1)
   p.step(view)
+  return p
+}
+
+export function crane() {
+  const p = birdBase()
   for (const face of signs)
     for (const s of signs)
       p.fold(bottom, [s * Math.tan(11.25 * rad), 0], cheek(s), 180 * face, (q) => q.face === face, 0.7)

@@ -6,7 +6,7 @@ An installable origami viewer. Drag the paper to turn it, pinch or scroll to zoo
 
 Each fold opens at 0%. Opening a guide, selecting a thumbnail or using **Previous** shows the paper before the fold. Choose **Play fold** to start or replay it. **Next step** plays the next fold automatically unless your device prefers reduced motion. Drag the slider to pause at any point, then choose **Resume**. Rotation, zoom and pan also work while playing and in focus mode. Space toggles playback in the viewer. When the slider has focus, arrow keys scrub within a step.
 
-The opening pose previews the traditional Paper Crane. Choose it from Library to start at the beginning. The other guides follow the diagram numbers in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
+The opening pose previews the traditional Paper Crane. Choose it from Library to start at the beginning. Guides with diagram links follow the numbering in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
 
 | Guide | Printed pages | 3D steps |
 | --- | --- | ---: |
@@ -27,6 +27,16 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Gerbil | 32–33 | 15 |
 | Dragonfly | 34–36 | 31 |
 | Bald Eagle | 37–40 | 31 |
+
+**Library → Flowers** has three independent guides adapted from James Minoru Sakoda’s chapter “Beginning Lessons on Paper Folding.” Each starts with a square and saves its own step. The page numbers refer to the printed pages. No PDF is needed.
+
+| Flower | Printed pages | 3D steps |
+| --- | --- | ---: |
+| Bird Base Water Lily | 10 | 18 |
+| Frog Base Lily | 11 | 14 |
+| Lily with a White Center | 13–14 | 22 |
+
+For Lily with a White Center, use a square with a white reverse. The animation sinks the middle and uses white markings to show where the small folded points appear. Follow **Book fold** for the short flaps, the stem opening and the white points. Both frog-base flowers open opposite petals together in 3D.
 
 Most guides start with a square. Cap, Dragonfly and Bald Eagle use a 1:2 rectangle such as a 15 × 30 cm strip. Hold the long edges vertically for Cap and horizontally for Dragonfly and Bald Eagle. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches). For Gerbil, use an equilateral triangle with all three sides equal.
 

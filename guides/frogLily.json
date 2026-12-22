@@ -1,0 +1,68 @@
+{
+  "id": "frogLily",
+  "title": "Frog Base Lily",
+  "difficulty": "Intermediate",
+  "color": "#ed7925",
+  "paper": "Square",
+  "collection": "flowers",
+  "credit": "Sakoda · p. 11",
+  "steps": [
+    {
+      "title": "Crease both diagonals",
+      "description": "Start with a square, one corner pointing up. Bring opposite corners together, crease and reopen. Repeat for the other pair."
+    },
+    {
+      "title": "Mark the halfway lines",
+      "description": "Turn the paper over. Match opposite edges, crease and reopen in both directions. Turn back to the starting side."
+    },
+    {
+      "title": "Collapse the square base",
+      "description": "Bring the left and right corners down to the bottom one. Lower the top corner over them. Flatten the diamond with its four loose points at the bottom."
+    },
+    {
+      "title": "Mark the first pocket",
+      "description": "Fold the upper left edge of the front layer to the vertical crease. Press firmly, then reopen it."
+    },
+    {
+      "title": "Squash the pocket",
+      "description": "Stand the left flap upright. Separate its layers with a fingertip and press the raised edge onto the center crease. Flatten both sides equally."
+    },
+    {
+      "title": "Crease the lower edges",
+      "description": "Fold each lower side of the new kite to the center line, one at a time. Reopen both folds. Keep the long bottom point still."
+    },
+    {
+      "title": "Lift the short flap",
+      "description": "Crease across the upper ends of the two folds. Lift the short central point along this line and tuck the sides inward. Keep this small triangle visible on the outside."
+    },
+    {
+      "title": "Repeat on the back",
+      "description": "Turn over. Squash the matching pocket, crease the lower edges and lift the short flap. Leave its point on the outside too."
+    },
+    {
+      "title": "Find the other pockets",
+      "description": "Turn one layer across the front and one across the back in the opposite direction. Two uncreased flaps should now be on the outside."
+    },
+    {
+      "title": "Shape the third flap",
+      "description": "Open the remaining front pocket and squash it flat. Crease its lower sides, reopen them and lift the short point as before."
+    },
+    {
+      "title": "Finish the frog base",
+      "description": "Repeat on the last pocket. Check for four matching short triangles and four long, separate points."
+    },
+    {
+      "title": "Point the petals up",
+      "description": "Turn the model upside down. Separate the layers like pages so you can get between the two sides of a long point."
+    },
+    {
+      "title": "Reverse the long points",
+      "description": "Open one point slightly. Push its ridge inward between the layers until the point extends sideways. Pinch the two diagonal folds. Repeat opposite.",
+      "animation": "Open two opposite points together. As the model turns, their ridges swing between the layers and the tips extend to the sides."
+    },
+    {
+      "title": "Open the lily",
+      "description": "Reverse the two remaining points the same way. Ease the sides of all four petals apart, leaving a raised crease along each petal."
+    }
+  ]
+}

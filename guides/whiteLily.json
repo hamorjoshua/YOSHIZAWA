@@ -1,0 +1,113 @@
+{
+  "id": "whiteLily",
+  "title": "Lily with a White Center",
+  "difficulty": "Advanced",
+  "color": "#a246a1",
+  "paper": "Square",
+  "collection": "flowers",
+  "credit": "Sakoda · pp. 13–14",
+  "steps": [
+    {
+      "title": "Start white side up",
+      "description": "Use a square with a white reverse. Start white side up, with a corner at the top. Crease and unfold along both diagonals."
+    },
+    {
+      "title": "Mark the halfway lines",
+      "description": "Turn the paper over. Match opposite edges, crease and reopen in both directions. Turn back to the starting side."
+    },
+    {
+      "title": "Collapse the square base",
+      "description": "Bring the left and right corners down to the bottom one. Lower the top corner over them. Flatten the diamond with its four loose points at the bottom."
+    },
+    {
+      "title": "Mark the first pocket",
+      "description": "Fold the upper left edge of the front layer to the vertical crease. Press firmly, then reopen it."
+    },
+    {
+      "title": "Squash the pocket",
+      "description": "Stand the left flap upright. Separate its layers with a fingertip and press the raised edge onto the center crease. Flatten both sides equally."
+    },
+    {
+      "title": "Squash the opposite pocket",
+      "description": "Repeat the squash fold on the back. Turn one page across the front and another across the back to expose the two remaining pockets."
+    },
+    {
+      "title": "Finish all four pockets",
+      "description": "Open each of the remaining flaps, press its ridge down the middle and flatten. Check that the four long points meet."
+    },
+    {
+      "title": "Crease the lower edges",
+      "description": "Fold each lower side of the new kite to the center line, one at a time. Reopen both folds. Keep the long bottom point still."
+    },
+    {
+      "title": "Mark the sink",
+      "description": "Bring the closed top point down to the upper ends of the two creases. Press through all layers and reopen the top."
+    },
+    {
+      "title": "Open the pleats",
+      "description": "Open the paper far enough to see the little octagon around the center. Pinch its edges into mountain folds.",
+      "animation": "Fan the eight pleats apart around the center. The model keeps the lower folds together so the rim stays visible."
+    },
+    {
+      "title": "Sink the closed point",
+      "description": "Gently push the middle of the octagon down inside the model. Gather the pleats along the rim and flatten with the point tucked inside."
+    },
+    {
+      "title": "Reverse the raw edges",
+      "description": "Crease the two lower raw edges to the center again and unfold. Reverse them under the short flap, stopping at the original crease.",
+      "animation": "Lift the short flap in a petal fold. The two sides move inward together, a little farther than in the paper version.",
+      "animationTitle": "Lift the front flap"
+    },
+    {
+      "title": "Form the white point",
+      "description": "From the upper corners of the short flap, pinch two diagonals that meet at a right angle. Press the raw edge down to expose the white side.",
+      "animation": "Fold the raised triangle back down across its base. The model uses white patches on the paper for the small points at the center.",
+      "animationTitle": "Lower the triangle"
+    },
+    {
+      "title": "Work on the back",
+      "description": "On the back, precrease and reverse the raw edges under the next short flap. Stop at the same crease as on the front.",
+      "animation": "Raise the opposite short flap while its two sides fold inward."
+    },
+    {
+      "title": "Match the second point",
+      "description": "Pinch two matching diagonals and press the short edge down. The two white points should match.",
+      "animation": "Lower the rear triangle to the same height as the front one."
+    },
+    {
+      "title": "Change faces",
+      "description": "Turn layers like pages to cover the short flaps you just folded and expose the two unused faces."
+    },
+    {
+      "title": "Shape the third point",
+      "description": "Repeat the inside reverses on the new front face. Pinch the two diagonals and push the short edge down.",
+      "animation": "Raise and lower the short front flap, turning both edges in together."
+    },
+    {
+      "title": "Finish the fourth point",
+      "description": "Repeat on the last face. Check that all four short flaps have a white point.",
+      "animation": "Raise and lower the last flap. All four faces now have the same shape."
+    },
+    {
+      "title": "Leave room for a stem",
+      "description": "Tuck the tiny corners around the sunk end inward. Leave an opening about ⅛ inch (3 mm) wide for a stem.",
+      "animation": "Turn the pages back to bring the long points together. The rigid model keeps the sunk end closed and skips the tiny stem tucks.",
+      "animationTitle": "Align the long points"
+    },
+    {
+      "title": "Reveal the white centers",
+      "description": "Lower one front flap and ease out the two white tips inside it. Push up the front half of each tip and flatten it in half. Repeat on the other three faces.",
+      "animation": "Turn the long points up and separate the layers. White areas on the sheet stand in for the small folded tips.",
+      "animationTitle": "Separate the petals"
+    },
+    {
+      "title": "Reverse the petals",
+      "description": "Open one long point and push its ridge inside so the petal reaches sideways. Pinch at its base and repeat with the opposite point.",
+      "animation": "The two opposite points swing out together as the flower turns a quarter turn."
+    },
+    {
+      "title": "Open the white-center lily",
+      "description": "Reverse the other two long points. Spread the petals evenly and gently lift the small white points at the center."
+    }
+  ]
+}

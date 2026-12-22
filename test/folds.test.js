@@ -613,3 +613,31 @@ test('precrease marks fade on the following instruction and return on rewind', (
   near(trace(1), 0)
   near(trace(0), sample(0, 1).faces[0].edges[crease])
 })
+
+for (const id of ['waterLily', 'frogLily', 'whiteLily']) {
+  test(id + ' opens the four original corners into evenly spaced petals', () => {
+    const { uv, steps, sample } = sheet(id)
+    const { vertices } = sample(steps.length - 1, 1)
+    const petals = vertices.filter((_, i) => Math.max(...uv[i].map(Math.abs)) === 1)
+    assert.equal(petals.length, 4)
+    const [x, y, z] = petals[0]
+    const radius = Math.hypot(x, z)
+    assert.ok(radius > 0.25)
+    const angles = petals.map(([a, b, c]) => {
+      near(Math.hypot(a, c), radius)
+      near(b, y)
+      return Math.atan2(a, c)
+    }).sort((a, b) => a - b)
+    for (let i = 1; i < angles.length; i++) near(angles[i] - angles[i - 1], Math.PI / 2)
+  })
+}
+
+test('the white-center lily sinks the middle above the bottom rim', () => {
+  const { uv, steps, sample } = sheet('whiteLily')
+  const { vertices, faces } = sample(steps.length - 1, 1)
+  const center = vertices[uv.findIndex(([x, y]) => Math.hypot(x, y) < 1e-8)]
+  assert.ok(center[1] > Math.min(...vertices.map((v) => v[1])) + 0.2)
+  const white = faces.filter((face) => face.white === true).flatMap((face) => face.points)
+  assert.ok(white.length > 0)
+  assert.ok(white.every(([x, , z]) => Math.hypot(x, z) < 0.15))
+})

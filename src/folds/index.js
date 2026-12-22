@@ -15,7 +15,12 @@ import { gerbil } from './gerbil.js'
 import { dragonfly } from './dragonfly.js'
 import { baldEagle } from './baldEagle.js'
 
+import { waterLily, frogLily, whiteLily } from './lilies.js'
+
 const recipes = {
+  waterLily,
+  frogLily,
+  whiteLily,
   crane,
   duck,
   mouse,
