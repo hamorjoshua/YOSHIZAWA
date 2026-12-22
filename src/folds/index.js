@@ -14,6 +14,7 @@ import { kingTut } from './kingTut.js'
 import { gerbil } from './gerbil.js'
 import { dragonfly } from './dragonfly.js'
 import { baldEagle } from './baldEagle.js'
+import { penguin } from './penguin.js'
 
 import { waterLily, frogLily, whiteLily } from './lilies.js'
 
@@ -22,6 +23,7 @@ const recipes = {
   frogLily,
   whiteLily,
   crane,
+  penguin,
   duck,
   mouse,
   fish,
