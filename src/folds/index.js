@@ -10,6 +10,8 @@ import { seatedLady } from './seatedLady.js'
 import { nun } from './nun.js'
 import { vulture } from './vulture.js'
 import { songbird } from './songbird.js'
+import { kingTut } from './kingTut.js'
+import { gerbil } from './gerbil.js'
 
 const recipes = {
   crane,
@@ -25,6 +27,8 @@ const recipes = {
   nun,
   vulture,
   songbird,
+  kingTut,
+  gerbil,
 }
 const cache = new Map()
 export function sheet(id) {

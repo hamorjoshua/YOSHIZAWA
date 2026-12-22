@@ -1,0 +1,246 @@
+{
+  "id": "kingTut",
+  "title": "King Tut",
+  "difficulty": "Intermediate",
+  "color": "#bb8027",
+  "paper": "Square",
+  "source": {
+    "page": 35
+  },
+  "steps": [
+    {
+      "title": "Mark the diagonals",
+      "description": "Start with a square, white side up. Crease from lower left to upper right and reopen. Fold the upper right corner onto the lower left.",
+      "diagram": [
+        151,
+        196,
+        208
+      ]
+    },
+    {
+      "title": "Fold opposite sides",
+      "description": "Swing the top point down to the lower left. Fold the right point behind the layers to meet it.",
+      "diagram": [
+        106,
+        396,
+        196
+      ]
+    },
+    {
+      "title": "Collapse the waterbomb base",
+      "description": "Open the folds to see the creases. Bring the two sides in together as the upper and lower edges meet to form a triangle.",
+      "diagram": [
+        319,
+        433,
+        170
+      ]
+    },
+    {
+      "title": "Squash one corner",
+      "description": "Lift the front left point straight out. Open its pocket and press the seam onto the center to form a kite with a short point below the base.",
+      "diagram": [
+        579,
+        434,
+        298
+      ]
+    },
+    {
+      "title": "Petal fold the kite",
+      "description": "Lift the low point up toward the peak. Let the two side creases turn inward and flatten the new diamond.",
+      "diagram": [
+        149,
+        725,
+        292
+      ]
+    },
+    {
+      "title": "Lower the petal",
+      "description": "Swing the raised point down across the diamond’s widest part. Keep its tip on the centerline.",
+      "diagram": [
+        518,
+        682,
+        290
+      ]
+    },
+    {
+      "title": "Finish the frog base",
+      "description": "Squash, lift and lower the other three flaps in turn. Swing a layer across on each side to reach the last two. The four long points should match.",
+      "page": 36,
+      "diagram": [
+        146,
+        186,
+        291
+      ]
+    },
+    {
+      "title": "Find the diagonal",
+      "description": "Swing the left edge of the front flap to the right until the left corner reaches the centerline. Keep this fold in place.",
+      "page": 36,
+      "diagram": [
+        435,
+        183,
+        253
+      ]
+    },
+    {
+      "title": "Mark the crown height",
+      "description": "Bend the thick upper point down through all the layers. Match its tip to the corner you just moved to the center.",
+      "page": 36,
+      "diagram": [
+        625,
+        180,
+        254
+      ]
+    },
+    {
+      "title": "Reverse the crease",
+      "description": "Raise the point, crease it toward the back and bring it up again. Return the front flap to the left.",
+      "page": 36,
+      "diagram": [
+        84,
+        595,
+        244
+      ]
+    },
+    {
+      "title": "Spread the layers",
+      "description": "Fan the folded sections apart around the long axis. Look down from above to see the creases around the point.",
+      "page": 36,
+      "diagram": [
+        255,
+        582,
+        272
+      ]
+    },
+    {
+      "title": "Tuck the crown behind",
+      "description": "Close the fan and fold the whole top point behind on the marked line. This guide uses a rear tuck in place of the enclosed sink in the diagram.",
+      "page": 36,
+      "diagram": [
+        470,
+        593,
+        250
+      ]
+    },
+    {
+      "title": "Lift the front panel",
+      "description": "Bring the long front point up along the horizontal hinge. Leave the points beneath it hanging down.",
+      "page": 36,
+      "diagram": [
+        670,
+        593,
+        230
+      ]
+    },
+    {
+      "title": "Draw out the side points",
+      "description": "Fold the two inner points up and out on matching diagonals. Their tips should extend just past the sides.",
+      "page": 37,
+      "diagram": [
+        114,
+        151,
+        211
+      ]
+    },
+    {
+      "title": "Turn the mask upright",
+      "description": "Bring the center flap down over the two side folds, then rotate the model half a turn. Keep the loose flap facing you.",
+      "page": 37,
+      "diagram": [
+        302,
+        148,
+        214
+      ]
+    },
+    {
+      "title": "Pleat the hood",
+      "description": "Fold the tall layers behind the face down toward the back. Turn their ends partway up again to shorten the hood.",
+      "page": 37,
+      "diagram": [
+        480,
+        152,
+        212
+      ]
+    },
+    {
+      "title": "Form the face and beard",
+      "description": "Bring the center point down. Make a short up-and-down pleat near its end to separate the beard from the face.",
+      "page": 37,
+      "diagram": [
+        668,
+        157,
+        203
+      ]
+    },
+    {
+      "title": "Raise the brow",
+      "description": "Fold the lower part of the face up just below the top edge, then back down a little higher. Leave a narrow band above the cheeks.",
+      "page": 37,
+      "diagram": [
+        165,
+        425,
+        164
+      ]
+    },
+    {
+      "title": "Shorten the beard",
+      "description": "Turn the very end of the beard up against the face. Center its point between the two slanting edges.",
+      "page": 37,
+      "diagram": [
+        390,
+        416,
+        179
+      ]
+    },
+    {
+      "title": "Tuck the side tips",
+      "description": "Fold each projecting tip behind the headdress. Check that the two sides end at the same height.",
+      "page": 37,
+      "diagram": [
+        580,
+        423,
+        176
+      ]
+    },
+    {
+      "title": "Slope the shoulders",
+      "description": "Bring the two upper corners forward on symmetric diagonals. Leave a short flat edge across the top.",
+      "page": 37,
+      "diagram": [
+        101,
+        666,
+        184
+      ]
+    },
+    {
+      "title": "Fold the crown band",
+      "description": "Fold the top edge toward you across the width of the crown. This small band simplifies the pair of ornaments in the drawing.",
+      "page": 37,
+      "diagram": [
+        281,
+        640,
+        186
+      ]
+    },
+    {
+      "title": "Round the base",
+      "description": "Tuck the two bottom corners behind. Leave a flat section centered beneath the beard.",
+      "page": 37,
+      "diagram": [
+        480,
+        669,
+        178
+      ]
+    },
+    {
+      "title": "Give the mask depth",
+      "description": "Lift the brow and angle the cheeks and beard out along their pleats. Turn the finished mask to check the face in profile.",
+      "page": 37,
+      "diagram": [
+        672,
+        670,
+        156
+      ]
+    }
+  ]
+}
