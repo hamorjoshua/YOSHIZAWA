@@ -112,7 +112,7 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   guide = item
   $('title').textContent = item.title
   $('level').textContent = item.difficulty
-  const paperIcon = icon(paperIcons[item.paper] ?? RectangleVertical)
+  const paperIcon = icon(item.landscape ? RectangleHorizontal : (paperIcons[item.paper] ?? RectangleVertical))
   paperIcon.id = 'size-icon'
   $('size-icon').replaceWith(paperIcon)
   $('size').textContent = item.paper.endsWith('triangle') ? item.paper : item.paper + ' paper'

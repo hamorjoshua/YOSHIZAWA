@@ -296,7 +296,7 @@ export class Paper {
         points: indices.map((id) => vertices[id]),
         rank: paths[i].rank,
         reverseColor: typeof this.twoTone === 'string' ? this.twoTone : null,
-        white: this.twoTone ? 'back' : false,
+        white: panels[i].undyed || (this.twoTone ? 'back' : false),
       }))
       const normals = geometry.map((f) => normal(f.points))
       for (const [i, { borders }] of faces.entries()) {

@@ -25,8 +25,10 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Songbird | 25–27 | 26 |
 | King Tut | 28–30 | 24 |
 | Gerbil | 32–33 | 15 |
+| Dragonfly | 34–36 | 31 |
+| Bald Eagle | 37–40 | 31 |
 
-Most guides start with a square. Cap uses a 1:2 rectangle such as a 15 × 30 cm strip. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches). For Gerbil, use an equilateral triangle with all three sides equal.
+Most guides start with a square. Cap, Dragonfly and Bald Eagle use a 1:2 rectangle such as a 15 × 30 cm strip. Hold the long edges vertically for Cap and horizontally for Dragonfly and Bald Eagle. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches). For Gerbil, use an equilateral triangle with all three sides equal.
 
 The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
 
@@ -42,9 +44,13 @@ Vulture stretches a bird base and uses separate pleats for the neck, tail and ho
 
 King Tut opens the frog base to show the crown layers. The animation uses a rear tuck for the enclosed sink and a pleated band for the small ornaments. Gerbil uses an exposed pleat to raise the tail, folds the legs separately and shows a single raised ear in profile. These are simplified versions of the more detailed shaping in the linked diagrams.
 
+Dragonfly and Bald Eagle each use two bird bases folded from one sheet. The animation opens the pockets wide so you can see the hidden layers. Dragonfly shapes the wingtips as each wing comes out and uses simple folds for the eyes.
+
+Bald Eagle brings out the tail early and uses short folds in place of the closed sinks at the shoulders. The model shows the head and feet as white on both sides of the paper. For the folded color changes on ordinary two-tone paper, follow diagrams 13–16 and 18–20 in the book.
+
 The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
-Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 23 models currently have page views only.
+Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 21 models currently have page views only.
 
 ## Run
 
