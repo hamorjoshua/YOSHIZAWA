@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { diagrams } from '../scripts/diagrams.js'
 import { buildGuide } from '../src/folds/index.js'
 import { prepare, orbit, draw } from '../src/render.js'
 import { gestures, scaleAt } from '../src/gestures.js'
@@ -12,6 +13,7 @@ for (const file of readdirSync('guides').filter((name) => name.endsWith('.json')
     assert.equal(file, guide.id + '.json')
     assert.match(guide.color, /^#[0-9a-f]{6}$/i)
     assert.ok(guide.steps.length)
+    if (guide.source) assert.deepEqual(guide.steps.map((step) => step.diagram), diagrams[guide.id])
     for (const step of guide.steps) {
       assert.ok(step.title && step.description)
       if (guide.source) {

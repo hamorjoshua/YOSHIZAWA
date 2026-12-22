@@ -15,12 +15,14 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Duck | 8 | 12 |
 | Fish | 9–10 | 18 |
 | Swan | 11–12 | 23 |
+| Cap | 13–14 | 19 |
+| Shark | 15–16 | 22 |
 
-Each guide starts from a flat square. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
+Use a single square for each model except the Cap, which starts with a 1:2 rectangle. For example, cut a 15 × 30 cm strip from a larger sheet. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
 
 The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
-Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 33 models currently have page views only.
+Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 31 models currently have page views only.
 
 ## Run
 
@@ -52,8 +54,8 @@ Keep this build private. It contains the whole PDF and caches it on the client. 
 ## Add a model
 
 1. Add a file in `guides/` with the guide ID, title, difficulty, paper type, color, and numbered instructions. Use the filename stem as the ID. For a book model include `source.page`, any step-specific page overrides, and diagram coordinates in `scripts/diagrams.js`. Run `npm run guides` to update the links.
-2. Write a fold sequence in `src/folds/` and register it in `src/folds/index.js`. The starting square has its four corners at (±1, 0) and (0, ±1). Coordinates point right, up, and toward the viewer. Start with `new Paper()` and call `step([yaw, pitch])` after each instruction. Each step inherits the previous folded state.
-3. Use `fold(a, b, point, degrees)` to move the side containing the point around the line through a and b. Positive angles bring the flap toward the viewer. Use `mark` for a fold that opens again. To work on one layer, identify it by its material label. For linked folds, use `move` with a rigid transform for each panel. The crane collapse and petal folds show how to keep several hinges compatible.
-4. Run the tests and inspect playback from both sides. The compiler subdivides the original plane at each crease, carries the earlier motions into the new panels, and builds one shared vertex index for all frames. Tests check the original square boundary, panel lengths, agreement at each shared hinge, and the rendered result. Inspect the linked page in the reader before publishing.
+2. Write a fold sequence in `src/folds/` and register it in `src/folds/index.js`. The default square has its four corners at (±1, 0) and (0, ±1). Coordinates point right, up, and toward the viewer. Use `new Paper()` for a square or supply a counterclockwise outline as the second argument, as in `cap.js`. Call `step([yaw, pitch])` after each instruction. Each step inherits the previous folded state.
+3. Use `fold(a, b, point, degrees)` to move the side containing the point around the line through a and b. Positive angles bring the flap toward the viewer. Use `mark` for a fold that opens again. To work on one layer, identify it by its material label. For linked folds, use `move` with a rigid transform for each panel. Use `moveThrough` to pause a rigid motion that starts in the XY plane at an intermediate diagram. The Shark’s first petal fold uses this to show the open pocket.
+4. Run the tests and inspect playback from both sides. The compiler subdivides the original plane at each crease, carries the earlier motions into the new panels, and builds one shared vertex index for all frames. Tests check the original sheet boundary, panel lengths, agreement at each shared hinge, and the rendered result. Inspect the linked page in the reader before publishing.
 
 DM Sans, Newsreader, Lucide and PDF.js licenses are included in `public/licenses/`.

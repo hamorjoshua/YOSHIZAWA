@@ -114,15 +114,18 @@ function topology(panels) {
 }
 
 // Compile once. Subdivisions inherit all earlier transforms, so even a
-// vertex introduced for a late fold can be traced to the original square.
+// vertex introduced for a late fold can be traced to the original sheet.
 export class Paper {
-  constructor(twoTone = false) {
-    const uv = [
-      [-1, 0, 0],
-      [0, -1, 0],
-      [1, 0, 0],
-      [0, 1, 0],
-    ]
+  constructor(
+    twoTone = false,
+    outline = [
+      [-1, 0],
+      [0, -1],
+      [1, 0],
+      [0, 1],
+    ],
+  ) {
+    const uv = outline.map(flat)
     this.panels = [{ uv, points: uv, history: [] }]
     this.twoTone = twoTone
     this.actions = []
@@ -150,6 +153,26 @@ export class Paper {
     })
     if (order) this.panels = order(this.panels)
     this.actions.push({ weight, step: this.steps.length, timing })
+  }
+  // Some diagrams stop partway through a single rigid motion. For
+  // each panel starting in the XY plane, keep its local X and Y axes
+  // at the stop so the next step can resume in material coordinates.
+  moveThrough(transform, order, { view, at = 0.5, roll = 0 }) {
+    const resume = new Map()
+    this.move((panel, center) => {
+      const fn = transform(panel, center)
+      if (!fn) return
+      const origin = fn(O, at)
+      const u = sub(fn(X, at), origin),
+        v = sub(fn(Y, at), origin)
+      resume.set(panel, (point, t) => {
+        const offset = sub(point, origin)
+        return fn([dot(offset, u), dot(offset, v), 0], at + (1 - at) * t)
+      })
+      return (point, t) => fn(point, at * t)
+    })
+    this.step(view, [], roll)
+    this.move((panel) => resume.get(panel), 1, order)
   }
   // Fold toward (+) or away from (-) the printed face. Only the
   // requested material may travel, and the hinge itself is stationary.

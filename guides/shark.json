@@ -1,0 +1,223 @@
+{
+  "id": "shark",
+  "title": "Shark",
+  "difficulty": "Intermediate",
+  "color": "#347fa5",
+  "paper": "Square",
+  "source": {
+    "page": 22
+  },
+  "steps": [
+    {
+      "title": "Mark the center",
+      "description": "Start white side up with a straight edge at the top. Bring the left edge to the right edge, crease and open.",
+      "diagram": [
+        110,
+        188,
+        164
+      ]
+    },
+    {
+      "title": "Make a rectangle",
+      "description": "Bring the top edge down to the bottom edge. Keep the long fold at the top.",
+      "diagram": [
+        302,
+        188,
+        167
+      ]
+    },
+    {
+      "title": "Make two diagonal folds",
+      "description": "Fold the left upper corner behind to the bottom midpoint. Bring the right upper corner to the same point in front.",
+      "diagram": [
+        113,
+        390,
+        167
+      ]
+    },
+    {
+      "title": "Spread the triangle",
+      "description": "Slip a finger between the middle layers at the bottom. Pull them apart as you bring the left and right corners together.",
+      "diagram": [
+        351,
+        382,
+        271
+      ]
+    },
+    {
+      "title": "Flatten the diamond",
+      "description": "Finish bringing the corners together. Turn the opening toward you and flatten with two flaps on each side and the loose points down.",
+      "diagram": [
+        645,
+        370,
+        189
+      ]
+    },
+    {
+      "title": "Crease the front edges",
+      "description": "Bring the two lower edges of the front flap to the centerline. Keep the layers behind them still.",
+      "diagram": [
+        116,
+        609,
+        184
+      ]
+    },
+    {
+      "title": "Set the cross crease",
+      "description": "Fold the thick top point down over the narrow flaps. Press firmly, then open the top and both sides.",
+      "diagram": [
+        302,
+        675,
+        196
+      ]
+    },
+    {
+      "title": "Start a petal fold",
+      "description": "Lift just the front bottom point along the new cross crease. Hold the other points down and let the sides curl inward.",
+      "diagram": [
+        488,
+        607,
+        193
+      ]
+    },
+    {
+      "title": "Close the petal",
+      "description": "Pull the point all the way up. Reverse the short creases near the top so the two long edges meet in the middle.",
+      "diagram": [
+        658,
+        648,
+        199
+      ]
+    },
+    {
+      "title": "Turn the diamond over",
+      "description": "Check that the raised flap lies flat. Turn the model from side to side, keeping the long point at the top.",
+      "page": 23,
+      "diagram": [
+        124,
+        143,
+        207
+      ]
+    },
+    {
+      "title": "Make the second petal",
+      "description": "Lift the front point just as before. Guide both sides in along the matching diagonals and flatten to complete the bird base.",
+      "page": 23,
+      "diagram": [
+        357,
+        142,
+        211
+      ]
+    },
+    {
+      "title": "Lower the front flap",
+      "description": "Fold the topmost long point straight down on the short horizontal crease at the waist.",
+      "page": 23,
+      "diagram": [
+        533,
+        146,
+        205
+      ]
+    },
+    {
+      "title": "Lower the short triangle",
+      "description": "Bring the thick triangular point down as far as it will go. Turn the paper over so the long point faces you.",
+      "page": 23,
+      "diagram": [
+        679,
+        144,
+        206
+      ]
+    },
+    {
+      "title": "Swing out the fins",
+      "description": "Separate the two narrow points inside the lower half. Reverse them out to the sides, keeping the front and back flaps in place.",
+      "page": 23,
+      "diagram": [
+        81,
+        409,
+        211
+      ]
+    },
+    {
+      "title": "Shorten the nose",
+      "description": "Fold the bottom tip up toward the notch between the fins. Stop just short of it and press the horizontal crease.",
+      "page": 23,
+      "diagram": [
+        246,
+        409,
+        211
+      ]
+    },
+    {
+      "title": "Taper the body",
+      "description": "Turn the two side corners inward above the fins. Fold the lower corners toward the middle to give the snout a blunt edge.",
+      "page": 23,
+      "diagram": [
+        443,
+        409,
+        211
+      ]
+    },
+    {
+      "title": "Fold the body in half",
+      "description": "Bring the right side over the left on the center crease. Rotate the model so the long tail points left and the fins hang down.",
+      "page": 23,
+      "diagram": [
+        651,
+        409,
+        211
+      ]
+    },
+    {
+      "title": "Angle the tail down",
+      "description": "Open the body. Reverse the tail down inside and the short point up outside. Park the short point against the body until step 21.",
+      "page": 23,
+      "diagram": [
+        123,
+        612,
+        232
+      ]
+    },
+    {
+      "title": "Wrap the tail",
+      "description": "Fold the outer layer down on each side of the body, enclosing the root of the tail between the two folds.",
+      "page": 23,
+      "diagram": [
+        349,
+        611,
+        222
+      ]
+    },
+    {
+      "title": "Bring the tip up",
+      "description": "Turn the last section of the tail up and to the right around the outside. Align its long edge with the slope of the tail.",
+      "page": 23,
+      "diagram": [
+        592,
+        611,
+        221
+      ]
+    },
+    {
+      "title": "Shape the fins and tail",
+      "description": "Turn the tail tip back to the left. Raise the dorsal fin you set aside in step 18. Fold the sharp tips of both lower fins back.",
+      "page": 23,
+      "diagram": [
+        147,
+        740,
+        205
+      ]
+    },
+    {
+      "title": "Spread the fins",
+      "description": "Ease the two pectoral fins out to opposite sides. Check that the dorsal fin points up and the tail flares away from the body.",
+      "page": 23,
+      "diagram": [
+        495,
+        730,
+        293
+      ]
+    }
+  ]
+}

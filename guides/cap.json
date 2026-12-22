@@ -1,0 +1,192 @@
+{
+  "id": "cap",
+  "title": "Cap",
+  "difficulty": "Intermediate",
+  "color": "#bc5143",
+  "paper": "1:2 rectangular",
+  "source": {
+    "page": 20
+  },
+  "steps": [
+    {
+      "title": "Find the long centerline",
+      "description": "Start with a rectangle twice as tall as it is wide, color side up. Bring the long edges together, crease and reopen.",
+      "diagram": [
+        105,
+        260,
+        245
+      ]
+    },
+    {
+      "title": "Fold the top behind",
+      "description": "Take the top short edge down behind the bottom edge. The folded edge of the square should be at the top.",
+      "diagram": [
+        300,
+        259,
+        250
+      ]
+    },
+    {
+      "title": "Mark the left diagonal",
+      "description": "Bring the left half of the folded top edge down to the center crease. Press the diagonal through both layers and reopen.",
+      "diagram": [
+        109,
+        532,
+        162
+      ]
+    },
+    {
+      "title": "Open the left pocket",
+      "description": "Lift the front left edge toward the right. Hold the back layer still and open the pocket at the top.",
+      "diagram": [
+        301,
+        532,
+        166
+      ]
+    },
+    {
+      "title": "Flatten the pocket",
+      "description": "Guide the raised ridge down the centerline. Smooth both slopes as the loose flap comes to rest on the right.",
+      "diagram": [
+        481,
+        532,
+        171
+      ]
+    },
+    {
+      "title": "Turn the sheet over",
+      "description": "Check that the top of the pocket forms a centered triangle. Flip the model from side to side, keeping the point up.",
+      "diagram": [
+        663,
+        533,
+        175
+      ]
+    },
+    {
+      "title": "Squash the second pocket",
+      "description": "Swing the remaining left flap to the right. Spread its top corner and flatten it to match the first pocket.",
+      "diagram": [
+        108,
+        735,
+        168
+      ]
+    },
+    {
+      "title": "Turn two pages",
+      "description": "Move a single flap from left to right in front, then one from right to left behind. The two faces should look alike.",
+      "diagram": [
+        293,
+        733,
+        170
+      ]
+    },
+    {
+      "title": "Narrow the first face",
+      "description": "Fold each outside edge of the front layer to the center. Leave the wide layer behind it open.",
+      "diagram": [
+        477,
+        733,
+        168
+      ]
+    },
+    {
+      "title": "Mark the hem",
+      "description": "Bring the bottom of the narrow flap to the horizontal edge at the foot of the triangle. Crease and unfold.",
+      "diagram": [
+        662,
+        733,
+        166
+      ]
+    },
+    {
+      "title": "Lift the doubled hem",
+      "description": "Open the two side folds for clearance. Double the bottom strip on its crease and lift it toward the triangular pockets.",
+      "page": 21,
+      "diagram": [
+        113,
+        114,
+        160
+      ]
+    },
+    {
+      "title": "Lock the back",
+      "description": "Press the doubled strip up against the triangle. Close the sides over it so both corners stay inside the pockets.",
+      "page": 21,
+      "diagram": [
+        365,
+        113,
+        164
+      ]
+    },
+    {
+      "title": "Turn to the brim side",
+      "description": "Hold the tucked band flat and turn the cap over from left to right. Keep the peak at the top.",
+      "page": 21,
+      "diagram": [
+        619,
+        113,
+        165
+      ]
+    },
+    {
+      "title": "Bring the edges together",
+      "description": "Fold the left and right edges of this face to the middle. Line them up with the seam in the folded band behind.",
+      "page": 21,
+      "diagram": [
+        108,
+        378,
+        162
+      ]
+    },
+    {
+      "title": "Raise the brim",
+      "description": "Swing the whole lower flap up on the horizontal crease. Its free edge should reach the top point.",
+      "page": 21,
+      "diagram": [
+        365,
+        377,
+        140
+      ]
+    },
+    {
+      "title": "Shape the corners",
+      "description": "Fold both upper corners of the raised flap down to the center seam. Match the two sloping edges.",
+      "page": 21,
+      "diagram": [
+        619,
+        374,
+        171
+      ]
+    },
+    {
+      "title": "Tuck the point",
+      "description": "Ease the brim away from the cap. Fold the top third of the little triangle behind, then fold the doubled tip down on the lower third.",
+      "page": 21,
+      "diagram": [
+        111,
+        640,
+        170
+      ]
+    },
+    {
+      "title": "Lower the brim",
+      "description": "Swing the brim toward you on the bottom crease. Keep the folded corners tucked as you bring it out from the band.",
+      "page": 21,
+      "diagram": [
+        342,
+        644,
+        185
+      ]
+    },
+    {
+      "title": "Open the crown",
+      "description": "Ease the two sides of the band apart from underneath. Square the corners, smooth the crown and level the brim.",
+      "page": 21,
+      "diagram": [
+        597,
+        699,
+        263
+      ]
+    }
+  ]
+}

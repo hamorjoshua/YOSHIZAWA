@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { createFold, sheet, buildGuide } from '../src/folds/index.js'
 import { frameFold } from '../src/folds/frame.js'
-import { sub, side, Paper, vertical, dot } from '../src/folds/paper.js'
+import { sub, side, Paper, vertical, dot, rotation } from '../src/folds/paper.js'
 import { draw, prepare, angles, fitView } from '../src/render.js'
 const load = (id) => buildGuide(JSON.parse(readFileSync('guides/' + id + '.json')))
 const distance = (a, b) => Math.hypot(...sub(a, b))
@@ -16,25 +16,29 @@ const models = readdirSync('guides')
 for (const id of models) {
   const guide = load(id)
   const { uv, faces, keys, sample } = sheet(id)
-  test(id + ' is made entirely from one square, with only four original outside edges', () => {
+  const rectangular = id === 'cap'
+  const onSheet = ([x, y]) =>
+    rectangular ? Math.max(Math.abs(x), Math.abs(y) / 2) : Math.abs(x) + Math.abs(y)
+  test(id + ' preserves the area and four edges of its original sheet', () => {
+    assert.equal(guide.paper, rectangular ? '1:2 rectangular' : 'Square')
     let area = 0,
       perimeter = 0
     for (const { indices, borders } of faces) {
       const polygon = indices.map((v) => uv[v])
       polygon.forEach((a, i) => {
         const b = polygon[(i + 1) % polygon.length]
-        assert.ok(Math.abs(a[0]) + Math.abs(a[1]) <= 1 + 1e-9)
+        assert.ok(onSheet(a) <= 1 + 1e-9)
         area += side([0, 0], a, b) / 2
         if (borders[i].length === 1) {
           // The midpoint must be on the rim too. A slit into the sheet fails.
           const [x, y] = a.map((v, j) => (v + b[j]) / 2)
-          near(Math.abs(x) + Math.abs(y), 1, 'interior cut')
+          near(onSheet([x, y]), 1, 'interior cut')
           perimeter += distance(a, b)
         }
       })
     }
-    near(area, 2)
-    near(perimeter, 4 * Math.SQRT2)
+    near(area, rectangular ? 8 : 2)
+    near(perimeter, rectangular ? 12 : 4 * Math.SQRT2)
     for (const p of sample(0, 0).vertices) near(p[2], 0)
   })
   test(id + ' has compatible hinges and rigid panels on every action', () => {
@@ -115,6 +119,20 @@ test('one half rotates through 90 degrees and meets the stationary half without 
   near(distance(sample(0, 1).vertices[right], sample(0, 1).vertices[left]), 0)
   assert.notEqual(left, right)
 })
+test('a fold paused at an intermediate diagram resumes about the same off-center hinge', () => {
+  const p = new Paper()
+  const hinge = vertical(0.25)
+  const turn = rotation(...hinge, -180)
+  p.divide(...hinge)
+  p.moveThrough((panel, [x]) => (x > 0.25 ? turn : null), undefined, { view: [0, 0], at: 1 / 3 })
+  p.step([0, 0])
+  const { uv, sample } = p.compile()
+  const tip = uv.findIndex(([x]) => x === 1)
+  near(distance(sample(0, 1).vertices[tip], turn(uv[tip], 1 / 3)), 0)
+  near(distance(sample(1, 0.5).vertices[tip], turn(uv[tip], 2 / 3)), 0)
+  near(distance(sample(1, 1).vertices[tip], turn(uv[tip])), 0)
+})
+
 test('a precrease lifts the paper and returns it flat', () => {
   const fold = createFold(load('duck'), 0)
   const height = (t) => Math.max(...fold(t).vertices.map((p) => Math.abs(p[2])))
