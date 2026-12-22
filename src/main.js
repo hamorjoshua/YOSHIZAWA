@@ -141,6 +141,8 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   if (guide !== item) showVariation = false
   guide = item
   $('title').textContent = item.title
+  $('credit').hidden = !item.credit
+  $('credit').textContent = item.credit ?? ''
   $('level').textContent = item.difficulty
   const paperIcon = icon(item.landscape ? RectangleHorizontal : (paperIcons[item.paper] ?? RectangleVertical))
   paperIcon.id = 'size-icon'
@@ -170,7 +172,7 @@ for (const item of guides) {
   card.append(thumb, item.title, info)
   draw(thumb, item.steps.at(-1), item.color, undefined, { width: 205, height: 105 })
   card.onclick = () => openGuide(item)
-  $('guides').append(card)
+  $(item.collection ?? 'guides').append(card)
 }
 function jump(n, immediate = false, advance = false) {
   const total = guide.steps.length
@@ -236,8 +238,12 @@ function paint(moving = false) {
   else if (compact) {
     // Reserve space for the title and the toolbar without shrinking wide poses.
     const [, , modelW, modelH] = fitted.frame
+    const reserved = h < 355 ? 132 : 157
+    // A wrapped title needs extra headroom above the model on phones.
+    const extra = focus ? 0 : Math.max(0, identity.offsetTop + identity.offsetHeight + 6 - reserved / 2)
+    fitted.pan = [camera.pan[0], camera.pan[1] + extra / 2]
     margin =
-      (0.93 * Math.min((w - 100) / modelW, (h - (h < 355 ? 132 : 157)) / modelH)) /
+      (0.93 * Math.min((w - 100) / modelW, (h - reserved - extra) / modelH)) /
       Math.min(w / modelW, h / modelH)
   } else {
     // A wide fold can run behind the guide name. Keep the paper

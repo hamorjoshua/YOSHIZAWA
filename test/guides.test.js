@@ -17,7 +17,7 @@ for (const file of readdirSync('guides').filter((name) => name.endsWith('.json')
     for (const step of guide.steps) {
       assert.ok(step.title && step.description)
       if ('animation' in step) {
-        assert.ok(guide.source && step.animation.trim())
+        assert.ok((guide.source || guide.credit?.trim()) && step.animation.trim())
         assert.notEqual(step.animation.trim(), step.description.trim())
       }
       if ('animationTitle' in step) {
