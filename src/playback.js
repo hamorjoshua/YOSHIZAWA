@@ -5,7 +5,7 @@ export function playback(onSeek, playIcon, pauseIcon) {
   const slider = document.getElementById('scrub')
   const progress = document.getElementById('progress')
   const bar = document.getElementById('transport')
-  let time = 1,
+  let time = 0,
     request,
     duration
   function label() {
@@ -71,9 +71,9 @@ export function playback(onSeek, playIcon, pauseIcon) {
       pause()
       bar.hidden = !available
       duration = ms
-      time = 1
+      time = 0
       if (available && autoplay && !matchMedia('(prefers-reduced-motion: reduce)').matches) toggle()
-      else set(1, false)
+      else set(time, false)
     },
     get playing() {
       return !!request

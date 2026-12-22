@@ -4,9 +4,10 @@ import {
   LibraryBig,
   CircleHelp,
   ChartNoAxesColumnIncreasing,
-  Square,
   Maximize,
   Minimize,
+  RectangleVertical,
+  Square,
   Plus,
   Minus,
   RotateCcw,
@@ -34,7 +35,6 @@ const icons = {
   LibraryBig,
   CircleHelp,
   ChartNoAxesColumnIncreasing,
-  Square,
   Maximize,
   Plus,
   Minus,
@@ -102,6 +102,9 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   guide = item
   $('title').textContent = item.title
   $('level').textContent = item.difficulty
+  const paperIcon = icon(item.paper === 'Square' ? Square : RectangleVertical)
+  paperIcon.id = 'size-icon'
+  $('size-icon').replaceWith(paperIcon)
   $('size').textContent = item.paper + ' paper'
   $('steps').style.setProperty('--cols', Math.min(12, item.steps.length))
   $('steps').replaceChildren(

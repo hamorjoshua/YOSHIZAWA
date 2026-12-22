@@ -19,7 +19,7 @@ function collapse([x, y], t) {
   return [px, py * c - pz * s, py * s + pz * c]
 }
 
-const cheek = (s) => [s * d, -d]
+export const cheek = (s) => [s * d, -d]
 const outer = (s, c) => side(bottom, cheek(s), c) * s < 0
 // Petal fold. B is the open corner, P the end of the horizontal
 // crease. The two triangles on either side of PR share R. Solve for
@@ -47,33 +47,32 @@ function petal(s, front, face) {
     ]
   }
 }
-function lift(p, face) {
+export function lift(p, face, pause) {
   const near = (q) => q.face === face
   for (const s of signs) p.divide(bottom, cheek(s), near)
   p.divide(...horizontal(-d), (q) => near(q) && q.outside)
   const hinge = rotation(...horizontal(-d), -180 * face)
-  p.move(
-    (q, c) => {
-      if (!near(q)) return
-      const s = Math.sign(c[0])
-      if (q.outside && c[1] < -d) q.wing = true
-      if (outer(s, c)) {
-        q.sideFlap = true
-        return petal(s, q.outside, face)
-      }
-      if (q.outside && c[1] < -d) return hinge
-    },
-    1.5,
-    (ps) => {
-      // Each petal lands on the outside of its own face. Keep its side
-      // triangles in landing order when all three layers are flush.
-      function rank(q) {
-        const layer = q.wing ? 4 : q.outside ? 3 : 1
-        return q.face * (layer + (q.sideFlap ? 1 : 0))
-      }
-      return ps.sort((a, b) => rank(a) - rank(b))
-    },
-  )
+  const motion = (q, c) => {
+    if (!near(q)) return
+    const s = Math.sign(c[0])
+    if (q.outside && c[1] < -d) q.wing = true
+    if (outer(s, c)) {
+      q.sideFlap = true
+      return petal(s, q.outside, face)
+    }
+    if (q.outside && c[1] < -d) return hinge
+  }
+  const order = (ps) => {
+    // Each petal lands on the outside of its own face. Keep its side
+    // triangles in landing order when all three layers are flush.
+    function rank(q) {
+      const layer = q.wing ? 4 : q.outside ? 3 : 1
+      return q.face * (layer + (q.sideFlap ? 1 : 0))
+    }
+    return ps.sort((a, b) => rank(a) - rank(b))
+  }
+  if (pause) p.moveThrough(motion, order, pause)
+  else p.move(motion, 1.5, order)
 }
 export function crane() {
   const p = new Paper()

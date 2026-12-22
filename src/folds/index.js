@@ -2,8 +2,10 @@ import { crane } from './crane.js'
 import { duck, mouse } from './bases.js'
 import { fish } from './fish.js'
 import { swan } from './swan.js'
+import { cap } from './cap.js'
+import { shark } from './shark.js'
 
-const recipes = { crane, duck, mouse, fish, swan }
+const recipes = { crane, duck, mouse, fish, swan, cap, shark }
 const cache = new Map()
 export function sheet(id) {
   if (!Object.hasOwn(recipes, id)) return null
