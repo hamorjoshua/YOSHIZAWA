@@ -1,5 +1,69 @@
-import { Paper, O, X, vertical, rotation, around, rad } from './paper.js'
-import { b, left, right, up, down, view, shoulder, both, along, axis } from './bases.js'
+import { Paper, O, X, vertical, rotation, rad, side, flat } from './paper.js'
+import { b, left, right, up, down, view, shoulder, both, along, axis, reversePoint } from './bases.js'
+
+// Creases are measured on the open strip with the spine on the X axis.
+// Each new reverse on the neck inherits all the earlier ones.
+const tail = { tag: 'pivot', x: b, angle: -105 }
+const neck = { tag: 'neck', x: -0.2, angle: -36 }
+const bend = { tag: 'long', x: -0.4, angle: 48 }
+const head = { tag: 'head', x: -0.515, angle: 40 }
+const crown = { tag: 'crown', x: -0.67, angle: -56 }
+const hinges = [tail, neck, bend, head, crown]
+const reflect = (point, { x, angle }, h = 1) => reversePoint(point, x, h * Math.tan(angle * rad))
+
+// From the central fold outward on either side, the tail is tucked in,
+// the neck wraps outside, and the crown wraps around the head.
+function layer(q) {
+  const depth = q.pivot ? 1 : !q.neck ? 2 : !q.long ? 6 : !q.head ? 5 : q.crown ? 4 : 3
+  return q.north ? depth : -depth
+}
+
+function spread(p, action, pause) {
+  const open = action === 'open',
+    close = action === 'close'
+  const tilt = rotation(O, X, open || close ? 90 : 24)
+  const motion = (q) => {
+    const sequence = hinges.filter(({ tag }) => q[tag])
+    const old = sequence.filter((crease) => crease !== action)
+    return (v, t) => {
+      // Unmap to the strip, then replay the nested reflections at
+      // the current opening angle. At full spread their projections
+      // all coincide with the spine, so a new hinge can reverse there.
+      const [x, y] = close ? [v[0], q.north ? v[1] : -v[1]] : old.reduce((w, r) => reflect(w, r), v)
+      const amount = open ? t : close ? 1 - t : 1 - Math.abs(1 - 2 * t)
+      const a = (amount * Math.PI) / 2
+      const h = Math.cos(a)
+      const start = [x, y * h, (q.north ? -1 : 1) * y * Math.sin(a)]
+      const active = t > 0.5 ? sequence : old
+      const point = active.reduceRight((w, r) => reflect(w, r, h), start)
+      return tilt(point, open || close ? amount : Math.sin(a))
+    }
+  }
+  const stack = (ps) => {
+    if (open || close) {
+      const flatOrder = [...ps.filter((q) => !q.north).reverse(), ...ps.filter((q) => q.north)]
+      return open ? flatOrder : flatOrder.sort((a, b) => layer(a) - layer(b))
+    }
+    const moving = (q) => q[action.tag]
+    const next = [...ps.filter((q) => !moving(q)), ...ps.filter(moving).reverse()]
+    return next.sort((a, b) => layer(a) - layer(b))
+  }
+  if (pause) p.moveThrough(motion, stack, pause)
+  else p.move(motion, open || close ? 1 : 1.9, stack)
+}
+
+function reverseNeck(p, crease, previous, pause) {
+  // Locate the new hinge on the already folded neck. The left tip
+  // identifies which side of the line must turn, even after a flip.
+  const project = (v) => previous.reduceRight((w, r) => reflect(w, r), flat(v))
+  const line = axis([crease.x, 0], crease.angle).map(project)
+  const select = (q) => !previous.length || q[previous.at(-1).tag]
+  const sign = side(...line, project(left))
+  p.divide(...line, select)
+  p.tag(crease.tag, (v, q) => select(q) && side(...line, v) * sign > 0)
+  spread(p, crease, pause)
+}
+
 export function swan() {
   const p = new Paper('#75bdae')
   p.fold(left, right, up, 180, undefined, 1, 'north')
@@ -31,46 +95,43 @@ export function swan() {
   p.step(view, [], -45)
   p.fold(left, right, up, 180)
   p.step(view)
-  // Pivot the tail by shifting the pleat through fifteen degrees.
-  p.fold(...vertical(b), right, 180, (q) => q.tail, 0.65, 'pivot')
-  p.fold(...axis([b, 0], 75), left, 180, (q) => q.pivot)
+  // Give the little triangle room to pivot between the two sides.
+  spread(p, 'open')
+  p.fold(...vertical(b), right, -180, (q) => q.tail, 0.7, 'short')
+  for (const s of both) {
+    const line = axis([b, 0], s * tail.angle)
+    const select = (q) => q.short && !!q.north === s > 0
+    p.divide(...line, select)
+    p.tag(tail.tag, (v, q) => select(q) && side(...line, v) * s < 0)
+  }
+  spread(p, 'close')
   p.step([16, 18])
   const slope = Math.tan(11.8 * rad)
   for (const s of both) p.fold(left, [0, -slope], down, 180 * s, (q) => !!q.north === s > 0, 1, 'slim')
   p.step(view)
-  const base = [-0.2, 0]
+  const base = [neck.x, 0]
   p.mark(...vertical(base[0]), left)
   p.step(view, [[base, [base[0], -0.8 * slope]]])
-  const crease = axis(base, -36)
+  const crease = axis(base, neck.angle)
   p.mark(...crease, left)
-  p.step(view, [[base, along(base, -36, 0.374)]])
-  p.fold(...crease, left, 98, undefined, 1, 'neck')
-  p.step([-18, 23])
-  p.move((q) => (q.neck ? around(...crease, left, 82) : null))
+  p.step(view, [[base, along(base, neck.angle, 0.374)]])
+  reverseNeck(p, neck, [], { at: 0.85, view: [20, 35] })
   p.step([10, 21])
-  const fold = along(base, 108, 0.2)
-  const heading = 12
-  p.fold(...axis(fold, 60), up, 180, (q) => q.neck, 1, 'long')
+  reverseNeck(p, bend, [neck])
   p.step(view)
-  // Reopen the previous hinge toward the viewer. The tip doubles
-  // back on this side of the neck before the beak pleat closes.
-  p.hold(axis(fold, 60), (q) => q.long, -42)
-  p.step([-12, 36])
-  const at = (x) => along(fold, heading, x)
-  const across = (x) => axis(at(x), heading + 90)
-  p.fold(...across(0.18), at(0.6), 180, (q) => q.long, 1, 'tip')
-  p.step([-10, 39])
-  p.fold(...across(0.08), at(-0.24), 180, (q) => q.tip, 1, 'bill')
+  spread(p, 'open')
+  p.step([-12, 30])
+  p.fold(...vertical(-0.58), left, 180, (q) => q.long, 1, 'tip')
+  p.step([-10, 32])
+  p.fold(...vertical(-0.48), right, 180, (q) => q.tip, 1, 'bill')
   p.step([12, 29])
-  p.fold(...across(0.362), at(0.4), 180, (q) => q.bill)
+  p.fold(...vertical(-0.762), left, 180, (q) => q.bill)
   p.step([12, 30])
-  p.release()
+  spread(p, 'close')
   p.step(view)
-  const rise = at(0.115)
-  p.fold(...axis(rise, 52), right, 180, (q) => q.long, 1, 'head')
+  reverseNeck(p, head, [neck, bend])
   p.step(view)
-  const crown = along(rise, 92, 0.155)
-  p.fold(...axis(crown, 148), up, 180, (q) => q.head)
+  reverseNeck(p, crown, [neck, bend, head])
   // Fold the exposed feather stack twice, clear of the neck. The
   // second crease carries the first one along as the wing opens.
   const wingBase = [-0.07, 0.057]

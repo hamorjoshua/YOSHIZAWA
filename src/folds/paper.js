@@ -268,8 +268,9 @@ export class Paper {
     }
     const bend = ([a, b], normals) => {
       const cosine = dot(normals[a], normals[b])
-      // Open hinges catch light. A closed fold gets only a soft shadow.
-      return Math.min(1, Math.max(0, 1 - cosine) * 3, 0.26 + 1.4 * (1 + cosine))
+      // Keep an edge visible where a folded layer rests flush on
+      // another of the same color. Flat, unbent seams stay invisible.
+      return Math.min(1, Math.max(0, 1 - cosine) * 3, 0.72 + 1.4 * (1 + cosine))
     }
     const firstBend = new Map()
     for (const [j, { start, motions }] of keys.slice(0, -1).entries()) {
