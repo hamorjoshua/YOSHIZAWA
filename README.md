@@ -4,7 +4,7 @@
 
 An installable origami viewer. Drag the paper to turn it, pinch or scroll to zoom, and slide with two fingers or Shift-drag to pan. Double-tap to reset. Choose a step from the strip or use the arrow keys. The last step for each guide stays on this device.
 
-**Next step** plays the fold into the selected drawing. **Play fold** replays it. Drag the slider back or forward to pause at any point, then choose **Resume**. Rotation, zoom and pan also work while playing and in focus mode. Space toggles playback in the viewer. When the slider has focus, arrow keys scrub within a step. Selecting a thumbnail or using Previous shows the finished drawing. If your device prefers reduced motion, playback always starts manually.
+Each fold opens at 0%. Opening a guide, selecting a thumbnail or using **Previous** shows the paper before the fold. Choose **Play fold** to start or replay it. **Next step** plays the next fold automatically unless your device prefers reduced motion. Drag the slider to pause at any point, then choose **Resume**. Rotation, zoom and pan also work while playing and in focus mode. Space toggles playback in the viewer. When the slider has focus, arrow keys scrub within a step.
 
 The opening pose previews the traditional Paper Crane. Choose it from Library to start at the beginning. The other guides follow the diagram numbers in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
 
