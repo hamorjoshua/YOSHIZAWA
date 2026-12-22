@@ -28,7 +28,13 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 
 Most guides start with a square. Cap uses a 1:2 rectangle such as a 15 × 30 cm strip. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches). For Gerbil, use an equilateral triangle with all three sides equal.
 
-The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets. For Kangaroo, the tail tip folds in step 11 before the hind legs cover the crease. The head and ear are shaped with a single narrow flap. Rocket uses a double tuck to free the legs, folds the center triangles onto the faces and fans the layers out around a central ridge.
+The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
+
+In Fish, the lower point reverses between the two sides. The first upper corner forms a pocket around the second. The animation uses a small extra bend at each hidden tip to model the paper flexing past the opening. Both tail layers rise together before the inner one straightens.
+
+Swan opens the sides wider than the book shows so the rigid panels can reverse around the same spine. The neck wraps outside the body, then turns back inside. Steps 15–19 spread the sheet flat for the beak pleat and close it along the previous folds.
+
+For Kangaroo, the tail tip folds in step 11 before the hind legs cover the crease. The head and ear are shaped with a single narrow flap. Rocket uses a double tuck to free the legs, folds the center triangles onto the faces and fans the layers out around a central ridge.
 
 Seated Lady opens the sheet fully in step 8 to show how the four tucked corners move. The cuff wrap is split into two folds and the rear flap tucks behind the seat. In Nun, the sleeves fold up on the outside, and the last two steps show the hands and neck pleat separately.
 

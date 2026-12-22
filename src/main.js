@@ -89,6 +89,7 @@ let guide,
   settle,
   preview = false
 const canvas = $('paper')
+const identity = document.querySelector('.identity')
 let fold, pose, framing, fixedView
 const player = playback(seek, icon(Play), icon(Pause))
 function seek(t, moving) {
@@ -210,12 +211,23 @@ function paint(moving = false) {
     margin =
       (0.93 * Math.min((w - 100) / modelW, (h - (h < 355 ? 132 : 157)) / modelH)) /
       Math.min(w / modelW, h / modelH)
-  } else margin = Math.min(margin, 1 - 126 / h)
+  } else {
+    // A wide fold can run behind the guide name. Keep the paper
+    // centered when there is room, otherwise use the space between
+    // the title and the tools. Apply manual zoom and pan afterwards.
+    const [, , modelW, modelH] = fitted.frame
+    const width = modelW * Math.min(w / modelW, h / modelH)
+    const left = identity.offsetLeft + identity.offsetWidth + 16
+    const right = $('tools').offsetLeft - 16
+    margin = Math.min(margin, 1 - 126 / h, (right - left) / width)
+    const shift = Math.max(0, left - (w - width * margin) / 2)
+    fitted.pan = [camera.pan[0] + shift * camera.zoom, camera.pan[1]]
+  }
   // Keep the same sharp edges across play/pause on small screens.
   const ratio = Math.min(2, Math.sqrt((moving ? 850000 : 3800000) / (w * h)))
   draw(canvas, pose, guide.color, fitted, { ratio, margin })
   $('shadow').style.opacity = Math.max(0, 1 - Math.abs(camera.zoom - 1))
-  $('shadow').style.translate = camera.pan[0] + 'px ' + camera.pan[1] + 'px'
+  $('shadow').style.translate = fitted.pan[0] + 'px ' + camera.pan[1] + 'px'
 }
 function refresh(moving = true) {
   cancelAnimationFrame(frame)

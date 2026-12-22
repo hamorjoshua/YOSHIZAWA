@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { createFold, sheet, buildGuide } from '../src/folds/index.js'
 import { frameFold } from '../src/folds/frame.js'
-import { sub, side, Paper, vertical, dot, rotation } from '../src/folds/paper.js'
+import { sub, side, middle, Paper, vertical, dot, rotation } from '../src/folds/paper.js'
 import { draw, prepare, angles, fitView } from '../src/render.js'
 const load = (id) => buildGuide(JSON.parse(readFileSync('guides/' + id + '.json')))
 const distance = (a, b) => Math.hypot(...sub(a, b))
@@ -162,6 +162,92 @@ function contacts(id) {
   const floor = Math.min(...vertices.map(([, y]) => y))
   return vertices.filter(([, y]) => y - floor < 1e-8)
 }
+
+// Look through a flat stack from back to front. Identify material using
+// its original side and whether it moved between two diagram positions.
+// Adjacent panels of the same packet count as one layer here.
+function layerStack(id, before, step, point) {
+  const { uv, sample } = sheet(id)
+  const open = sample(before - 1, 1).vertices
+  const layers = sample(step - 1, 1)
+    .faces.filter(({ points, rank }) =>
+      points.every((a, j) => Math.sign(rank) * side(a, points[(j + 1) % points.length], point) > 1e-8),
+    )
+    .sort((a, b) => Math.abs(a.rank) - Math.abs(b.rank))
+    .map(({ points, indices }) => {
+      const far = middle(indices.map((i) => uv[i]))[1] < 0
+      const folded = points.some((p, j) => distance(p, open[indices[j]]) > 1e-8)
+      if (folded) return far ? 'far tip' : 'near tip'
+      return far ? 'back' : 'front'
+    })
+  return layers.filter((layer, i) => layer !== layers[i - 1])
+}
+
+test('the fish reverses the chin between the sides and locks the far corner inside the near one', () => {
+  const { uv, sample } = sheet('fish')
+  const tip = (y) => uv.findIndex(([u, v]) => Math.hypot(u, v - y) < 1e-8)
+  const front = tip(Math.SQRT2 - 1),
+    back = tip(1 - Math.SQRT2)
+  const chin = sample(10, 1).vertices
+  assert.ok(chin[front][2] > 0.2 && chin[back][2] < -0.2)
+  near(chin[tip(0)][2], 0)
+  assert.ok(chin[tip(0)][1] > 0.1)
+  assert.deepEqual(layerStack('fish', 10, 12, [0.05, 0.117]), ['back', 'far tip', 'near tip', 'front'])
+  const open = sample(11, 1).vertices
+  for (const i of [12, 13]) {
+    const pocket = sample(i, 1).vertices
+    near(distance(pocket[back], open[back]), 0)
+    assert.ok(pocket[front][2] > 0.05)
+  }
+  for (const step of [15, 16, 17, 18]) {
+    const closed = sample(step - 1, 1).vertices
+    near(distance(closed[front], closed[back]), 0)
+    assert.deepEqual(layerStack('fish', 10, step, [0.18, 0.17]), [
+      'back',
+      'front',
+      'near tip',
+      'far tip',
+      'near tip',
+      'front',
+    ])
+  }
+})
+
+test('the fish raises both tail points together before releasing the inner one', () => {
+  const { uv, sample } = sheet('fish')
+  const outer = uv.findIndex(([x]) => x === 1)
+  const inner = uv.findIndex(([x]) => x === -1)
+  for (const t of [0.25, 0.5, 0.75, 1]) {
+    const { vertices } = sample(15, t)
+    near(distance(vertices[outer], vertices[inner]), 0)
+  }
+  const raised = sample(15, 1).vertices[outer]
+  assert.ok(raised[1] > 0.2)
+  for (const i of [16, 17]) {
+    const { vertices } = sample(i, 1)
+    near(distance(vertices[outer], raised), 0)
+    near(distance(vertices[inner], [1, 0, 0]), 0)
+  }
+})
+
+test('the swan wraps the neck outside, reverses it inside and keeps the beak between the two sides', () => {
+  const outside = ['far tip', 'back', 'front', 'near tip']
+  const inside = ['back', 'far tip', 'near tip', 'front']
+  assert.deepEqual(layerStack('swan', 11, 13, [-0.04, -0.07]), outside)
+  assert.deepEqual(layerStack('swan', 13, 14, [-0.19, 0.25]), inside)
+  assert.deepEqual(layerStack('swan', 13, 19, [-0.19, 0.25]), inside)
+  assert.deepEqual(layerStack('swan', 19, 20, [-0.11, 0.28]), inside)
+  assert.deepEqual(layerStack('swan', 20, 21, [-0.13, 0.35]), outside)
+  const { uv, sample } = sheet('swan')
+  const tip = uv.findIndex(([x]) => x === -1)
+  const flat = sample(14, 1).vertices
+  for (const [, , z] of flat) near(z, 0)
+  for (const i of [15, 16, 17]) {
+    const { vertices } = sample(i, 1)
+    near(vertices[tip][1], 0)
+    near(vertices[tip][2], 0)
+  }
+})
 
 test('King Tut opens a symmetric crown and lifts the face clear of the headdress', () => {
   const { sample } = sheet('kingTut')

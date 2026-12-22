@@ -31,6 +31,14 @@ export const along = (origin, angle, distance) => [
   origin[0] + distance * Math.cos(angle * rad),
   origin[1] + distance * Math.sin(angle * rad),
 ]
+// In a reverse fold the two sides tilt equally away from the spine.
+// Reflect the point across the projected crease in the XY plane, leaving
+// depth untouched so each side stays attached along its own hinge.
+export function reversePoint([x, y, z], pivot, slope) {
+  const k = (2 * ((x - pivot) * slope - y)) / (1 + slope * slope)
+  return [x - k * slope, y + k, z]
+}
+
 export function kite(p, angle = 180) {
   for (const s of both) p.fold(left, shoulder(s), [0, s], angle, undefined, 0.95, 'kite')
 }
