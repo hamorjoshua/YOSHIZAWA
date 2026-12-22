@@ -1,0 +1,210 @@
+{
+  "id": "seaLion",
+  "title": "Sea Lion",
+  "difficulty": "Advanced",
+  "color": "#889eb4",
+  "paper": "Square",
+  "credit": "Sea Lion · pp. 44–47",
+  "steps": [
+    {
+      "title": "Mark the right half",
+      "description": "Start with a square, one corner up. Crease and reopen both diagonals. Bring the right corner to the center, crease vertically and unfold.",
+      "animation": "The diagonals are shown as guides. Bring the right corner to the center, then open the paper flat."
+    },
+    {
+      "title": "Halve the distance again",
+      "description": "Bring the right point to the intersection of the new crease and the horizontal diagonal. Crease and unfold. Leave the point facing right."
+    },
+    {
+      "title": "Lower the top corner",
+      "description": "Find where the shorter vertical crease meets the upper right edge. Fold the top corner down on a horizontal line through this mark. Keep the tip on the centerline."
+    },
+    {
+      "title": "Make a rabbit ear",
+      "description": "Work on the folded triangle. Bring its sloping edges toward the long top edge, pinching the extra paper into a narrow ridge. Lay the ridge to the right and flatten."
+    },
+    {
+      "title": "Match the lower half",
+      "description": "Fold the bottom corner up to mirror the top. Make a second rabbit ear and lay its ridge to the right too. Both long edges should be parallel."
+    },
+    {
+      "title": "Square off the rear",
+      "description": "Mountain-fold the short right point behind along the vertical crease from step 2. The left end stays pointed."
+    },
+    {
+      "title": "Close the long strip",
+      "description": "Fold the upper half behind the lower half along the horizontal diagonal. Keep both rabbit ears on the outside. The spine runs across the top."
+    },
+    {
+      "title": "Open the triangular flap",
+      "description": "Pull the loose point on the front down and open the rabbit ear. Smooth the large triangle flat without disturbing the narrow strip above it.",
+      "animationTitle": "Open both triangles",
+      "animation": "Release the rabbit ears together. Swing both triangles down below the strip, one on each side."
+    },
+    {
+      "title": "Pleat the triangle",
+      "description": "Starting at the ends of the long edge, make matching slanted creases that meet on the centerline. Alternate valleys and mountains as you gather the paper up into a narrow pleat.",
+      "animationTitle": "Mark two slanted creases",
+      "animation": "On each triangle, make two slanting creases from the ends of the long edge. They meet one strip width below the body and guide the new rabbit ears."
+    },
+    {
+      "title": "Sink the middle point",
+      "description": "Separate the layers at the little point projecting above the strip. Push the tip inside along the short creases and press the sides together.",
+      "animationTitle": "Raise the points",
+      "animation": "Fold both large triangles back up on their long edges. Their points extend above the spine."
+    },
+    {
+      "title": "Draw out a front flipper",
+      "description": "Ease the small folded point down through the lower edge. Swing it slightly toward the square end and flatten the layers at its root. Turn the paper over.",
+      "animationTitle": "Collapse the new rabbit ears",
+      "animation": "Bring the sloping edges inward again, this time folding closer to the long edge. Lay the two points toward the square end."
+    },
+    {
+      "title": "Complete the second flipper",
+      "description": "Push the remaining broad point into the strip along its bottom edge. Form the matching flipper behind the first. Check that the two tips line up.",
+      "animationTitle": "Release both front flippers",
+      "animation": "Fold the excess paper up along the bottom of the body. Bring the loose triangle on each side down on a diagonal to make the front flippers."
+    },
+    {
+      "title": "Mark the rear corner",
+      "description": "At the square end, bring the short vertical edge to the top edge. Crease the diagonal from the upper right corner and reopen."
+    },
+    {
+      "title": "Bisect the corner",
+      "description": "Bring the top edge to the diagonal you just made. Pinch a shallower crease from the same corner to the bottom edge, then unfold.",
+      "animation": "Mark the same slant by swinging the lower right corner up. Open the end flat again."
+    },
+    {
+      "title": "Find the midpoint",
+      "description": "Locate where the long diagonal meets the lower edge. Bring the right end to that mark, crease vertically and open it again."
+    },
+    {
+      "title": "Reverse the back corner",
+      "description": "Open the strip at the right end. Push the top corner between the layers along the diagonal from the midpoint mark to the bottom right corner. Flatten the sloping back.",
+      "animation": "Spread the two sides apart, reverse the upper corner between them and close the spine. The 3D fold starts a little farther along the back."
+    },
+    {
+      "title": "Narrow the rear point",
+      "description": "Fold the upper sloping edge of the rear point toward its lower edge. Repeat on the far side. Keep the short points that extend below the belly free.",
+      "animationTitle": "Mark the rear tip",
+      "animation": "Bend the end on a short diagonal through all the layers and open it again."
+    },
+    {
+      "title": "Open the small pocket",
+      "description": "Ease the short flap below the rear point open. Press its ridge inward, letting the sides spread along the two diagonal creases.",
+      "animationTitle": "Precrease the hind flippers",
+      "animation": "Fold the end across the back on a steeper diagonal and reopen it. This line will guide both rear tips."
+    },
+    {
+      "title": "Bring the tips under",
+      "description": "Swing the small projecting point underneath toward the belly. Repeat behind, matching the first fold.",
+      "animation": "Start turning the two layers together on the crease from step 18. Pause with the tips angled away from the body."
+    },
+    {
+      "title": "Set the hind flippers",
+      "description": "Reverse the end down so the two short points hang below the rear of the body. Pinch the outside corner flat and check the folds on the far side.",
+      "animation": "Finish the turn and flatten the two hind flippers together. Their tips should point down and slightly forward."
+    },
+    {
+      "title": "Tidy the belly",
+      "description": "Ease up the loose layer along the belly, working from the pointed left end toward the front flipper. Fold the narrow margin inside and flatten. Repeat behind.",
+      "animationTitle": "Mark the taper",
+      "animation": "On the left, bend the lower edge to the spine and open it again. This crease runs from the nose toward the underside of the neck."
+    },
+    {
+      "title": "Taper the left end",
+      "description": "Fold the lower sloping edge of the pointed end to the top edge. Make the same fold behind. Leave the flippers where they are."
+    },
+    {
+      "title": "Mark the neck position",
+      "description": "Bring the left point to the far end of the straight upper edge. Pinch the midpoint, then open the strip.",
+      "animation": "Make a vertical crease across the tapered section and open it again. The 3D model leaves a little extra length for the neck."
+    },
+    {
+      "title": "Locate the head",
+      "description": "Bring the left tip to the midpoint you just marked. Crease halfway between the tip and that mark, then reopen."
+    },
+    {
+      "title": "Measure the muzzle",
+      "description": "Divide the length from the pointed tip to the last crease into three equal parts. Pinch the first division lightly so you can find it again.",
+      "animationTitle": "Mark the muzzle fold",
+      "animation": "Bring the point across and reopen it to mark a slightly longer muzzle for the folded jaw."
+    },
+    {
+      "title": "Blunt the nose",
+      "description": "Fold the sharp left tip back at the mark. Pinch the new short edge flat and repeat the small fold on the other side.",
+      "animation": "Turn all the tip layers to the right together. The short upright edge becomes the front of the muzzle."
+    },
+    {
+      "title": "Shape the underside",
+      "description": "Turn the tiny lower corner inside on a slant. Match it behind and leave a little loose paper between the two sides.",
+      "animationTitle": "Mark the jaw hinge",
+      "animation": "Bend the folded tip diagonally down and open it again. Keep the rest of the head flat."
+    },
+    {
+      "title": "Pull out the lower jaw",
+      "description": "Tease a little paper out from under the muzzle. Pull it down and forward until a short point shows below the nose.",
+      "animation": "Bring the folded tip down on the diagonal from step 27. Its point should peek out below the muzzle."
+    },
+    {
+      "title": "Open the mouth",
+      "description": "Reverse the small projecting tip to separate the lower jaw from the snout. Leave a narrow gap between the two.",
+      "animationTitle": "Crease the snout",
+      "animation": "The jaw already projects below the nose. Bend the very end across and back to mark the front of the snout."
+    },
+    {
+      "title": "Turn the head down",
+      "description": "Fold the head down across the slanted crease just behind the jaw. Repeat on the back so the two sides of the head stay together.",
+      "animationTitle": "Start the head crimp",
+      "animation": "Swing the muzzle back toward the body on a slant. Keep the small jaw free as the head turns."
+    },
+    {
+      "title": "Shape the throat",
+      "description": "Ease the small corner under the cheek inward. Press the crease behind the jaw, leaving a notch between the chin and neck.",
+      "animationTitle": "Finish the head crimp",
+      "animation": "Return the muzzle to the left on a second, steeper crease. The two folds leave a small notch under the chin."
+    },
+    {
+      "title": "Mark the collar",
+      "description": "Make a short vertical crease through the neck at the end of the taper. Open it and check where it meets the underside."
+    },
+    {
+      "title": "Crimp the neck",
+      "description": "Use the collar as a guide. Pinch the diagonal mountain and the vertical valley together, bringing the head up and shortening the neck.",
+      "animationTitle": "Lift the neck",
+      "animation": "Swing the entire tapered section up and toward the back on an oblique crease. Leave the head folds closed."
+    },
+    {
+      "title": "Set the head angle",
+      "description": "Swing the loose triangular layer at the shoulder back toward the body. Flatten the collar so the head points up and away from the back.",
+      "animationTitle": "Return the head forward",
+      "animation": "Reverse the direction of the neck on the second crease. The snout now points forward and slightly upward."
+    },
+    {
+      "title": "Free the front flippers",
+      "description": "Pull the flipper tips clear of the chest. Match the shoulder folds on the two sides before shaping the edges.",
+      "animation": "Lift the two front flippers away from the body in turn. Bring them back flat to mark their hinges."
+    },
+    {
+      "title": "Pleat the front flippers",
+      "description": "Make a series of narrow parallel pleats across each front flipper. Work from the shoulder toward the tip and let the outer edge fan out.",
+      "animation": "Precrease three diagonal lines across each front flipper. They will bend in alternating directions when the flippers open."
+    },
+    {
+      "title": "Pleat the hind flippers",
+      "description": "Pinch short matching pleats into the rear tips. Turn their ends toward the front flippers and keep the two sides even.",
+      "animationTitle": "Crease the rear tips",
+      "animation": "Bend each rear tip out and back on a short horizontal line. The animation uses one crease on each side."
+    },
+    {
+      "title": "Spread the flippers",
+      "description": "Ease the body open along the spine. Round the chest, shoulders and back with gentle pinches. Spread all four flippers and check the sea lion on a flat surface.",
+      "animation": "Fan the front flippers outward and open the rear pair until all four tips are level. The folded body keeps its flat sides."
+    },
+    {
+      "title": "Finish the head",
+      "description": "Pinch a tiny fold at the upper back corner of the head to suggest an ear. Check that the snout tilts up, the mouth stays open and the flippers support the body.",
+      "animation": "Fold the high corner back to soften the crown. Turn the sea lion around to see its finished profile from the other side."
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { crane } from './crane.js'
 import { duck, mouse } from './bases.js'
 import { fish } from './fish.js'
 import { swan } from './swan.js'
+import { seaLion } from './seaLion.js'
 import { cap } from './cap.js'
 import { shark } from './shark.js'
 import { kangaroo } from './kangaroo.js'
@@ -28,6 +29,7 @@ const recipes = {
   mouse,
   fish,
   swan,
+  seaLion,
   cap,
   shark,
   kangaroo,
