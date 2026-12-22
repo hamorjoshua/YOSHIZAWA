@@ -1,0 +1,241 @@
+{
+  "id": "kangaroo",
+  "title": "Kangaroo",
+  "difficulty": "Intermediate",
+  "color": "#b96a39",
+  "paper": "Right triangle",
+  "source": {
+    "page": 24
+  },
+  "steps": [
+    {
+      "title": "Find the center",
+      "description": "Cut a square along a diagonal. Lay one half color side up with the long edge at the top. Match the sharp corners, crease, open and turn over.",
+      "diagram": [
+        102,
+        145,
+        201
+      ]
+    },
+    {
+      "title": "Bisect the sharp corners",
+      "description": "Bring each sloping edge up to the long edge in turn. Press the crease from its corner and open the paper again.",
+      "diagram": [
+        307,
+        145,
+        201
+      ]
+    },
+    {
+      "title": "Make a diamond",
+      "description": "Bring both sharp corners down to the bottom point. The two loose edges should meet along the vertical crease.",
+      "diagram": [
+        102,
+        262,
+        201
+      ]
+    },
+    {
+      "title": "Prepare the flaps",
+      "description": "On each front triangle, divide the other two angles in half. Check that the three creases meet at one point in each flap.",
+      "diagram": [
+        310,
+        304,
+        202
+      ]
+    },
+    {
+      "title": "Pinch two rabbit ears",
+      "description": "Lift the lower tips. Pinch the three creases toward each other on each triangle so the excess paper rises in a narrow ridge.",
+      "diagram": [
+        563,
+        305,
+        202
+      ]
+    },
+    {
+      "title": "Flatten and turn",
+      "description": "Guide the ridges up as you flatten both flaps. Turn the diamond over from side to side, keeping its top point up.",
+      "diagram": [
+        182,
+        450,
+        201
+      ]
+    },
+    {
+      "title": "Narrow the diamond",
+      "description": "On the new face, bring the two side points in to the vertical centerline. Collapse each triangle into a rabbit ear as you did on the front.",
+      "diagram": [
+        439,
+        448,
+        201
+      ]
+    },
+    {
+      "title": "Close the body",
+      "description": "Fold one half behind the other along the center. Rotate a quarter turn until the long folded edge is at the bottom.",
+      "diagram": [
+        698,
+        447,
+        158
+      ]
+    },
+    {
+      "title": "Move two long flaps",
+      "description": "Swing the loose top layer from the left end all the way to the right. Do the same behind. Leave the middle point facing left.",
+      "diagram": [
+        102,
+        626,
+        202
+      ]
+    },
+    {
+      "title": "Lift the tail",
+      "description": "Open the center fold and reverse the left point upward. Fold each long right flap down along the edge of the shorter point below it.",
+      "diagram": [
+        347,
+        623,
+        206
+      ]
+    },
+    {
+      "title": "Reverse the tail down",
+      "description": "Reopen the right flaps. Reverse the upright point down and left along the hidden diagonal. The animation also sets the tail tip early to clear the hind legs.",
+      "diagram": [
+        583,
+        625,
+        180
+      ]
+    },
+    {
+      "title": "Start the hind legs",
+      "description": "On the two long points facing right, bring the sloping edges toward the lower edges. Pinch the angle bisectors, stopping where the other creases meet them.",
+      "page": 25,
+      "diagram": [
+        129,
+        90,
+        260
+      ]
+    },
+    {
+      "title": "Pinch the long points",
+      "description": "Bring the new crease and the diagonal from the back together. Pinch from the belly corner to their intersection and flatten each long flap downward.",
+      "page": 25,
+      "diagram": [
+        382,
+        90,
+        258
+      ]
+    },
+    {
+      "title": "Move the legs back",
+      "description": "Swing the two hanging flaps to the left, one on each side of the body. Keep the pointed ends beside the tail.",
+      "page": 25,
+      "diagram": [
+        633,
+        100,
+        257
+      ]
+    },
+    {
+      "title": "Shape the four legs",
+      "description": "Rabbit-ear the two short points down to form the arms. Bend the lower part of each hind leg forward to make a long, flat foot.",
+      "page": 25,
+      "diagram": [
+        130,
+        296,
+        258
+      ]
+    },
+    {
+      "title": "Lift the neck",
+      "description": "Line up the tail with the soles. Tuck in the toes and turn the tiny paws forward. Lift the remaining long point along the sloping neck crease.",
+      "page": 25,
+      "diagram": [
+        380,
+        285,
+        264
+      ]
+    },
+    {
+      "title": "Flatten the neck",
+      "description": "Ease the neck open and smooth the raised layers. Keep the tip pointing up and to the right. The next diagrams show just this area.",
+      "page": 25,
+      "diagram": [
+        641,
+        279,
+        166
+      ]
+    },
+    {
+      "title": "Fold the head down",
+      "description": "Bring the tip down along the line joining the two corners of the open neck. Press the triangle flat.",
+      "page": 25,
+      "diagram": [
+        114,
+        442,
+        170
+      ]
+    },
+    {
+      "title": "Make a small rabbit ear",
+      "description": "Pinch the angle bisectors of the little triangle together. Flatten the resulting narrow point toward the right.",
+      "page": 25,
+      "diagram": [
+        287,
+        442,
+        153
+      ]
+    },
+    {
+      "title": "Turn to the other side",
+      "description": "Hold the tiny flap in place and turn the model over. The head should now be on the left.",
+      "page": 25,
+      "diagram": [
+        459,
+        442,
+        146
+      ]
+    },
+    {
+      "title": "Separate the ear",
+      "description": "Gather the layers at the top of the neck. Fold the narrow point back over the head to separate the ear from the muzzle.",
+      "page": 25,
+      "diagram": [
+        651,
+        439,
+        150
+      ]
+    },
+    {
+      "title": "Set the head angle",
+      "description": "Settle the head and press the layers flat. Lift the narrow point above the head, leaving a short, square end for the muzzle.",
+      "page": 25,
+      "diagram": [
+        118,
+        607,
+        164
+      ]
+    },
+    {
+      "title": "Tip the ear forward",
+      "description": "Bend the slender tip toward the muzzle. Keep the front of the face blunt, then turn the kangaroo back to face right.",
+      "page": 25,
+      "diagram": [
+        332,
+        604,
+        188
+      ]
+    },
+    {
+      "title": "Stand the kangaroo",
+      "description": "Ease the feet apart and separate the forepaws. Set both soles and the flat edge of the tail on the table.",
+      "page": 25,
+      "diagram": [
+        549,
+        609,
+        255
+      ]
+    }
+  ]
+}

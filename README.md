@@ -17,12 +17,16 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Swan | 11–12 | 23 |
 | Cap | 13–14 | 19 |
 | Shark | 15–16 | 22 |
+| Kangaroo | 17–18 | 24 |
+| Rocket | 19 | 12 |
 
-Use a single square for each model except the Cap, which starts with a 1:2 rectangle. For example, cut a 15 × 30 cm strip from a larger sheet. The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets.
+Most guides start with a square. Cap uses a 1:2 rectangle such as a 15 × 30 cm strip. Kangaroo uses an isosceles right triangle made by cutting a square along one diagonal.
+
+The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets. For Kangaroo, the tail tip folds in step 11 before the hind legs cover the crease. The head and ear are shaped with a single narrow flap. Rocket uses a double tuck to free the legs, folds the center triangles onto the faces and fans the layers out around a central ridge.
 
 The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
-Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 31 models currently have page views only.
+Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 29 models currently have page views only.
 
 ## Run
 

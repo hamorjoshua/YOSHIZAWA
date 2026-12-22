@@ -6,7 +6,7 @@ const signs = [-1, 1]
 
 // Eight 45° sectors share the center of the square. Keep the two
 // outer diamonds flat while the other two corners tuck between them.
-function collapse([x, y], t) {
+export function collapse([x, y], t) {
   const alpha = (Math.PI * (1 - t)) / 2
   const c = Math.cos(alpha),
     s = Math.sin(alpha)
@@ -24,7 +24,7 @@ const outer = (s, c) => side(bottom, cheek(s), c) * s < 0
 // Petal fold. B is the open corner, P the end of the horizontal
 // crease. The two triangles on either side of PR share R. Solve for
 // R by keeping its distances to P and both copies of B constant.
-function petal(s, front, face) {
+export function petal(s, front, face) {
   const P = cheek(s),
     R = [w * s, -w],
     B = bottom

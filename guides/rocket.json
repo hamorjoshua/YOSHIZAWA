@@ -1,0 +1,120 @@
+{
+  "id": "rocket",
+  "title": "Rocket",
+  "difficulty": "Intermediate",
+  "color": "#476ab9",
+  "paper": "Square",
+  "source": {
+    "page": 26
+  },
+  "steps": [
+    {
+      "title": "Collapse a waterbomb base",
+      "description": "Start white side up. Valley-fold both diagonals and mountain-fold across the middle. Open each crease, then push the sides inward as the top edge comes down.",
+      "diagram": [
+        96,
+        166,
+        165
+      ]
+    },
+    {
+      "title": "Bring up four points",
+      "description": "Take the two front corners of the triangle to the apex. Repeat on the back, keeping the loose edges together along the centerline.",
+      "diagram": [
+        286,
+        180,
+        158
+      ]
+    },
+    {
+      "title": "Squash the pockets",
+      "description": "Lift the four new flaps and open their pockets. Guide each tip down to the bottom center as you flatten the sides into a square.",
+      "diagram": [
+        100,
+        322,
+        158
+      ]
+    },
+    {
+      "title": "Lift four petals",
+      "description": "On each square, crease the lower edges toward its diagonal. Lift the loose bottom corner, allowing the sides to turn inward as the point swings up and out.",
+      "diagram": [
+        288,
+        323,
+        175
+      ]
+    },
+    {
+      "title": "Lower the petals",
+      "description": "Fold the narrow points back down across their bases. All four tips should meet at the bottom of the model.",
+      "diagram": [
+        102,
+        483,
+        194
+      ]
+    },
+    {
+      "title": "Tuck in the sides",
+      "description": "Fold the outside edges into the model on both faces. The animation turns the layers like pages and uses two narrow folds to keep the leg tips free.",
+      "diagram": [
+        286,
+        483,
+        166
+      ]
+    },
+    {
+      "title": "Swing the legs out",
+      "description": "Pull each loose bottom point toward its own side. Keep the upper edges in place and flatten the little pockets at the tops of the legs.",
+      "diagram": [
+        474,
+        480,
+        137
+      ]
+    },
+    {
+      "title": "Fold up the center",
+      "description": "Bring the small triangle between the legs up on each face. Lang tucks it inside. The animation leaves the reverse color visible.",
+      "diagram": [
+        656,
+        478,
+        154
+      ]
+    },
+    {
+      "title": "Turn the pages",
+      "description": "Swing a single layer across the center in front and one the other way behind. A fresh pair of faces should now be visible.",
+      "diagram": [
+        101,
+        640,
+        160
+      ]
+    },
+    {
+      "title": "Narrow each leg",
+      "description": "Fold the long edges toward the middle of each pointed leg. The animation uses a narrow fold in place of the swivel at the base. Repeat behind.",
+      "diagram": [
+        287,
+        639,
+        160
+      ]
+    },
+    {
+      "title": "Finish the base",
+      "description": "Fold up the two remaining bottom triangles. Separate the layers at the base just enough to get a finger between them.",
+      "diagram": [
+        472,
+        636,
+        158
+      ]
+    },
+    {
+      "title": "Spread the landing legs",
+      "description": "Open the base and space the four legs around the body. Flare the ends outward so the four tips can support the rocket.",
+      "diagram": [
+        651,
+        634,
+        155
+      ]
+    }
+  ]
+}
