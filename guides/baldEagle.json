@@ -64,7 +64,8 @@
         762,
         224
       ],
-      "animation": "Separate the layers under the left shoulder. Hold the opposite side together. The animation opens this half of the paper wide to show the inside."
+      "animation": "Separate the layers under the left shoulder. Hold the opposite side together. The animation opens this half of the paper wide to show the inside.",
+      "animationTitle": "Open the left shoulder"
     },
     {
       "title": "Stretch the lower point",
@@ -77,14 +78,16 @@
       "animation": "Ease the hidden corner toward you. Let the sides fold in along the creases and flatten the paper with the free flap pointing down."
     },
     {
-      "title": "Lift the free point",
-      "description": "Pinch the sides toward the middle and bring the free point up to the top. Flatten the diamond, turn it over and close the first bird base.",
+      "title": "Reform the first bird base",
+      "description": "Squeeze the sides of the small square together and lift its center. Follow the creases to flatten the first bird base. Leave it open for the next fold.",
       "page": 45,
       "diagram": [
         133,
         167,
         271
-      ]
+      ],
+      "animation": "Lift the free lower point to the top. Turn the model over and close the first bird base.",
+      "animationTitle": "Lift and close the first base"
     },
     {
       "title": "Close the first bird base",
@@ -95,11 +98,12 @@
         159,
         223
       ],
-      "animation": "Make the second bird base and turn the model over. Reverse the lower left point upward between the layers for the leg. Bring the upper point out below it for the tail."
+      "animation": "Make the second bird base and turn the model over. Reverse the lower left point upward between the layers for the leg. Bring the upper point out below it for the tail.",
+      "animationTitle": "Form the left leg and tail"
     },
     {
       "title": "Complete the right side",
-      "description": "Repeat steps 6–9 on the right. Spread-sink the shoulder, stretch out one layer, rebuild the bird base and reverse the lower layer as you close it.",
+      "description": "Repeat steps 5–9 on the right. The short corners are already tucked. Sink the shoulder, draw out the lower layer and rebuild the base. Reverse one layer as you close it.",
       "page": 45,
       "diagram": [
         640,
@@ -110,23 +114,25 @@
     },
     {
       "title": "Fold the body in half",
-      "description": "Turn the model over. Fold the left half behind the right so the legs line up. Hold the straight folded edge on your left.",
+      "description": "Fold the right half to the left along the centerline, matching the legs. Keep the straight folded edge on your right.",
       "page": 45,
       "diagram": [
         128,
         473,
         265
-      ]
+      ],
+      "animation": "Turn the model over and fold the left half behind the right. The animation shows the next few steps in mirror image, with the folded edge on the left."
     },
     {
       "title": "Expose both legs",
-      "description": "Swing the outer flap to the left. Open its partner on the back. Keep the long lower point still and find the two short points on the upper right.",
+      "description": "Swing the outer flap to the right. Open the matching flap on the back. Keep the long lower point still and locate the short points at the upper left.",
       "page": 45,
       "diagram": [
         365,
         472,
         264
-      ]
+      ],
+      "animation": "Swing the outer flap to the left. Open its partner on the back. Keep the long lower point still and find the two short points on the upper right."
     },
     {
       "title": "Open the foot layers",
@@ -137,7 +143,8 @@
         472,
         265
       ],
-      "animation": "Bend each short point diagonally toward the body, then open it again. Check that the creases line up through both legs."
+      "animation": "Bend each short point at the upper right diagonally toward the body, then open it again. Check that the creases line up through both legs.",
+      "animationTitle": "Mark the feet"
     },
     {
       "title": "Shape the foot pockets",
@@ -148,7 +155,8 @@
         746,
         264
       ],
-      "animation": "Fold each tip toward its leg on a line just beyond the crease. Leave a narrow strip between the two parallel lines."
+      "animation": "Fold each tip toward its leg on a line just beyond the crease. Leave a narrow strip between the two parallel lines.",
+      "animationTitle": "Fold the foot tips inward"
     },
     {
       "title": "Draw out the foot tips",
@@ -159,7 +167,8 @@
         746,
         264
       ],
-      "animation": "Turn each tip out over the narrow strip to form a short pleat. The white area is marked on the paper."
+      "animation": "Turn each tip out over the narrow strip to form a short pleat. The white area is marked on the paper.",
+      "animationTitle": "Pleat the toes"
     },
     {
       "title": "Close the leg layers",
@@ -174,13 +183,14 @@
     },
     {
       "title": "Open the body",
-      "description": "Swing the rear half out to the left. Lay the body flat with a leg pointing up on either side of the long central point.",
+      "description": "Open the body to the right along the fold from step 11. Flatten it with one leg on each side of the long central point.",
       "page": 46,
       "diagram": [
         350,
         157,
         264
-      ]
+      ],
+      "animation": "Swing the rear half out to the left. Lay the body flat with a leg pointing up on either side of the long central point."
     },
     {
       "title": "Fold the head down",
@@ -212,7 +222,8 @@
         461,
         213
       ],
-      "animation": "Fold in the two ends of the narrow band below the head. Angle the creases to follow the sides of the head."
+      "animation": "Fold in the two ends of the narrow band below the head. Angle the creases to follow the sides of the head.",
+      "animationTitle": "Tuck the ends of the band"
     },
     {
       "title": "Swivel the legs",
@@ -223,7 +234,8 @@
         464,
         216
       ],
-      "animation": "Bring each outer edge of the body toward the center. Keep the legs free and check that the two sides have the same width."
+      "animation": "Bring each outer edge of the body toward the center. Keep the legs free and check that the two sides have the same width.",
+      "animationTitle": "Narrow the body"
     },
     {
       "title": "Turn the eagle over",
@@ -244,7 +256,8 @@
         733,
         219
       ],
-      "animation": "Lift the small left corner and fold it toward the center seam. Keep the long point beneath it in place."
+      "animation": "Lift the small left corner and fold it toward the center seam. Keep the long point beneath it in place.",
+      "animationTitle": "Fold in the left corner"
     },
     {
       "title": "Return the inner flaps",
@@ -255,7 +268,8 @@
         736,
         222
       ],
-      "animation": "Fold in the corresponding corner on the right. Check the two short edges against each other before pressing them flat."
+      "animation": "Fold in the corresponding corner on the right. Check the two short edges against each other before pressing them flat.",
+      "animationTitle": "Fold in the right corner"
     },
     {
       "title": "Close the shoulder sinks",
@@ -266,17 +280,20 @@
         156,
         218
       ],
-      "animation": "Fold each short edge inward once more on a slant. Both edges stay flat against the body."
+      "animation": "Fold each short edge inward once more on a slant. Both edges stay flat against the body.",
+      "animationTitle": "Narrow the shoulders"
     },
     {
-      "title": "Turn to a side view",
-      "description": "Fold the left half over the right, matching the legs and the two tail layers. Rotate a quarter turn clockwise so the head points right.",
+      "title": "Mountain-fold the body",
+      "description": "Mountain-fold the body in half along the center seam, matching the legs. Turn the model so the head points right and the long straight edge is on top.",
       "page": 47,
       "diagram": [
         288,
         156,
         218
-      ]
+      ],
+      "animation": "Fold the left half over the right, matching the legs and the two tail layers. Rotate a quarter turn clockwise so the head points right.",
+      "animationTitle": "Turn to a side view"
     },
     {
       "title": "Release the tail and shape the legs",
@@ -287,7 +304,8 @@
         128,
         334
       ],
-      "animation": "Fold the lower left point back toward the body. Fold it out again on a steeper diagonal so the white tail points back beneath the wings."
+      "animation": "Fold the lower left point back toward the body. Fold it out again on a steeper diagonal so the white tail points back beneath the wings.",
+      "animationTitle": "Pleat the tail"
     },
     {
       "title": "Wrap the tail and form the claws",
@@ -298,7 +316,8 @@
         446,
         346
       ],
-      "animation": "On each foot fold the very tip back toward the ankle. Turn it out again on a slant to make a small downward hook."
+      "animation": "On each foot fold the very tip back toward the ankle. Turn it out again on a slant to make a small downward hook.",
+      "animationTitle": "Fold the claws"
     },
     {
       "title": "Raise the wings and hook the beak",

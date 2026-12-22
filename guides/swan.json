@@ -46,7 +46,7 @@
     },
     {
       "title": "Mark the halfway point",
-      "description": "Touch the tip of the white flap to the new crease and open it again.",
+      "description": "Bring the tip of the short triangular flap to the crease you just made. Press the fold and open it again.",
       "diagram": [
         450,
         391,
@@ -146,7 +146,8 @@
         280,
         241
       ],
-      "animation": "Spread the entire sheet to expose both halves of the neck and the beak at the left."
+      "animation": "Spread the entire sheet to expose both halves of the neck and the beak at the left.",
+      "animationTitle": "Open the sheet"
     },
     {
       "title": "Double back the tip",

@@ -70,7 +70,8 @@
         474,
         480,
         137
-      ]
+      ],
+      "animation": "Swing the four loose points out to the sides along the straight creases made by the double tucks. The leg joints stay flat."
     },
     {
       "title": "Hide the center triangles",
@@ -98,7 +99,8 @@
         639,
         160
       ],
-      "animation": "Fold the long edges toward the middle of each pointed leg. Repeat on the back, keeping the bases narrow."
+      "animation": "Fold the long edges toward the middle of each pointed leg. Repeat on the back, keeping the bases narrow.",
+      "animationTitle": "Narrow the legs"
     },
     {
       "title": "Open the base",
@@ -108,7 +110,8 @@
         636,
         158
       ],
-      "animation": "Lift each of the remaining triangles, turn its point up underneath and close the layers over it. The base opens in the last step."
+      "animation": "Lift each of the remaining triangles, turn its point up underneath and close the layers over it. The base opens in the last step.",
+      "animationTitle": "Tuck the last triangles"
     },
     {
       "title": "Stand the rocket",
@@ -118,7 +121,8 @@
         634,
         155
       ],
-      "animation": "Open the base and space the four legs around the body. Flare the ends outward so the four tips can support the rocket."
+      "animation": "Open the base and space the four legs around the body. Flare the ends outward so the four tips can support the rocket.",
+      "animationTitle": "Open the base and stand the rocket"
     }
   ]
 }

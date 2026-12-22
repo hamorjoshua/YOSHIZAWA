@@ -32,7 +32,9 @@ Most guides start with a square. Cap, Dragonfly and Bald Eagle use a 1:2 rectang
 
 The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness.
 
-When a 3D sequence differs from the paper instructions, **Book fold** gives the paper sequence by default. Choose **3D variation** to read how the animated sheet moves. Switching the wording preserves the playback position and camera. Your choice stays active as you step through that guide. Both descriptions work offline without linking a PDF.
+When a 3D sequence differs from the paper instructions, **Book fold** gives the paper sequence by default. Choose **3D variation** to read how the animated sheet moves. The heading and thumbnail labels follow that choice when the action changes. Switching the wording preserves the playback position and camera. Your choice stays active as you step through that guide. Both descriptions work offline without linking a PDF.
+
+Paper Crane has no book reference. Its notes explain where the animation turns several layers together for the neck and beak. The last motion spreads the wings. With paper, ease the back open as well.
 
 In Fish, the lower point reverses between the two sides. The first upper corner forms a pocket around the second. The animation uses a small extra bend at each hidden tip to model the paper flexing past the opening. Both tail layers rise together before the inner one straightens.
 
@@ -42,7 +44,7 @@ For Kangaroo, the tail tip folds in step 11 before the hind legs cover the creas
 
 Seated Lady opens the sheet fully in step 8 to show how the four tucked corners move. The cuff wrap is split into two folds and the rear flap tucks behind the seat. Nun opens the waist pleat, reverses the sleeve corners between the layers on both sides and crimps the hood before tucking the arms under the cuffs. The last step eases the feet apart for balance.
 
-Vulture stretches a bird base and uses separate pleats for the neck, tail and hooked beak. Songbird opens back to the trapezoid in steps 6–8 to expose the hidden layers. It folds the legs lower on the body, uses a short ankle pleat and brings the beak out on the front. The diagram links show the corresponding book sequence.
+Vulture stretches a bird base and uses separate pleats for the neck, tail and hooked beak. Follow **Book fold** in steps 5–11 for the reverse folds, tail corners and individual neck layers. Songbird opens back to the trapezoid in steps 6–8 to expose the hidden layers. It folds the legs lower on the body, uses a short ankle pleat and brings the beak out on the front. The diagram links show the corresponding book sequence.
 
 King Tut sinks the crown between the pleats of the frog base. Moving the rear panel aside frees two separate points for the vulture and cobra. The animated face, beard and base still use different folds from the book.
 
@@ -50,7 +52,7 @@ Gerbil reverses the raised tail between its layers, then wraps the tip around th
 
 Dragonfly and Bald Eagle each use two bird bases folded from one sheet. The animation opens the pockets wide so you can see the hidden layers. Dragonfly shapes the wingtips as each wing comes out and uses simple folds for the eyes.
 
-Bald Eagle brings out the tail early and uses short folds in place of the closed sinks at the shoulders. The model shows the head and feet as white on both sides of the paper. For the folded color changes on ordinary two-tone paper, follow **Book fold** in steps 13–16 and 18–20.
+Bald Eagle brings out the tail early and uses short folds in place of the closed sinks at the shoulders. Steps 11–17 show the legs in mirror image. The model shows the head and feet as white on both sides of the paper. For the folded color changes on ordinary two-tone paper, follow **Book fold** in steps 13–16 and 18–20.
 
 The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
@@ -85,7 +87,7 @@ Keep this build private. It contains the whole PDF and caches it on the client. 
 
 ## Add a model
 
-Preserve the full sequence of paper folds in each step’s `description`. Check the motion and layer order against the source diagram, including hidden folds and repeats on the far side. For example, test a sink by checking which layers cover its tip from both sides. Existing alternate animations have a separate `animation` string describing the difference. Remove it when the original fold is restored.
+Preserve the full sequence of paper folds in each step’s `description`. Check the motion and layer order against the source diagram, including hidden folds and repeats on the far side. For example, test a sink by checking which layers cover its tip from both sides. Describe an alternate motion in `animation`. If the step title would be misleading for that motion, add an `animationTitle` for its heading and thumbnail. Remove both fields when the original fold is restored.
 
 1. Add a file in `guides/` with the guide ID, title, difficulty, paper type, color, and numbered instructions. Use the filename stem as the ID. For a book model include `source.page`, any step-specific page overrides, and diagram coordinates in `scripts/diagrams.js`. Run `npm run guides` to update the links.
 2. Write a fold sequence in `src/folds/` and register it in `src/folds/index.js`. The default square has its four corners at (±1, 0) and (0, ±1). Coordinates point right, up, and toward the viewer. Use `new Paper()` for a square or supply a counterclockwise outline as the second argument, as in `cap.js`. Call `step([yaw, pitch])` after each instruction. Each step inherits the previous folded state.

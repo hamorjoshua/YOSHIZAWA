@@ -160,14 +160,16 @@
       ]
     },
     {
-      "title": "Split the tail and fold the fins",
-      "description": "Ease the tail open and straighten the inner point. Keep the outer point upright. Fold up the side flap on each face to make the fins.",
+      "title": "Fold the fins and split the tail",
+      "description": "Fold up the side flap on each face to form the fins. Ease the tail open and straighten the inner point, leaving the outer one upright.",
       "page": 17,
       "diagram": [
         387,
         596,
         230
-      ]
+      ],
+      "animation": "Ease the tail open and straighten the inner point. Keep the outer point upright. Fold up the side flap on each face to make the fins.",
+      "animationTitle": "Split the tail and fold the fins"
     },
     {
       "title": "Set the fins",
