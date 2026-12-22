@@ -21,6 +21,12 @@ const square = {
   perimeter: 4 * Math.SQRT2,
   onSheet: ([x, y]) => Math.abs(x) + Math.abs(y),
 }
+const triangle = {
+  paper: 'Right triangle',
+  area: 1,
+  perimeter: 2 + 2 * Math.SQRT2,
+  onSheet: ([x, y]) => Math.max(1 + y, Math.abs(x) - y),
+}
 const outlines = {
   seatedLady: {
     paper: '2:3 rectangular',
@@ -40,12 +46,9 @@ const outlines = {
     perimeter: 12,
     onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y) / 2),
   },
-  kangaroo: {
-    paper: 'Right triangle',
-    area: 1,
-    perimeter: 2 + 2 * Math.SQRT2,
-    onSheet: ([x, y]) => Math.max(1 + y, Math.abs(x) - y),
-  },
+  kangaroo: triangle,
+  songbird: triangle,
+  vulture: { ...square, onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)) * Math.SQRT2 },
   rocket: { paper: 'Square', area: 4, perimeter: 8, onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)) },
 }
 for (const id of models) {
@@ -146,6 +149,39 @@ function contacts(id) {
   const floor = Math.min(...vertices.map(([, y]) => y))
   return vertices.filter(([, y]) => y - floor < 1e-8)
 }
+
+test('the vulture stretches point to point and separates its two feet', () => {
+  const { uv, sample } = sheet('vulture')
+  const corners = uv.flatMap(([x, y], i) => (Math.abs(x * y) > 0.499999 ? [i] : []))
+  assert.equal(corners.length, 4)
+  const { vertices } = sample(3, 1)
+  const [bill, a, b, tail] = corners.sort((u, v) => vertices[u][0] - vertices[v][0])
+  near(vertices[bill][0], -1)
+  near(vertices[tail][0], 1)
+  near(distance(vertices[a], vertices[b]), 0)
+  const final = sample(11, 1).vertices
+  near(final[a][1], final[b][1])
+  assert.ok(final[a][2] * final[b][2] < 0)
+})
+
+test('the songbird opens the two wings and both feet independently of the tail', () => {
+  const { uv, sample } = sheet('songbird')
+  const { vertices: flat } = sample(9, 1)
+  const { vertices: final } = sample(25, 1)
+  const tail = uv.findIndex(([, y]) => y === -1)
+  for (const span of [1, 0.5]) {
+    const pair = uv.flatMap(([x, y], i) =>
+      Math.abs(Math.abs(x) - span) < 1e-8 && Math.abs(y + 1 - span) < 1e-8 ? [i] : [],
+    )
+    assert.equal(pair.length, 2)
+    const [a, b] = pair
+    if (span === 0.5) for (const i of pair) near(distance(flat[i], flat[tail]), 0)
+    near(final[a][0], final[b][0])
+    near(final[a][1], final[b][1])
+    assert.ok(final[a][2] * final[b][2] < 0)
+    assert.ok(span === 1 ? final[a][0] < final[tail][0] : final[a][0] > final[tail][0])
+  }
+})
 
 test('the seated lady releases all four corners into two matching pairs', () => {
   const { uv, sample } = sheet('seatedLady')

@@ -21,16 +21,20 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Rocket | 19 | 12 |
 | Seated Lady | 20–21 | 18 |
 | Nun | 22–23 | 15 |
+| Vulture | 24 | 12 |
+| Songbird | 25–27 | 26 |
 
-Most guides start with a square. Cap uses a 1:2 rectangle such as a 15 × 30 cm strip. Kangaroo uses an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches).
+Most guides start with a square. Cap uses a 1:2 rectangle such as a 15 × 30 cm strip. Kangaroo and Songbird use an isosceles right triangle made by cutting a square along one diagonal. For Seated Lady, use a 2:3 rectangle with the long side horizontal. Nun starts from a portrait US Letter sheet (8½ × 11 inches).
 
 The viewer tracks material coordinates through every fold. When two corners land on top of each other they retain their separate identities, so they can open again. Playback and the step thumbnails use the same sheet. Crease guides fade after their instruction. The model assumes zero thickness and uses simplified hinge sequences for some reverse folds and pockets. For Kangaroo, the tail tip folds in step 11 before the hind legs cover the crease. The head and ear are shaped with a single narrow flap. Rocket uses a double tuck to free the legs, folds the center triangles onto the faces and fans the layers out around a central ridge.
 
 Seated Lady opens the sheet fully in step 8 to show how the four tucked corners move. The cuff wrap is split into two folds and the rear flap tucks behind the seat. In Nun, the sleeves fold up on the outside, and the last two steps show the hands and neck pleat separately.
 
+Vulture stretches a bird base and uses separate pleats for the neck, tail and hooked beak. Songbird opens back to the trapezoid in steps 6–8 to expose the hidden layers. It folds the legs lower on the body, uses a short ankle pleat and brings the beak out on the front. The diagram links show the corresponding book sequence.
+
 The GitHub Pages workflow runs collision checks before publishing. The tests sample 32 positions per motion for edges piercing another panel. They also check the departure and landing order of overlapping layers. If a test reports a collision, adjust the indicated motion and run `npm test` again. Playback follows the authored motion. Sampling can miss a brief crossing between checks and does not simulate paper stiffness.
 
-Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 27 models currently have page views only.
+Each view shows a stage of the fold and may show the result of the corresponding diagram. Use the link below an instruction to check the drawing. **Fit** shows the entire page. The book menu jumps to all 37 models in the 161-page scan. The remaining 25 models currently have page views only.
 
 ## Run
 

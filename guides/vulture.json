@@ -1,0 +1,120 @@
+{
+  "id": "vulture",
+  "title": "Vulture",
+  "difficulty": "Intermediate",
+  "color": "#57516d",
+  "paper": "Square",
+  "source": {
+    "page": 31
+  },
+  "steps": [
+    {
+      "title": "Collapse the square",
+      "description": "Start white side up. Crease both midlines and a diagonal in the opposite direction. Turn the sheet over and bring the corners together into a small diamond.",
+      "diagram": [
+        96,
+        180,
+        174
+      ]
+    },
+    {
+      "title": "Make the bird base",
+      "description": "Hold the closed point at the top. Lift the bottom layer and bring both edges to the middle. Flatten the long kite, then repeat on the back.",
+      "diagram": [
+        272,
+        174,
+        184
+      ]
+    },
+    {
+      "title": "Separate the long points",
+      "description": "Lower the two raised flaps. Take one split point in each hand and draw them apart, letting the center rise.",
+      "diagram": [
+        425,
+        239,
+        192
+      ]
+    },
+    {
+      "title": "Flatten the saddle",
+      "description": "Keep pulling until the long points lie level. Press the short central ridge flat and line up the two points hanging below it.",
+      "diagram": [
+        179,
+        351,
+        316
+      ]
+    },
+    {
+      "title": "Pleat the tail",
+      "description": "Bend the right point down and back out in a short pleat. Turn its tip up for now. Swing both short points to the right, one on each face.",
+      "diagram": [
+        367,
+        451,
+        319
+      ]
+    },
+    {
+      "title": "Lift the neck",
+      "description": "Raise the long left point until its back edge is vertical. Bend the ends of the two shorter flaps to start the feet.",
+      "diagram": [
+        611,
+        471,
+        272
+      ]
+    },
+    {
+      "title": "Set the legs and neck",
+      "description": "Swing the legs down together. Make a short pleat across the neck to lower the head. Open the temporary tuck at the end of the tail.",
+      "diagram": [
+        92,
+        610,
+        166
+      ]
+    },
+    {
+      "title": "Narrow the collar",
+      "description": "Tuck the sloping left edge behind the neck. Keep the bottom of this fold just above the body.",
+      "diagram": [
+        230,
+        611,
+        126
+      ]
+    },
+    {
+      "title": "Bend the head",
+      "description": "Fold the upper end of the neck to the left. Keep a short upright section above the collar.",
+      "diagram": [
+        332,
+        611,
+        119
+      ]
+    },
+    {
+      "title": "Point the bill forward",
+      "description": "Turn the long tip across the front so it projects horizontally to the left. Leave room for a small hook at the end.",
+      "diagram": [
+        429,
+        615,
+        112
+      ]
+    },
+    {
+      "title": "Hook the beak",
+      "description": "Make a tiny back-and-forth pleat in the bill, then turn the very last point down to form a hook.",
+      "diagram": [
+        538,
+        608,
+        102
+      ]
+    },
+    {
+      "title": "Separate the feet",
+      "description": "Ease the legs apart. Check from the front that both toes are at the same height and the neck stays upright.",
+      "diagram": [
+        670,
+        637,
+        164
+      ]
+    }
+  ]
+}

@@ -8,8 +8,24 @@ import { kangaroo } from './kangaroo.js'
 import { rocket } from './rocket.js'
 import { seatedLady } from './seatedLady.js'
 import { nun } from './nun.js'
+import { vulture } from './vulture.js'
+import { songbird } from './songbird.js'
 
-const recipes = { crane, duck, mouse, fish, swan, cap, shark, kangaroo, rocket, seatedLady, nun }
+const recipes = {
+  crane,
+  duck,
+  mouse,
+  fish,
+  swan,
+  cap,
+  shark,
+  kangaroo,
+  rocket,
+  seatedLady,
+  nun,
+  vulture,
+  songbird,
+}
 const cache = new Map()
 export function sheet(id) {
   if (!Object.hasOwn(recipes, id)) return null
