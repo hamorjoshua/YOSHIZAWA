@@ -1,0 +1,155 @@
+{
+  "id": "gerbil",
+  "title": "Gerbil",
+  "difficulty": "Advanced",
+  "color": "#a25740",
+  "paper": "Equilateral triangle",
+  "source": {
+    "page": 39
+  },
+  "steps": [
+    {
+      "title": "Mark the three midpoints",
+      "description": "Start with an equilateral triangle, colored side up. Bring the lower corners together to mark the middle, then open. Fold each to the midpoint of the opposite side and reopen. Fold the top point down to the base center.",
+      "diagram": [
+        119,
+        209,
+        216
+      ]
+    },
+    {
+      "title": "Fold the ends inward",
+      "description": "Bring both lower corners to the middle. Fold the right half behind the left and rotate a quarter turn counterclockwise.",
+      "diagram": [
+        117,
+        462,
+        219
+      ]
+    },
+    {
+      "title": "Lift the lower corners",
+      "description": "Fold the lower right point up along the diagonal. Repeat on the back, then turn the triangle until its longest side is level.",
+      "diagram": [
+        386,
+        456,
+        208
+      ]
+    },
+    {
+      "title": "Reverse the short point",
+      "description": "Open the layers and tuck the short upper left point inside. On each side, fold the slanted edge down to the base.",
+      "diagram": [
+        623,
+        475,
+        217
+      ]
+    },
+    {
+      "title": "Release the long point",
+      "description": "Reopen the last two folds and draw out the original top corner. Free the two side corners and bring them up separately on the right.",
+      "diagram": [
+        112,
+        702,
+        206
+      ]
+    },
+    {
+      "title": "Lower the tail",
+      "description": "Open the center and reverse the tall point to the left. Pinch the two outer triangles into rabbit ears, bringing their free tips along the bottom edge.",
+      "diagram": [
+        364,
+        660,
+        211
+      ]
+    },
+    {
+      "title": "Narrow the ends",
+      "description": "Fold down the sloping edges at the head. Swing the side flaps aside, narrow the tail on both faces and return the flaps.",
+      "diagram": [
+        621,
+        707,
+        269
+      ]
+    },
+    {
+      "title": "Lift the tail",
+      "description": "Open the side layers again. Fold the tail across to the right and then back on a slant so its tip rises above the base. Close the sides.",
+      "page": 40,
+      "diagram": [
+        173,
+        98,
+        319
+      ]
+    },
+    {
+      "title": "Look underneath",
+      "description": "Reopen the folds at the head. Spread the two outer flaps and look between them from below. Find the short free points that will become the hind legs.",
+      "page": 40,
+      "diagram": [
+        519,
+        127,
+        326
+      ]
+    },
+    {
+      "title": "Pull down the legs",
+      "description": "Bring the flaps back against the body. Swing each short point down for a hind leg. Fold the upper layers forward on a shallower line to make the forelegs.",
+      "page": 40,
+      "diagram": [
+        174,
+        317,
+        324
+      ]
+    },
+    {
+      "title": "Sit the gerbil upright",
+      "description": "Pleat the rear of the body to raise the back above the tail. Turn both hind feet forward and tilt the body until the seat and feet are level.",
+      "page": 40,
+      "diagram": [
+        507,
+        320,
+        332
+      ]
+    },
+    {
+      "title": "Shape the neck",
+      "description": "Fold the head across the chest, then bring it back on a nearby crease. Keep the little forepaw below the snout. The tail was narrowed earlier in this guide.",
+      "page": 40,
+      "diagram": [
+        189,
+        521,
+        304
+      ]
+    },
+    {
+      "title": "Fold the ear and nose",
+      "description": "Swing the upper back corner forward and turn its tip up again to make a small ear. Fold the point of the nose behind to blunt it.",
+      "page": 40,
+      "diagram": [
+        549,
+        488,
+        139
+      ]
+    },
+    {
+      "title": "Bend the tail tip",
+      "description": "Fold the end to the right, then return it on a steeper crease. Leave the short end pointing slightly downward.",
+      "page": 40,
+      "diagram": [
+        135,
+        691,
+        213
+      ]
+    },
+    {
+      "title": "Open the finished model",
+      "description": "Ease the hind feet apart and lift the folded ear away from the body. Turn the gerbil to see how the feet and the long flat base support it.",
+      "page": 40,
+      "diagram": [
+        486,
+        693,
+        247
+      ]
+    }
+  ]
+}

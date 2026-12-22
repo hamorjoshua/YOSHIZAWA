@@ -27,7 +27,20 @@ const triangle = {
   perimeter: 2 + 2 * Math.SQRT2,
   onSheet: ([x, y]) => Math.max(1 + y, Math.abs(x) - y),
 }
+const uprightSquare = {
+  paper: 'Square',
+  area: 4,
+  perimeter: 8,
+  onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)),
+}
 const outlines = {
+  kingTut: uprightSquare,
+  gerbil: {
+    paper: 'Equilateral triangle',
+    area: 4 / Math.sqrt(3),
+    perimeter: 12 / Math.sqrt(3),
+    onSheet: ([x, y]) => Math.max(-y, Math.sqrt(3) * Math.abs(x) + y),
+  },
   seatedLady: {
     paper: '2:3 rectangular',
     area: 6,
@@ -49,7 +62,7 @@ const outlines = {
   kangaroo: triangle,
   songbird: triangle,
   vulture: { ...square, onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)) * Math.SQRT2 },
-  rocket: { paper: 'Square', area: 4, perimeter: 8, onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)) },
+  rocket: uprightSquare,
 }
 for (const id of models) {
   const guide = load(id)
@@ -149,6 +162,32 @@ function contacts(id) {
   const floor = Math.min(...vertices.map(([, y]) => y))
   return vertices.filter(([, y]) => y - floor < 1e-8)
 }
+
+test('King Tut opens a symmetric crown and lifts the face clear of the headdress', () => {
+  const { sample } = sheet('kingTut')
+  const crown = sample(10, 1).vertices
+  for (const axis of [0, 2]) {
+    const extent = crown.map((v) => v[axis])
+    near(Math.max(...extent), -Math.min(...extent))
+    assert.ok(Math.max(...extent) > 0.25)
+  }
+  for (const [, , z] of sample(22, 1).vertices) near(z, 0)
+  const mask = sample(23, 1).vertices
+  assert.ok(mask.some(([x, , z]) => Math.abs(x) < 1e-8 && z > 0.18))
+  assert.ok(mask.every(([, , z]) => z >= -1e-8))
+})
+
+test('the gerbil reverses the tail and rests on both feet and its seat', () => {
+  const { uv, sample } = sheet('gerbil')
+  const tail = uv.findIndex(([, y]) => y === 1)
+  near(sample(4, 1).vertices[tail][1], 1)
+  near(sample(5, 1).vertices[tail][0], 1 / Math.sqrt(3) - 1)
+  const floor = contacts('gerbil')
+  assert.ok(floor.some(([x]) => x < 0))
+  for (const sign of [-1, 1]) {
+    assert.ok(floor.some(([x, , z]) => x > 0.65 && sign * z > 0.02))
+  }
+})
 
 test('the vulture stretches point to point and separates its two feet', () => {
   const { uv, sample } = sheet('vulture')
