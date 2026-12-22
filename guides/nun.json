@@ -1,0 +1,155 @@
+{
+  "id": "nun",
+  "title": "Nun",
+  "difficulty": "Intermediate",
+  "color": "#38446c",
+  "paper": "US Letter",
+  "source": {
+    "page": 29
+  },
+  "steps": [
+    {
+      "title": "Find the center",
+      "description": "Start with a US Letter sheet, white side up and short edges horizontal. Bring the right edge to the left, crease and reopen.",
+      "diagram": [
+        113,
+        216,
+        195
+      ]
+    },
+    {
+      "title": "Mark a diagonal",
+      "description": "Bring the left edge onto the top edge. Open the fold and find where the diagonal meets the center line.",
+      "diagram": [
+        383,
+        215,
+        195
+      ]
+    },
+    {
+      "title": "Lower the top edge",
+      "description": "Fold the top edge down to the crossing of the two creases. Keep the strip level across the sheet.",
+      "diagram": [
+        113,
+        474,
+        195
+      ]
+    },
+    {
+      "title": "Make a white border",
+      "description": "Turn up a narrow strip of the loose edge, about one sixth of the folded band. This white trim will frame the face.",
+      "diagram": [
+        384,
+        502,
+        196
+      ]
+    },
+    {
+      "title": "Tuck the top corners",
+      "description": "Fold both upper corners behind the sheet. Let the creases start together at the center of the top edge.",
+      "diagram": [
+        112,
+        712,
+        195
+      ]
+    },
+    {
+      "title": "Narrow the sides",
+      "description": "Ease up the little cap. Bring the sloping edges inward to meet along the center line and settle the cap over them.",
+      "diagram": [
+        384,
+        713,
+        199
+      ]
+    },
+    {
+      "title": "Pleat the waist",
+      "description": "Pinch a shallow horizontal pleat at the waist. Bring the two bottom corners up, keeping the creases square to the sloping sides.",
+      "diagram": [
+        648,
+        712,
+        188
+      ]
+    },
+    {
+      "title": "Open the foot pockets",
+      "description": "Lift the two turned-up corners slightly. Hold the point in the middle still as you find the small pocket at each side.",
+      "page": 30,
+      "diagram": [
+        95,
+        134,
+        154
+      ]
+    },
+    {
+      "title": "Pull out the corners",
+      "description": "Pull the tucked tips outward. Guide the small triangles along the new creases and flatten each pocket with its tip facing up.",
+      "page": 30,
+      "diagram": [
+        397,
+        138,
+        282
+      ]
+    },
+    {
+      "title": "Shape the feet",
+      "description": "Fold the upper half of each projecting triangle down. Pinch the little pleats flat so the feet taper to narrow points.",
+      "page": 30,
+      "diagram": [
+        226,
+        394,
+        295
+      ]
+    },
+    {
+      "title": "Open the hood",
+      "description": "Turn the tiny tips up flush with the hem. Bring the right half over the left, pulling out the center of the cap. Keep the white trim outside.",
+      "page": 30,
+      "diagram": [
+        582,
+        359,
+        296
+      ]
+    },
+    {
+      "title": "Swing the skirt",
+      "description": "Ease the waist open and swing the hem to the right. Flatten the angled pleat so the left edges of the hood and skirt nearly line up.",
+      "page": 30,
+      "diagram": [
+        109,
+        635,
+        192
+      ]
+    },
+    {
+      "title": "Lift the sleeves",
+      "description": "On both faces, bring the lower corner of the hood panel up and to the left. A point should project beyond the white border.",
+      "page": 30,
+      "diagram": [
+        303,
+        635,
+        193
+      ]
+    },
+    {
+      "title": "Shape the hands",
+      "description": "Use two short folds on each sleeve to bring the points back toward the body. Leave the hands just beyond the white edge.",
+      "page": 30,
+      "diagram": [
+        465,
+        635,
+        193
+      ]
+    },
+    {
+      "title": "Bow the head",
+      "description": "Make a narrow angled pleat across the neck. Tip the hood toward the hands, keeping the hem level and the feet visible.",
+      "page": 30,
+      "diagram": [
+        668,
+        634,
+        198
+      ]
+    }
+  ]
+}

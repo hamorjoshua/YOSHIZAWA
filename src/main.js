@@ -7,6 +7,7 @@ import {
   Maximize,
   Minimize,
   RectangleVertical,
+  RectangleHorizontal,
   Square,
   TriangleRight,
   Plus,
@@ -69,6 +70,7 @@ for (const dialog of document.querySelectorAll('dialog'))
 $('browse').onclick = () => $('library').showModal()
 $('help').onclick = () => $('support').showModal()
 
+const paperIcons = { Square, 'Right triangle': TriangleRight, '2:3 rectangular': RectangleHorizontal }
 const guides = []
 const paths = import.meta.glob('../guides/*.json', { eager: true, import: 'default' })
 for (const data of Object.values(paths)) guides.push(buildGuide(data))
@@ -103,9 +105,7 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   guide = item
   $('title').textContent = item.title
   $('level').textContent = item.difficulty
-  const paperIcon = icon(
-    item.paper === 'Square' ? Square : item.paper === 'Right triangle' ? TriangleRight : RectangleVertical,
-  )
+  const paperIcon = icon(paperIcons[item.paper] ?? RectangleVertical)
   paperIcon.id = 'size-icon'
   $('size-icon').replaceWith(paperIcon)
   $('size').textContent = item.paper + ' paper'

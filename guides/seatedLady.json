@@ -1,0 +1,183 @@
+{
+  "id": "seatedLady",
+  "title": "Seated Lady",
+  "difficulty": "Intermediate",
+  "color": "#a04d74",
+  "paper": "2:3 rectangular",
+  "source": {
+    "page": 27
+  },
+  "steps": [
+    {
+      "title": "Mark the diagonals",
+      "description": "Lay a 2:3 rectangle white side up with the long edges horizontal. Bisect each corner, reopening the paper after every fold.",
+      "diagram": [
+        132,
+        164,
+        248
+      ]
+    },
+    {
+      "title": "Divide the corner angles",
+      "description": "At each corner, bring the long edge to the nearest diagonal. Pinch the new crease close to the corner and open it again.",
+      "diagram": [
+        391,
+        164,
+        248
+      ]
+    },
+    {
+      "title": "Bring in the left corners",
+      "description": "Fold the top left corner down and the bottom left corner up. Align the long edges with the two diagonal marks.",
+      "diagram": [
+        133,
+        359,
+        248
+      ]
+    },
+    {
+      "title": "Match the right side",
+      "description": "Repeat at the right end. A small white diamond should show between the four flaps.",
+      "diagram": [
+        391,
+        359,
+        249
+      ]
+    },
+    {
+      "title": "Fold the left third over",
+      "description": "Swing the short left edge to the right. Stop when it reaches the two places where the right flaps meet.",
+      "diagram": [
+        133,
+        546,
+        250
+      ]
+    },
+    {
+      "title": "Close the center",
+      "description": "Take the right half behind the model. Keep the short ends level as you flatten the stack.",
+      "diagram": [
+        394,
+        544,
+        247
+      ]
+    },
+    {
+      "title": "Line up the back flap",
+      "description": "Fold the projecting layer behind to match the front. Turn the model until the narrow end points up.",
+      "diagram": [
+        626,
+        544,
+        190
+      ]
+    },
+    {
+      "title": "Free the inside layers",
+      "description": "Ease the side pockets apart. The animation opens the sheet fully to show which four corners to pull free, then starts closing the center again.",
+      "diagram": [
+        232,
+        714,
+        241
+      ]
+    },
+    {
+      "title": "Draw out the corners",
+      "description": "Spread the four tips. Let the short diagonal creases tuck inward while the long edges rise together. Flatten the wide trapezoid.",
+      "diagram": [
+        526,
+        713,
+        261
+      ]
+    },
+    {
+      "title": "Lower the left points",
+      "description": "On each face, bring the upper left point down and across. The new crease starts at the lower left corner and slopes up to the right.",
+      "page": 28,
+      "diagram": [
+        135,
+        126,
+        285
+      ]
+    },
+    {
+      "title": "Mark the right tip",
+      "description": "Bisect the angle at the upper right on both faces. Reopen each fold and find where the crease crosses the sloping edge.",
+      "page": 28,
+      "diagram": [
+        382,
+        128,
+        258
+      ]
+    },
+    {
+      "title": "Swivel the layers",
+      "description": "Hold the right tip still. Bring the lower flap left as the top edge comes down. Let a small triangular pleat form between them on each face.",
+      "page": 28,
+      "diagram": [
+        618,
+        131,
+        257
+      ]
+    },
+    {
+      "title": "Turn up the lower tip",
+      "description": "Swing the lowest point up and left until the short edge at its base lies horizontal. Repeat on the back.",
+      "page": 28,
+      "diagram": [
+        146,
+        354,
+        260
+      ]
+    },
+    {
+      "title": "Start the cuffs",
+      "description": "Lift the small projecting point on each face. Fold it up at an angle to begin wrapping the layers around the wrist.",
+      "page": 28,
+      "diagram": [
+        377,
+        349,
+        249
+      ]
+    },
+    {
+      "title": "Flatten the cuffs",
+      "description": "Fold the raised tips back down, leaving a narrow cuff. Press both sides flat before shaping the feet.",
+      "page": 28,
+      "diagram": [
+        620,
+        350,
+        252
+      ]
+    },
+    {
+      "title": "Turn the feet back",
+      "description": "Bring the long right point to the left on each side. Leave a small, sharp tip above the white skirt.",
+      "page": 28,
+      "diagram": [
+        144,
+        595,
+        264
+      ]
+    },
+    {
+      "title": "Raise the arms and form the seat",
+      "description": "Tuck the back layer, then lift the lower flaps toward the white panel. Fold the blunt point behind to make the seat and narrow the foot.",
+      "page": 28,
+      "diagram": [
+        374,
+        594,
+        229
+      ]
+    },
+    {
+      "title": "Sit the figure upright",
+      "description": "Rotate clockwise until the back stands upright. Check that the hands rest above the skirt and the foot points up.",
+      "page": 28,
+      "diagram": [
+        632,
+        596,
+        203
+      ]
+    }
+  ]
+}
