@@ -164,7 +164,7 @@ function swivel(p, pivot, heading, delta, flap, select = () => true) {
   )
 }
 export function duck() {
-  const p = start(false, 45)
+  const p = start(true, 45)
   p.fold(...vertical(0), left, -180, undefined, 1, 'point')
   p.turn(over, 0.75, true)
   p.step([10, 15])
@@ -199,7 +199,10 @@ export function duck() {
   p.step(view)
   for (const s of both) p.fold(...horizontal(-0.293), down, 180 * s, (q) => !!q.back === s < 0, 0.85, 'wing')
   p.step([12, 15])
-  p.move((q) => (q.wing ? rotation(...horizontal(-0.293), q.back ? -18 : 18) : null))
+  // Ease the body apart about its spine. The neck crosses the spine,
+  // so only the part below it travels with the corresponding side.
+  p.divide(left, right)
+  p.move((q, [, y]) => (y < 0 ? rotation(O, X, q.back ? 12 : -12) : null))
   p.step([-18, 18])
   return p
 }

@@ -125,7 +125,8 @@
         521,
         304
       ],
-      "animation": "The tail is already narrow. Fold the head across the chest and back on a nearby crease, leaving the forepaws below the snout."
+      "animation": "The tail is already narrow. Fold the head across the chest and back on a nearby crease, leaving the forepaws below the snout.",
+      "animationTitle": "Pleat the head"
     },
     {
       "title": "Open the ears and blunt the nose",
@@ -136,7 +137,8 @@
         488,
         139
       ],
-      "animation": "Turn the top corner forward and back to form the ear seen in profile. Spread both sides of the nose around the point and reverse its tip down."
+      "animation": "Turn the top corner forward and back to form the ear seen in profile. Spread both sides of the nose around the point and reverse its tip down.",
+      "animationTitle": "Shape the ear and nose"
     },
     {
       "title": "Outside-reverse the tail tip",

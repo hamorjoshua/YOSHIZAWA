@@ -20,6 +20,10 @@ for (const file of readdirSync('guides').filter((name) => name.endsWith('.json')
         assert.ok(guide.source && step.animation.trim())
         assert.notEqual(step.animation.trim(), step.description.trim())
       }
+      if ('animationTitle' in step) {
+        assert.ok(step.animation && step.animationTitle.trim())
+        assert.notEqual(step.animationTitle.trim(), step.title.trim())
+      }
       if (guide.source) {
         const [x, y, w] = step.diagram
         assert.ok(x > 0 && x < 762 && y > 0 && y < 1050 && w > 0)

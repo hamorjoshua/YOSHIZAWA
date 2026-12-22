@@ -10,7 +10,7 @@
   "steps": [
     {
       "title": "Mark the diagonal",
-      "description": "Bring opposite corners together, crease the diagonal, then open the square.",
+      "description": "Start with a square, white side up. Bring the lower right corner to the upper left. Crease from bottom left to top right, then unfold.",
       "diagram": [
         103,
         244,
@@ -109,7 +109,7 @@
     },
     {
       "title": "Balance the duck",
-      "description": "Separate the bottom edges just enough to stand. Adjust the tail and check that the beak stays level.",
+      "description": "The duck is complete. To stand it up, ease the two bottom edges apart slightly, keeping the beak level.",
       "diagram": [
         631,
         601,

@@ -28,12 +28,13 @@
     },
     {
       "title": "Collapse the waterbomb base",
-      "description": "Open the folds to see the creases. Bring the two sides in together as the upper and lower edges meet to form a triangle.",
+      "description": "Reach between the layers at the bottom of the small square. Spread the two inner points apart as you bring the sides together. Flatten the triangle.",
       "diagram": [
         319,
         433,
         170
-      ]
+      ],
+      "animation": "Open the folds to see the creases. Bring the two sides in together as the upper and lower edges meet to form a triangle."
     },
     {
       "title": "Squash one corner",
@@ -74,7 +75,7 @@
     },
     {
       "title": "Find the diagonal",
-      "description": "Swing the left edge of the front flap to the right until the left corner reaches the centerline. Keep this fold in place.",
+      "description": "Fold one front flap to the right. Keep the new crease parallel to the lower left edge and bring the left corner to the centerline. Leave the flap folded.",
       "page": 36,
       "diagram": [
         435,
@@ -131,7 +132,8 @@
         593,
         230
       ],
-      "animation": "Bring the long front point up along the horizontal hinge. Leave the points beneath it hanging down."
+      "animation": "Bring the long front point up along the horizontal hinge. Leave the points beneath it hanging down.",
+      "animationTitle": "Raise the front point"
     },
     {
       "title": "Free the side points",
@@ -186,7 +188,8 @@
         425,
         164
       ],
-      "animation": "Fold the lower part of the face up just below the top edge, then back down a little higher. Leave a narrow band above the cheeks."
+      "animation": "Fold the lower part of the face up just below the top edge, then back down a little higher. Leave a narrow band above the cheeks.",
+      "animationTitle": "Pleat the face"
     },
     {
       "title": "Pleat the lower face",
@@ -197,7 +200,8 @@
         416,
         179
       ],
-      "animation": "Turn the very end of the beard up against the face. Center its point between the two slanting edges."
+      "animation": "Turn the very end of the beard up against the face. Center its point between the two slanting edges.",
+      "animationTitle": "Turn up the beard"
     },
     {
       "title": "Narrow the mask",

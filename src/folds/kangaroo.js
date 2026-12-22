@@ -79,11 +79,13 @@ function limbs(p, tip, angle, swing, hind) {
 }
 
 export function kangaroo() {
-  const p = new Paper(false, [left, down, right])
+  const p = new Paper(true, [left, down, right])
+  p.colorSideUp = true
   p.mark(O, down, left)
   p.turn(flip, 1, true)
   p.step(view, [[O, down]])
   for (const s of both) p.mark([s, 0], oppositeEdge(s), down)
+  p.turn(flip, 1, true)
   p.step(
     view,
     both.map((s) => [[s, 0], oppositeEdge(s)]),

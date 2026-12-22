@@ -9,6 +9,7 @@ const bend = { tag: 'long', x: -0.4, angle: 48 }
 const head = { tag: 'head', x: -0.515, angle: 40 }
 const crown = { tag: 'crown', x: -0.67, angle: -56 }
 const hinges = [tail, neck, bend, head, crown]
+const stance = 10
 const reflect = (point, { x, angle }, h = 1) => reversePoint(point, x, h * Math.tan(angle * rad))
 
 // From the central fold outward on either side, the tail is tucked in,
@@ -20,7 +21,8 @@ function layer(q) {
 
 function spread(p, action, pause) {
   const open = action === 'open',
-    close = action === 'close'
+    close = action === 'close',
+    stand = action === 'stand'
   const tilt = rotation(O, X, open || close ? 90 : 24)
   const motion = (q) => {
     const sequence = hinges.filter(({ tag }) => q[tag])
@@ -30,13 +32,13 @@ function spread(p, action, pause) {
       // the current opening angle. At full spread their projections
       // all coincide with the spine, so a new hinge can reverse there.
       const [x, y] = close ? [v[0], q.north ? v[1] : -v[1]] : old.reduce((w, r) => reflect(w, r), v)
-      const amount = open ? t : close ? 1 - t : 1 - Math.abs(1 - 2 * t)
-      const a = (amount * Math.PI) / 2
+      const amount = open || stand ? t : close ? 1 - t : 1 - Math.abs(1 - 2 * t)
+      const a = amount * (stand ? stance * rad : Math.PI / 2)
       const h = Math.cos(a)
       const start = [x, y * h, (q.north ? -1 : 1) * y * Math.sin(a)]
       const active = t > 0.5 ? sequence : old
       const point = active.reduceRight((w, r) => reflect(w, r, h), start)
-      return tilt(point, open || close ? amount : Math.sin(a))
+      return stand ? point : tilt(point, open || close ? amount : Math.sin(a))
     }
   }
   const stack = (ps) => {
@@ -48,7 +50,8 @@ function spread(p, action, pause) {
     const next = [...ps.filter((q) => !moving(q)), ...ps.filter(moving).reverse()]
     return next.sort((a, b) => layer(a) - layer(b))
   }
-  if (pause) p.moveThrough(motion, stack, pause)
+  if (stand) p.move(motion)
+  else if (pause) p.moveThrough(motion, stack, pause)
   else p.move(motion, open || close ? 1 : 1.9, stack)
 }
 
@@ -110,8 +113,16 @@ export function swan() {
   for (const s of both) p.fold(left, [0, -slope], down, 180 * s, (q) => !!q.north === s > 0, 1, 'slim')
   p.step(view)
   const base = [neck.x, 0]
-  p.mark(...vertical(base[0]), left)
-  p.step(view, [[base, [base[0], -0.8 * slope]]])
+  // Aim at the middle of the tail at the height of its tip. The tip
+  // and its target must be equidistant from the next neck pivot.
+  const reach = neck.x - left[0]
+  const drop = (1 - b) / 4
+  const run = reach + Math.sqrt(reach ** 2 - drop ** 2)
+  const skew = drop / run
+  const y = (-reach * slope) / (1 + slope * skew)
+  const mark = [base, [neck.x + skew * y, y]]
+  p.mark(...mark, left, 180)
+  p.step(view, [mark])
   const crease = axis(base, neck.angle)
   p.mark(...crease, left)
   p.step(view, [[base, along(base, neck.angle, 0.374)]])
@@ -141,16 +152,19 @@ export function swan() {
   for (const s of both) p.fold(...secondary, up, 180 * s, feather(s), 0.75, 'second')
   p.step(view)
   for (const s of both) p.fold(...wing, up, 180 * s, feather(s), 0.75, 'wing')
+  spread(p, 'stand')
   p.step([-17, 26])
   p.move((q) => {
     if (!q.wing) return
     const s = q.north ? 1 : -1
-    const lift = rotation(...wing, -s * 108)
+    // Both wing hinges now lie on the tilted side of the standing swan.
+    const lean = rotation(O, X, -s * stance)
+    const lift = rotation(...wing.map((v) => lean(flat(v))), -s * 108)
     if (!q.second) return lift
     // At rest the wing has turned through 180 degrees. Reflect the
     // secondary crease into that frame and let the tip trail the wing.
     const local = rotation(...wing, 180 * s)
-    const fan = rotation(...secondary.map(([x, y]) => local([x, y, 0])), -s * 70)
+    const fan = rotation(...secondary.map((v) => lean(local(flat(v)))), -s * 70)
     return (v, t) => lift(fan(v, t * t), t)
   })
   p.step([25, 25])

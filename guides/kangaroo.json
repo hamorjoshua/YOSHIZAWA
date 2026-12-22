@@ -19,7 +19,7 @@
     },
     {
       "title": "Bisect the sharp corners",
-      "description": "Bring each sloping edge up to the long edge in turn. Press the crease from its corner and open the paper again.",
+      "description": "Bring each sloping edge up to the long edge in turn. Crease and unfold each time. Turn the triangle over again so the colored side faces up.",
       "diagram": [
         307,
         145,
@@ -110,7 +110,7 @@
     },
     {
       "title": "Start the hind legs",
-      "description": "On the two long points facing right, bring the sloping edges toward the lower edges. Pinch the angle bisectors, stopping where the other creases meet them.",
+      "description": "On the long right point, crease the angle bisector through the top two layers only. Stop where the other creases meet it. Repeat on the back.",
       "page": 25,
       "diagram": [
         129,
@@ -168,7 +168,9 @@
         641,
         279,
         166
-      ]
+      ],
+      "animation": "Finish lifting the neck to the upper right. The animation keeps all four layers together as the neck settles flat.",
+      "animationTitle": "Finish raising the neck"
     },
     {
       "title": "Fold the head down",
@@ -209,7 +211,8 @@
         439,
         150
       ],
-      "animation": "Gather the layers at the top of the neck. Fold the narrow point back over the head to separate the ear from the muzzle."
+      "animation": "Gather the layers at the top of the neck. Fold the narrow point back over the head to separate the ear from the muzzle.",
+      "animationTitle": "Fold the ear flap"
     },
     {
       "title": "Set the head angle",
@@ -231,7 +234,8 @@
         604,
         188
       ],
-      "animation": "Bend the slender tip toward the muzzle. Keep the front of the face blunt, then turn the kangaroo back to face right."
+      "animation": "Bend the slender tip toward the muzzle. Keep the front of the face blunt, then turn the kangaroo back to face right.",
+      "animationTitle": "Shape the ear and muzzle"
     },
     {
       "title": "Stand the kangaroo",

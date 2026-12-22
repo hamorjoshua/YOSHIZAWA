@@ -255,6 +255,29 @@ test('the fish raises both tail points together before releasing the inner one',
   }
 })
 
+test('the swan marks the neck by touching the long point to the tail', () => {
+  const { uv, sample } = sheet('swan')
+  const neck = uv.findIndex(([x]) => x === -1)
+  const tail = uv.findIndex(([x]) => x === 1)
+  const point = sample(9, 0.5).vertices[neck]
+  near(point[2], 0)
+  assert.ok(layersAt(sample, 9, point).some(({ indices }) => indices.includes(tail)))
+  near(distance(sample(9, 1).vertices[neck], sample(9, 0).vertices[neck]), 0)
+})
+
+test('the duck and swan open both sides of the base for balance', () => {
+  for (const id of ['duck', 'swan']) {
+    const floor = contacts(id)
+    for (const sign of [-1, 1]) assert.ok(floor.some(([, , z]) => sign * z > 0.01), id)
+  }
+  // The swan's base is already open before the wings fan out.
+  const { sample } = sheet('swan')
+  const before = sample(21, 1).vertices
+  const after = sample(22, 1).vertices
+  for (const sign of [-1, 1])
+    assert.ok(before.some((p, i) => p[1] < -0.25 && sign * p[2] > 0.01 && distance(p, after[i]) < 1e-8))
+})
+
 test('the swan wraps the neck outside, reverses it inside and keeps the beak between the two sides', () => {
   const outside = ['far tip', 'back', 'front', 'near tip']
   const inside = ['back', 'far tip', 'near tip', 'front']
@@ -428,6 +451,14 @@ test('the nun rests on the hem with both feet projecting to the left', () => {
     'rear hem is lifted',
   )
   assert.ok(floor.filter(([x]) => x < -0.65).length >= 2, 'toe tips are lifted')
+})
+
+test('the kangaroo turns back to the colored side before forming the diamond', () => {
+  const { sample, uv } = sheet('kangaroo')
+  const corner = uv.findIndex(([x]) => x === -1)
+  near(sample(0, 1).vertices[corner][0], 1)
+  near(sample(1, 1).vertices[corner][0], -1)
+  assert.ok(sample(1, 1).faces.every((face) => face.white === 'front'))
 })
 
 test('the kangaroo stands on its tail and both feet', () => {

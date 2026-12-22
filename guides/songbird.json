@@ -154,7 +154,8 @@
         667,
         146
       ],
-      "animation": "Fold in the remaining sloping edges from the top point. Match the width of the lower half."
+      "animation": "Fold in the remaining sloping edges from the top point. Match the width of the lower half.",
+      "animationTitle": "Narrow the upper edges"
     },
     {
       "title": "Close the body",
@@ -196,7 +197,8 @@
         170,
         228
       ],
-      "animation": "Fold and reopen the end of each leg to mark matching ankle creases. Leave the leg tips extended."
+      "animation": "Fold and reopen the end of each leg to mark matching ankle creases. Leave the leg tips extended.",
+      "animationTitle": "Mark both ankles"
     },
     {
       "title": "Narrow the legs",
@@ -207,7 +209,8 @@
         170,
         228
       ],
-      "animation": "Fold both tips back at the marks. Keep the two folds aligned so the feet will be the same length."
+      "animation": "Fold both tips back at the marks. Keep the two folds aligned so the feet will be the same length.",
+      "animationTitle": "Fold the leg tips back"
     },
     {
       "title": "Lower the wings",

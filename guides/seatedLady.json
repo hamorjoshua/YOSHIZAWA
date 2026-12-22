@@ -46,7 +46,7 @@
     },
     {
       "title": "Fold the left third over",
-      "description": "Swing the short left edge to the right. Stop when it reaches the two places where the right flaps meet.",
+      "description": "Swing the short left edge to the right until it touches the right corner of the white diamond, where the two sloping edges meet.",
       "diagram": [
         133,
         546,
@@ -64,7 +64,7 @@
     },
     {
       "title": "Line up the back flap",
-      "description": "Fold the projecting layer behind to match the front. Turn the model until the narrow end points up.",
+      "description": "Fold the projecting layer behind to match the front. Turn the model a quarter turn so the narrow end points up and the long base is at the bottom.",
       "diagram": [
         626,
         544,
@@ -73,7 +73,7 @@
     },
     {
       "title": "Free the inside layers",
-      "description": "Turn the model a quarter turn so the long base is below you. Ease the side pockets apart and draw the trapped layers out until they stop. Keep the center folds in place.",
+      "description": "Keep the long base at the bottom. Ease the side pockets apart and draw the trapped layers out until they stop. Keep the center folds in place.",
       "diagram": [
         232,
         714,

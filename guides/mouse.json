@@ -10,7 +10,7 @@
   "steps": [
     {
       "title": "Mark the diagonal",
-      "description": "Bring opposite corners together, crease the diagonal, then open the square. Begin white side up.",
+      "description": "Start with a square, white side up. Bring the lower left corner to the upper right. Crease from top left to bottom right, then unfold.",
       "diagram": [
         96,
         264,

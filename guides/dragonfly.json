@@ -71,7 +71,8 @@
         712,
         181
       ],
-      "animation": "Hold the right side flat. Separate the layers at the left shoulder and ease the paper out from under the top flap. The animation opens the whole left half for clearance."
+      "animation": "Hold the right side flat. Separate the layers at the left shoulder and ease the paper out from under the top flap. The animation opens the whole left half for clearance.",
+      "animationTitle": "Open the left shoulder"
     },
     {
       "title": "Stretch the lower layer",
@@ -86,33 +87,38 @@
     },
     {
       "title": "Form the bird base",
-      "description": "Press the side creases together as you lift the free lower point to the top. Flatten the two sides of the new diamond.",
+      "description": "Squeeze the sides of the small square together. Lift its center while pinching the mountain folds, then flatten the diamond into a bird base.",
       "page": 42,
       "diagram": [
         308,
         150,
         212
-      ]
+      ],
+      "animation": "Press the side creases together as you lift the free lower point to the top. Flatten the two sides of the new diamond.",
+      "animationTitle": "Lift the lower point"
     },
     {
       "title": "Close the first half",
-      "description": "Turn the packet and swing the loose page over the center. Stack the layers of the bird base on the left.",
+      "description": "Swing all the layers of the new bird base to the left like pages of a book. Keep the same face up.",
       "page": 42,
       "diagram": [
         495,
         123,
         180
-      ]
+      ],
+      "animation": "Turn the packet and swing the loose page over the center. Stack the layers of the bird base on the left.",
+      "animationTitle": "Turn and close the packet"
     },
     {
       "title": "Repeat on the right",
-      "description": "Open the right pocket, draw out the lower point and lift it to make a matching bird base. Close the pages and turn over. Keep the split edges facing you.",
+      "description": "Repeat steps 7–10 on the right to form the second bird base. Close its layers to the right, then turn the whole model over.",
       "page": 42,
       "diagram": [
         681,
         123,
         172
-      ]
+      ],
+      "animation": "Open the right pocket, draw out the lower point and lift it to make a matching bird base. Close the pages and turn over. Keep the split edges facing you."
     },
     {
       "title": "Turn the first page",
@@ -136,13 +142,14 @@
     },
     {
       "title": "Raise the first wing",
-      "description": "Bring the last page back to the left. As it closes, guide the lower point between the layers and out to the left. Aim the tip slightly above horizontal.",
+      "description": "Swing one layer from right to left. At the same time, pinch the three converging creases into an upward rabbit ear. The wing should point left just above horizontal.",
       "page": 42,
       "diagram": [
         487,
         413,
         235
-      ]
+      ],
+      "animation": "Bring the last page back to the left. As it closes, guide the lower point between the layers and out to the left. Aim the tip slightly above horizontal."
     },
     {
       "title": "Shape the first wing root",
@@ -153,7 +160,8 @@
         411,
         221
       ],
-      "animation": "Fold the sharp end of the wing back on a slant. Keep the bend short so the wing still projects well beyond the body."
+      "animation": "Fold the sharp end of the wing back on a slant. Keep the bend short so the wing still projects well beyond the body.",
+      "animationTitle": "Shape the first wingtip"
     },
     {
       "title": "Expose the second wing",
@@ -164,7 +172,8 @@
         695,
         218
       ],
-      "animation": "Fold in the exposed left corner at the wing root. On the right flap, bring the long lower edge inward on a crease starting at the bottom point."
+      "animation": "Fold in the exposed left corner at the wing root. On the right flap, bring the long lower edge inward on a crease starting at the bottom point.",
+      "animationTitle": "Narrow the wing root"
     },
     {
       "title": "Reverse the second wing",
@@ -186,7 +195,8 @@
         690,
         223
       ],
-      "animation": "Fold the new tip inward at the opposite slant. Line it up with the end of the first wing."
+      "animation": "Fold the new tip inward at the opposite slant. Line it up with the end of the first wing.",
+      "animationTitle": "Shape the second wingtip"
     },
     {
       "title": "Flatten the wing layer",
@@ -197,7 +207,8 @@
         690,
         223
       ],
-      "animation": "Turn up the small outer corner of the lower wing. Press the new edge flat, leaving the two wings separate."
+      "animation": "Turn up the small outer corner of the lower wing. Press the new edge flat, leaving the two wings separate.",
+      "animationTitle": "Turn up the lower corner"
     },
     {
       "title": "Complete both wing pairs",
@@ -239,7 +250,8 @@
         356,
         232
       ],
-      "animation": "Fold the exposed edge inward from the very top to the base of the wing. Stop at the wing crease so the wing stays flat."
+      "animation": "Fold the exposed edge inward from the very top to the base of the wing. Stop at the wing crease so the wing stays flat.",
+      "animationTitle": "Fold the shoulder edge"
     },
     {
       "title": "Narrow the body",
@@ -271,7 +283,8 @@
         587,
         225
       ],
-      "animation": "Bring the two long upper edges toward the center. Let the little triangles at the shoulders lie flat against the body."
+      "animation": "Bring the two long upper edges toward the center. Let the little triangles at the shoulders lie flat against the body.",
+      "animationTitle": "Narrow the upper body"
     },
     {
       "title": "Finish the body and wingtips",
@@ -282,7 +295,8 @@
         587,
         229
       ],
-      "animation": "The wing ends are already folded. Fold the upper point behind just above the wings, then back up on a parallel crease. Pinch the narrow band flat."
+      "animation": "The wing ends are already folded. Fold the upper point behind just above the wings, then back up on a parallel crease. Pinch the narrow band flat.",
+      "animationTitle": "Fold the body behind"
     },
     {
       "title": "Widen the head",
@@ -293,7 +307,8 @@
         775,
         144
       ],
-      "animation": "Bend the tip forward and open it again. Place the crease about a third of the way up from the neck pleat to the tip."
+      "animation": "Bend the tip forward and open it again. Place the crease about a third of the way up from the neck pleat to the tip.",
+      "animationTitle": "Mark the head crease"
     },
     {
       "title": "Shorten the head",
@@ -315,7 +330,8 @@
         787,
         135
       ],
-      "animation": "Turn the two small corners of the head behind on matching diagonals. Leave a short straight edge between them."
+      "animation": "Turn the two small corners of the head behind on matching diagonals. Leave a short straight edge between them.",
+      "animationTitle": "Fold back the eye corners"
     },
     {
       "title": "Lift the four wings",

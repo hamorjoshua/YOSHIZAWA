@@ -45,67 +45,77 @@
       ]
     },
     {
-      "title": "Pleat the tail",
-      "description": "Bend the right point down and back out in a short pleat. Turn its tip up for now. Swing both short points to the right, one on each face.",
+      "title": "Crimp the tail",
+      "description": "Swing both short flaps to the right, one on each face. Crimp the long right point with two parallel inside reverse folds. Outside-reverse the tail tip.",
       "diagram": [
         367,
         451,
         319
-      ]
+      ],
+      "animation": "Bend the right point down and back out in a short pleat. Turn its tip up for now. Swing both short points to the right, one on each face.",
+      "animationTitle": "Pleat the tail"
     },
     {
-      "title": "Lift the neck",
-      "description": "Raise the long left point until its back edge is vertical. Bend the ends of the two shorter flaps to start the feet.",
+      "title": "Raise the neck and start the feet",
+      "description": "Inside-reverse the long left point upward for the neck. Reverse the lower half of each short leg. Valley-fold the small tail corner and repeat on the back.",
       "diagram": [
         611,
         471,
         272
-      ]
+      ],
+      "animation": "Raise the long left point until its back edge is vertical. Bend the ends of the two shorter flaps to start the feet.",
+      "animationTitle": "Lift the neck"
     },
     {
       "title": "Set the legs and neck",
-      "description": "Swing the legs down together. Make a short pleat across the neck to lower the head. Open the temporary tuck at the end of the tail.",
+      "description": "Crimp the upright neck with two inside reverse folds. Valley-fold both legs down, then outside-reverse the tail.",
       "diagram": [
         92,
         610,
         166
-      ]
+      ],
+      "animation": "Swing the legs down together. Make a short pleat across the neck to lower the head. Open the temporary tuck at the end of the tail."
     },
     {
-      "title": "Narrow the collar",
-      "description": "Tuck the sloping left edge behind the neck. Keep the bottom of this fold just above the body.",
+      "title": "Narrow the neck",
+      "description": "Mountain-fold both neck edges into the model. Open and flatten the tiny triangular pockets that form where the neck meets the body.",
       "diagram": [
         230,
         611,
         126
-      ]
+      ],
+      "animation": "Tuck the sloping left edge behind the neck. Keep the bottom of this fold just above the body.",
+      "animationTitle": "Narrow the collar"
     },
     {
       "title": "Bend the head",
-      "description": "Fold the upper end of the neck to the left. Keep a short upright section above the collar.",
+      "description": "Reverse-fold the top of the neck to form the head. Mountain-fold the edge of one neck layer inward, leaving the other layer free.",
       "diagram": [
         332,
         611,
         119
-      ]
+      ],
+      "animation": "Fold the upper end of the neck to the left. Keep a short upright section above the collar."
     },
     {
       "title": "Point the bill forward",
-      "description": "Turn the long tip across the front so it projects horizontally to the left. Leave room for a small hook at the end.",
+      "description": "Outside-reverse the head so the bill points left. Valley-fold the remaining neck edge into the model.",
       "diagram": [
         429,
         615,
         112
-      ]
+      ],
+      "animation": "Turn the long tip across the front so it projects horizontally to the left. Leave room for a small hook at the end."
     },
     {
       "title": "Hook the beak",
-      "description": "Make a tiny back-and-forth pleat in the bill, then turn the very last point down to form a hook.",
+      "description": "Make two close reverse folds to crimp the bill. Reverse the last point downward to make the hook.",
       "diagram": [
         538,
         608,
         102
-      ]
+      ],
+      "animation": "Make a tiny back-and-forth pleat in the bill, then turn the very last point down to form a hook."
     },
     {
       "title": "Separate the feet",

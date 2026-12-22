@@ -99,24 +99,27 @@
       ]
     },
     {
-      "title": "Lift the doubled hem",
-      "description": "Open the two side folds for clearance. Double the bottom strip on its crease and lift it toward the triangular pockets.",
+      "title": "Tuck the flap into both pockets",
+      "description": "Lift the same flap as far as it will go. Slip its corners into the two triangular pockets under the sloping edges.",
       "page": 21,
       "diagram": [
         113,
         114,
         160
-      ]
+      ],
+      "animation": "Open the two side folds for clearance. Double the bottom strip on its crease and lift it toward the triangular pockets.",
+      "animationTitle": "Lift the doubled hem"
     },
     {
       "title": "Lock the back",
-      "description": "Press the doubled strip up against the triangle. Close the sides over it so both corners stay inside the pockets.",
+      "description": "Guide the flap the rest of the way into the pockets. Check that both corners are caught under the edges before pressing flat.",
       "page": 21,
       "diagram": [
         365,
         113,
         164
-      ]
+      ],
+      "animation": "Press the doubled strip up against the triangle. Close the sides over it so both corners stay inside the pockets."
     },
     {
       "title": "Turn to the brim side",
@@ -160,13 +163,14 @@
     },
     {
       "title": "Tuck the point",
-      "description": "Ease the brim away from the cap. Fold the top third of the little triangle behind, then fold the doubled tip down on the lower third.",
+      "description": "Work with just the top layer of the point. Fold it down in thirds and tuck the last third underneath the folded layers at the base of the triangle.",
       "page": 21,
       "diagram": [
         111,
         640,
         170
-      ]
+      ],
+      "animation": "Ease the brim away from the cap. Fold the top third of the little triangle behind, then fold the doubled tip down on the lower third."
     },
     {
       "title": "Lower the brim",

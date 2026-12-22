@@ -131,13 +131,14 @@
     },
     {
       "title": "Swing out the fins",
-      "description": "Separate the two narrow points inside the lower half. Reverse them out to the sides, keeping the front and back flaps in place.",
+      "description": "Separate the two narrow points at the bottom. Inside-reverse one out to each side, keeping the front and back flaps in place.",
       "page": 23,
       "diagram": [
         81,
         409,
         211
-      ]
+      ],
+      "animation": "Swing the two narrow points out from the bottom as flat flaps to start the pectoral fins."
     },
     {
       "title": "Shorten the nose",
@@ -171,13 +172,15 @@
     },
     {
       "title": "Angle the tail down",
-      "description": "Open the body. Reverse the tail down inside and the short point up outside. Park the short point against the body until step 21.",
+      "description": "Open the tail just enough to push its ridge down between the layers in an inside reverse fold. Close the sides around it.",
       "page": 23,
       "diagram": [
         123,
         612,
         232
-      ]
+      ],
+      "animation": "Open the body. Reverse the tail down inside and the short point up outside. Park the short point against the body until step 21.",
+      "animationTitle": "Reverse the tail and set the fin aside"
     },
     {
       "title": "Wrap the tail",
@@ -191,33 +194,37 @@
     },
     {
       "title": "Bring the tip up",
-      "description": "Turn the last section of the tail up and to the right around the outside. Align its long edge with the slope of the tail.",
+      "description": "Outside-reverse the tail tip upward. Open the tail flat, fold the tip up and close the sides around the new crease.",
       "page": 23,
       "diagram": [
         592,
         611,
         221
-      ]
+      ],
+      "animation": "Turn the last section of the tail up and to the right around the outside. Align its long edge with the slope of the tail."
     },
     {
       "title": "Shape the fins and tail",
-      "description": "Turn the tail tip back to the left. Raise the dorsal fin you set aside in step 18. Fold the sharp tips of both lower fins back.",
+      "description": "Outside-reverse the tail and the dorsal fin. Reverse the tips of both pectoral fins, then valley-fold the fins outward to opposite sides.",
       "page": 23,
       "diagram": [
         147,
         740,
         205
-      ]
+      ],
+      "animation": "Turn the tail tip back to the left. Raise the dorsal fin you set aside in step 18. Fold the sharp tips of both lower fins back."
     },
     {
-      "title": "Spread the fins",
-      "description": "Ease the two pectoral fins out to opposite sides. Check that the dorsal fin points up and the tail flares away from the body.",
+      "title": "Check the finished shark",
+      "description": "Check the finished shark. The dorsal fin should stand up, the tail should flare out and the two pectoral fins should extend to the sides.",
       "page": 23,
       "diagram": [
         495,
         730,
         293
-      ]
+      ],
+      "animation": "Ease the two pectoral fins out to opposite sides. Check that the dorsal fin points up and the tail flares away from the body.",
+      "animationTitle": "Spread the fins"
     }
   ]
 }

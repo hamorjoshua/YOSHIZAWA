@@ -109,21 +109,32 @@ try {
 // Keep the selected wording as the reader steps through a guide. Changing
 // it leaves the paper, playback position and camera alone.
 let showVariation = false
+function stepTitle(step) {
+  return showVariation && step.animationTitle ? step.animationTitle : step.title
+}
 function instructions() {
   const step = current()
   $('wording').hidden = !step.animation
   $('bookFold').setAttribute('aria-pressed', String(!showVariation))
   $('variation').setAttribute('aria-pressed', String(showVariation))
+  $('action').textContent = stepTitle(step)
   $('text').textContent = showVariation && step.animation ? step.animation : step.description
 }
-$('bookFold').onclick = () => {
-  showVariation = false
+function labelSteps() {
+  const buttons = $('steps').children
+  guide.steps.forEach((step, i) => {
+    const title = stepTitle(step)
+    buttons[i].title = title
+    buttons[i].setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + title)
+  })
+}
+function setWording(variation) {
+  showVariation = variation
+  labelSteps()
   instructions()
 }
-$('variation').onclick = () => {
-  showVariation = true
-  instructions()
-}
+$('bookFold').onclick = () => setWording(false)
+$('variation').onclick = () => setWording(true)
 const book = setupBook(guides, openGuide)
 function openGuide(item, at = saved[item.id] ?? 0) {
   $('library').close()
@@ -143,13 +154,12 @@ function openGuide(item, at = saved[item.id] ?? 0) {
       number.textContent = i + 1
       const thumb = document.createElement('canvas')
       button.append(number, thumb)
-      button.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + step.title)
-      button.title = step.title
       button.onclick = () => jump(i)
       draw(thumb, step, item.color, undefined, { width: 105, height: 72, margin: 0.9 })
       return button
     }),
   )
+  labelSteps()
   jump(at, true)
 }
 for (const item of guides) {
@@ -174,7 +184,6 @@ function jump(n, immediate = false, advance = false) {
   }
   const step = current()
   $('count').textContent = 'Step ' + (index + 1) + ' of ' + total
-  $('action').textContent = step.title
   instructions()
   $('prev').disabled = index === 0
   const last = index === total - 1
