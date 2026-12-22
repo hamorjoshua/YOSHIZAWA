@@ -8,6 +8,7 @@ import {
   Minimize,
   RectangleVertical,
   Square,
+  TriangleRight,
   Plus,
   Minus,
   RotateCcw,
@@ -102,7 +103,9 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   guide = item
   $('title').textContent = item.title
   $('level').textContent = item.difficulty
-  const paperIcon = icon(item.paper === 'Square' ? Square : RectangleVertical)
+  const paperIcon = icon(
+    item.paper === 'Square' ? Square : item.paper === 'Right triangle' ? TriangleRight : RectangleVertical,
+  )
   paperIcon.id = 'size-icon'
   $('size-icon').replaceWith(paperIcon)
   $('size').textContent = item.paper + ' paper'

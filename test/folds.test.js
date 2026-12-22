@@ -13,14 +13,36 @@ const models = readdirSync('guides')
   .filter((name) => name.endsWith('.json'))
   .map((name) => name.slice(0, -5))
   .filter(sheet)
+// Use boundary functions independent of the fold programs. Each is
+// 1 on the rim and less than 1 everywhere inside the starting sheet.
+const square = {
+  paper: 'Square',
+  area: 2,
+  perimeter: 4 * Math.SQRT2,
+  onSheet: ([x, y]) => Math.abs(x) + Math.abs(y),
+}
+const outlines = {
+  cap: {
+    paper: '1:2 rectangular',
+    area: 8,
+    perimeter: 12,
+    onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y) / 2),
+  },
+  kangaroo: {
+    paper: 'Right triangle',
+    area: 1,
+    perimeter: 2 + 2 * Math.SQRT2,
+    onSheet: ([x, y]) => Math.max(1 + y, Math.abs(x) - y),
+  },
+  rocket: { paper: 'Square', area: 4, perimeter: 8, onSheet: ([x, y]) => Math.max(Math.abs(x), Math.abs(y)) },
+}
 for (const id of models) {
   const guide = load(id)
   const { uv, faces, keys, sample } = sheet(id)
-  const rectangular = id === 'cap'
-  const onSheet = ([x, y]) =>
-    rectangular ? Math.max(Math.abs(x), Math.abs(y) / 2) : Math.abs(x) + Math.abs(y)
-  test(id + ' preserves the area and four edges of its original sheet', () => {
-    assert.equal(guide.paper, rectangular ? '1:2 rectangular' : 'Square')
+  const outline = outlines[id] ?? square
+  const { onSheet } = outline
+  test(id + ' preserves the area and boundary of its original sheet', () => {
+    assert.equal(guide.paper, outline.paper)
     let area = 0,
       perimeter = 0
     for (const { indices, borders } of faces) {
@@ -37,8 +59,8 @@ for (const id of models) {
         }
       })
     }
-    near(area, rectangular ? 8 : 2)
-    near(perimeter, rectangular ? 12 : 4 * Math.SQRT2)
+    near(area, outline.area)
+    near(perimeter, outline.perimeter)
     for (const p of sample(0, 0).vertices) near(p[2], 0)
   })
   test(id + ' has compatible hinges and rigid panels on every action', () => {
@@ -107,6 +129,32 @@ for (const id of models) {
     }
   })
 }
+function contacts(id) {
+  const { vertices } = load(id).steps.at(-1)
+  const floor = Math.min(...vertices.map(([, y]) => y))
+  return vertices.filter(([, y]) => y - floor < 1e-8)
+}
+
+test('the kangaroo stands on its tail and both feet', () => {
+  const points = contacts('kangaroo')
+  const stance = (side) => points.filter(([, , z]) => (Math.abs(z) < 1e-8 ? !side : Math.sign(z) === side))
+  for (const side of [-1, 0, 1]) {
+    const xs = stance(side).map(([x]) => x)
+    assert.ok(Math.max(...xs) - Math.min(...xs) > 0.09, 'missing flat contact on side ' + side)
+  }
+})
+
+test('the rocket stands on four separate tips surrounding the center', () => {
+  const feet = contacts('rocket')
+  assert.equal(feet.length, 4)
+  const corners = new Set()
+  for (const [x, , z] of feet) {
+    assert.ok(Math.abs(x) > 0.1 && Math.abs(z) > 0.1)
+    corners.add([Math.sign(x), Math.sign(z)].join(','))
+  }
+  assert.equal(corners.size, 4)
+})
+
 test('one half rotates through 90 degrees and meets the stationary half without welding', () => {
   const p = new Paper()
   p.fold(...vertical(0), [1, 0])
