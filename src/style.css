@@ -1127,3 +1127,206 @@ small,
     display: none;
   }
 }
+
+/* The model shelf and technique shelf share a viewer and a library. */
+#library .bar {
+  border: 0;
+  padding-bottom: 10px;
+}
+.categories {
+  display: flex;
+  flex: none;
+  margin: 0 28px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #efede6;
+}
+.categories button {
+  flex: 1;
+  min-height: 36px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.categories [aria-pressed="true"] {
+  background: var(--shell);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #35312420;
+  border-radius: 9px;
+}
+#familyList {
+  padding-top: 18px;
+}
+#families canvas {
+  height: clamp(55px, 9vh, 88px);
+}
+#families button {
+  gap: 3px;
+  padding: 10px 6px 12px;
+}
+#familyMeta svg {
+  color: var(--red);
+}
+#loop {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--sub);
+}
+#loop[aria-pressed="true"] {
+  color: #b7311d;
+  background: #fce8e1;
+}
+#transport:has(#loop:not([hidden])) {
+  padding-right: 5px;
+  gap: 7px;
+}
+#landmarks {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+#landmarks button {
+  border: 1px solid var(--line);
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+#landmarks button[aria-current] {
+  color: #b7311d;
+  background: #fff1ea;
+  border-color: #edb2a6;
+}
+#steps.examples {
+  grid-auto-columns: 1fr;
+}
+#steps.examples button {
+  aspect-ratio: auto;
+  max-height: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  font-size: 15px;
+  height: clamp(74px, 10vh, 100px);
+}
+#steps.examples canvas {
+  position: static;
+  width: min(38%, 112px);
+  height: 100%;
+}
+@media (max-width: 900px) {
+  #familyMeta {
+    font-size: 13px;
+  }
+  #steps.examples button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  .categories {
+    margin-inline: 18px;
+  }
+  #familyMeta > :not(#purpose) {
+    display: none;
+  }
+  #steps.examples {
+    gap: 7px;
+  }
+  #steps.examples button {
+    flex-direction: column;
+    font-size: 12px;
+    line-height: 1.12;
+    gap: 3px;
+    padding: 4px;
+    height: 85px;
+    justify-content: flex-start;
+  }
+  #steps.examples canvas {
+    width: 74%;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  #landmarks {
+    display: flex;
+    margin-top: 8px;
+    gap: 5px;
+  }
+  #landmarks button {
+    padding: 0 9px;
+    font-size: 12px;
+    min-height: 33px;
+  }
+  #landmarks #checkpoint {
+    flex: 1;
+  }
+}
+@media (max-width: 365px), (max-height: 710px) and (max-width: 700px) {
+  #steps.examples button {
+    font-size: 11px;
+    height: 68px;
+  }
+  #steps.examples canvas {
+    height: 29px;
+  }
+  #landmarks button {
+    padding-inline: 5px;
+  }
+  #transport:has(#loop:not([hidden])) {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 640px) and (orientation: portrait) {
+  body:has(#steps.examples):not(.focus) header {
+    height: calc(50px + var(--safe-top));
+  }
+  body:has(#steps.examples):not(.focus) #stage {
+    min-height: 228px;
+  }
+  .instructions:has(#steps.examples) .content {
+    row-gap: 6px;
+    padding-block: 8px calc(6px + var(--safe));
+  }
+  .instructions:has(#steps.examples) h2 {
+    font-size: 19px;
+  }
+  #landmarks {
+    margin-top: 5px;
+  }
+  #steps.examples button {
+    min-height: 0;
+    height: 59px;
+    padding: 3px;
+    gap: 1px;
+  }
+  #steps.examples canvas {
+    height: 24px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #steps.examples button {
+    height: 80px;
+    font-size: 11px;
+  }
+  #steps.examples canvas {
+    height: 29px;
+  }
+}
+
+@container (height < 255px) {
+  #expand,
+  #views {
+    top: 9px;
+  }
+  #tools {
+    gap: 4px;
+  }
+  #tools button {
+    height: 34px;
+    min-height: 34px;
+  }
+  #transport {
+    bottom: 9px;
+  }
+}

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fcfbf8" />
     <meta
       name="description"
-      content="Fold along in 3D. Turn each origami step in your hands and inspect the original diagrams."
+      content="Study origami fold families in 3D or follow a complete model, one step at a time."
     />
     <link rel="icon" href="./crane.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -32,9 +32,12 @@
         </div>
         <div class="identity">
           <h1 id="title"></h1>
-          <div class="meta">
+          <div class="meta" id="modelMeta">
             <i id="difficulty" data-icon="ChartNoAxesColumnIncreasing"></i><span id="level"></span><b></b
             ><i id="size-icon"></i><span id="size"></span>
+          </div>
+          <div class="meta" id="familyMeta" hidden>
+            <i data-icon="Layers"></i><span>Fold family</span><b></b><span id="purpose"></span>
           </div>
         </div>
         <button class="float" id="expand" title="Focus mode" aria-label="Focus mode" aria-pressed="false">
@@ -67,6 +70,9 @@
             aria-controls="paper"
           />
           <span id="progress" aria-hidden="true">0%</span>
+          <button id="loop" aria-label="Loop example" title="Loop example" aria-pressed="false" hidden>
+            <i data-icon="Repeat"></i>
+          </button>
         </div>
       </section>
       <section class="instructions" aria-label="Folding instructions">
@@ -77,6 +83,11 @@
               <h2 id="action"></h2>
             </div>
             <p id="text"></p>
+            <div id="landmarks" role="group" aria-label="Pause at a key position" hidden>
+              <button id="begin">Start</button>
+              <button id="checkpoint"></button>
+              <button id="finish">Finish</button>
+            </div>
             <div class="sources">
               <div id="wording" role="group" aria-label="Folding instructions" hidden>
                 <button id="bookFold" aria-controls="action text steps" aria-pressed="true">Book fold</button>
@@ -96,12 +107,19 @@
         </div>
       </section>
     </main>
-    <dialog id="library">
+    <dialog id="library" aria-labelledby="libraryTitle">
       <div class="bar">
-        <h2>Library</h2>
+        <h2 id="libraryTitle">Library</h2>
         <button data-close aria-label="Close library"><i data-icon="X"></i></button>
       </div>
-      <div class="scroll">
+      <div class="categories" role="group" aria-label="Library category">
+        <button id="showFamilies" aria-controls="familyList" aria-pressed="true">Fold families</button>
+        <button id="showModels" aria-controls="modelList" aria-pressed="false">Models</button>
+      </div>
+      <div class="scroll" id="familyList">
+        <div class="guide-grid" id="families"></div>
+      </div>
+      <div class="scroll" id="modelList" hidden>
         <h3>Reference book</h3>
         <button id="book">
           <i data-icon="BookOpen"></i
@@ -111,7 +129,7 @@
         <p id="bookHint"></p>
         <h3>Flowers</h3>
         <div class="guide-grid" id="flowers"></div>
-        <h3>Other 3D guides</h3>
+        <h3>Other models</h3>
         <div class="guide-grid" id="guides"></div>
       </div>
     </dialog>
@@ -121,9 +139,16 @@
         <button data-close aria-label="Close help"><i data-icon="X"></i></button>
       </div>
       <div class="scroll">
+        <h3>Practice a fold</h3>
+        <p>
+          Choose Fold families in Library. Each example starts with the paper ready for one maneuver.
+          Tap the middle cue between Start and Finish to inspect the hardest part from any angle.
+          Turn on Loop beside the slider and press Play fold to repeat the example. Use the thumbnails
+          to compare variations.
+        </p>
         <h3>Watch a fold</h3>
         <p>
-          Each fold opens at 0%. Choose Play fold to start or replay it. Next step plays the next fold
+          Each fold opens at 0%. Choose Play fold to start or replay it. Next step or Next example plays the next fold
           automatically unless you prefer reduced motion. Drag the slider to pause and inspect any point.
           You can rotate and zoom throughout. Complex folds simplify some hidden layers.
         </p>
@@ -134,7 +159,7 @@
         </p>
         <h3>Follow a guide</h3>
         <p>
-          Pick a model in Library. Tap step 1 to start, or choose any thumbnail. Your last step is saved on
+          Choose Models in Library. Tap step 1 to start, or choose any thumbnail. Your last step is saved on
           this device. Use the book link on Lang’s models to compare with the original diagrams. Choose Fit to
           see the whole page. Most models use a square. For Cap use a 1:2 rectangle. For Kangaroo and Songbird cut a square
           diagonally and use one half. For Seated Lady use a horizontal 2:3 rectangle. Nun starts with a

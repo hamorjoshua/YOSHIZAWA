@@ -2,11 +2,31 @@
 
 [<img src="public/icon-192.png" width="96" height="96" alt="Open Yoshizawa">](https://hamorjoshua.github.io/YOSHIZAWA/)
 
-An installable origami viewer. Drag the paper to turn it, pinch or scroll to zoom, and slide with two fingers or Shift-drag to pan. Double-tap to reset. Choose a step from the strip or use the arrow keys. The last step for each guide stays on this device.
+An installable origami viewer with short fold exercises and complete models. Drag the paper to turn it, pinch or scroll to zoom, and slide with two fingers or Shift-drag to pan. Double-tap to reset. Choose a step from the strip or use the arrow keys. The last step for each guide stays on this device.
 
 Each fold opens at 0%. Opening a guide, selecting a thumbnail or using **Previous** shows the paper before the fold. Choose **Play fold** to start or replay it. **Next step** plays the next fold automatically unless your device prefers reduced motion. Drag the slider to pause at any point, then choose **Resume**. Rotation, zoom and pan also work while playing and in focus mode. Space toggles playback in the viewer. When the slider has focus, arrow keys scrub within a step.
 
-The opening pose previews the traditional Paper Crane. Choose it from Library to start at the beginning. Guides with diagram links follow the numbering in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
+## Fold families
+
+First-time visitors start with a rabbit ear on half a square. In **Library → Fold families**, choose one of nine techniques. Each example begins with the paper already prepared. Tap **Start**, the named middle cue, or **Finish** to pause at a key position. Turn on **Loop** beside the slider to repeat a seven-second example with a short pause at the end. The camera stays under your control.
+
+| Family | Examples in practice order |
+| --- | --- |
+| Rabbit ear | Symmetric triangle, off-center triangle, mirrored pair |
+| Squash fold | Square pocket, narrow pocket, spread squash |
+| Petal fold | Long petal, short petal, four petals |
+| Swivel fold | Single pivot, linked layers |
+| Reverse fold | Inside reverse, outside reverse, nested reverses |
+| Crimp fold | Angled crimp, mirrored crimp |
+| Sink fold | Square base, pleated crown |
+| Unsink | Square base, pleated crown |
+| Stretch fold | Bird base, double bird base |
+
+Use the example thumbnails to compare variations. **Next example** plays the next exercise unless your device prefers reduced motion. **Next family** opens the next topic. Each family and each model saves its own position. A return visit opens the last guide used.
+
+## Models
+
+Choose **Library → Models** to find all 22 complete 3D guides and the optional reference book. Guides with diagram links follow the numbering in Robert J. Lang’s *The Complete Book of Origami* (Dover, 1988).
 
 | Guide | Printed pages | 3D steps |
 | --- | --- | ---: |
@@ -28,11 +48,11 @@ The opening pose previews the traditional Paper Crane. Choose it from Library to
 | Dragonfly | 34–36 | 31 |
 | Bald Eagle | 37–40 | 31 |
 
-**Library → Other 3D guides → Penguin** follows the 28 numbered steps on printed pages 108–113. Start with a black and white square, white side up. A 10-inch square makes a bird about 6 inches tall. The guide works offline without a PDF.
+**Library → Models → Other models → Penguin** follows the 28 numbered steps on printed pages 108–113. Start with a black and white square, white side up. A 10-inch square makes a bird about 6 inches tall. The guide works offline without a PDF.
 
 Use **Book fold** for the beak pocket, body pleats, tail and foot tucks. The **3D variation** reopens the top corner to make a long kite, forms the two beak tips with a crimp and turns out each toe for balance.
 
-**Library → Flowers** has three independent guides adapted from James Minoru Sakoda’s chapter “Beginning Lessons on Paper Folding.” Each starts with a square and saves its own step. The page numbers refer to the printed pages. No PDF is needed.
+**Library → Models → Flowers** has three independent guides adapted from James Minoru Sakoda’s chapter “Beginning Lessons on Paper Folding.” Each starts with a square and saves its own step. The page numbers refer to the printed pages. No PDF is needed.
 
 | Flower | Printed pages | 3D steps |
 | --- | --- | ---: |
@@ -42,7 +62,7 @@ Use **Book fold** for the beak pocket, body pleats, tail and foot tucks. The **3
 
 For Lily with a White Center, use a square with a white reverse. The animation sinks the middle and uses white markings to show where the small folded points appear. Follow **Book fold** for the short flaps, the stem opening and the white points. Both frog-base flowers open opposite petals together in 3D.
 
-**Library → Other 3D guides → Sea Lion** follows the 39 diagrams on printed pages 44–47. Begin with a square and keep the long spine at the top once you close the strip. The guide works offline without a PDF.
+**Library → Models → Other models → Sea Lion** follows the 39 diagrams on printed pages 44–47. Begin with a square and keep the long spine at the top once you close the strip. The guide works offline without a PDF.
 
 Use **Book fold** for the central pleats, pocket folds and final shaping by hand. The **3D variation** folds the front flippers together using two rabbit ears, keeps the body flat and spreads the four flippers to the same height.
 
@@ -92,7 +112,7 @@ GitHub Actions tests pull requests and publishes the standard build to [GitHub P
 
 ## Link a personal copy
 
-The standard build includes the index and original 3D geometry. Open **Library → The Complete Book of Origami** to select the matching 161-page PDF once in the browser. It stays in local Cache Storage. Clearing site data removes the link and saved steps. A scan with a different page order or cropping will give incorrect diagram positions.
+The standard build includes the index and original 3D geometry. Open **Library → Models → The Complete Book of Origami** to select the matching 161-page PDF once in the browser. It stays in local Cache Storage. Clearing site data removes the link and saved steps. A scan with a different page order or cropping will give incorrect diagram positions.
 
 For a personal offline build, supply an absolute path to a private copy at build time.
 
@@ -102,6 +122,12 @@ npm run preview -- --outDir private-build
 ```
 
 Keep this build private. It contains the whole PDF and caches it on the client. Never put a book in `public/`. No API server or in-app conversion is required.
+
+## Add a fold exercise
+
+In `src/folds/families.js`, give the family a stable ID prefixed with `fold-` and each example a title, instructions, motion source, pause fraction and cue. The source array gives the sheet ID, first step and optional last step (both one-based, inclusive). An optional fourth number limits the final step to that many actions. For example, `['kangaroo', 5, 6, 1]` stops after the rabbit ears close, before the model turns over. Set `backwards` to retrace a fold, `view` for a fixed initial camera angle or `poster` for an alternate thumbnail time.
+
+For a new exercise, add a compiled sheet to `src/folds/practice.js`. Use the same panel and hinge rules as a full model. The tests include practice sheets in the collision, rigidity and continuity checks. Run `node --test test/families.test.js` for a quick check of the example catalogue and `npm test` for the full suite.
 
 ## Add a model
 

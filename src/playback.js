@@ -5,6 +5,8 @@ export function playback(onSeek, playIcon, pauseIcon) {
   const slider = document.getElementById('scrub')
   const progress = document.getElementById('progress')
   const bar = document.getElementById('transport')
+  const loop = document.getElementById('loop')
+  loop.onclick = () => loop.setAttribute('aria-pressed', loop.getAttribute('aria-pressed') !== 'true')
   let time = 0,
     request,
     duration
@@ -37,13 +39,19 @@ export function playback(onSeek, playIcon, pauseIcon) {
       onSeek(time, false)
       return
     }
-    const start = time === 1 ? 0 : time
+    let start = time === 1 ? 0 : time
     let offset
     function tick(now) {
       offset ??= now
       const t = Math.min(1, start + (now - offset) / duration)
-      request = t < 1 ? requestAnimationFrame(tick) : undefined
-      set(t, !!request)
+      const repeat = !loop.hidden && loop.getAttribute('aria-pressed') === 'true'
+      request = t < 1 || repeat ? requestAnimationFrame(tick) : undefined
+      // Hold the landing long enough to see the final layer order.
+      if (t === 1 && repeat && now - offset > duration * (1 - start) + 900) {
+        start = 0
+        offset = now
+      }
+      if (t !== 1 || time !== 1 || !request) set(t, !!request)
     }
     request = requestAnimationFrame(tick)
     set(start, true)
@@ -67,6 +75,10 @@ export function playback(onSeek, playIcon, pauseIcon) {
     dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] })
   return {
     toggle,
+    seek(t) {
+      pause()
+      set(t, false)
+    },
     load(available, autoplay, ms = 3200) {
       pause()
       bar.hidden = !available
