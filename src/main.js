@@ -2,6 +2,8 @@ import './style.css'
 import {
   createElement,
   LibraryBig,
+  Layers,
+  Repeat,
   CircleHelp,
   ChartNoAxesColumnIncreasing,
   Maximize,
@@ -28,6 +30,7 @@ import {
 } from 'lucide'
 import { playback } from './playback.js'
 import { createFold, buildGuide } from './folds/index.js'
+import { families } from './folds/families.js'
 import { frameFold } from './folds/frame.js'
 import { prepare, draw, orbit, angles, fitView } from './render.js'
 import { gestures, scaleAt } from './gestures.js'
@@ -36,6 +39,8 @@ import { setupBook } from './reader.js'
 const $ = (id) => document.getElementById(id)
 const icons = {
   LibraryBig,
+  Layers,
+  Repeat,
   CircleHelp,
   ChartNoAxesColumnIncreasing,
   Maximize,
@@ -68,7 +73,18 @@ for (const dialog of document.querySelectorAll('dialog'))
     )
       dialog.close()
   }
-$('browse').onclick = () => $('library').showModal()
+function category(practice) {
+  $('showFamilies').setAttribute('aria-pressed', practice)
+  $('showModels').setAttribute('aria-pressed', !practice)
+  $('familyList').hidden = !practice
+  $('modelList').hidden = practice
+}
+$('showFamilies').onclick = () => category(true)
+$('showModels').onclick = () => category(false)
+$('browse').onclick = () => {
+  category(isFamily())
+  $('library').showModal()
+}
 $('help').onclick = () => $('support').showModal()
 
 const paperIcons = {
@@ -77,23 +93,30 @@ const paperIcons = {
   'Equilateral triangle': Triangle,
   '2:3 rectangular': RectangleHorizontal,
 }
-const guides = []
+const models = []
 const paths = import.meta.glob('../guides/*.json', { eager: true, import: 'default' })
-for (const data of Object.values(paths)) guides.push(buildGuide(data))
-guides.sort((a, b) => (a.source?.page ?? 0) - (b.source?.page ?? 0))
+for (const data of Object.values(paths)) models.push(buildGuide(data))
+models.sort((a, b) => (a.source?.page ?? 0) - (b.source?.page ?? 0))
+const library = [...families, ...models]
 const current = () => guide.steps[index]
-let guide,
-  index,
-  camera,
-  frame,
-  settle,
-  preview = false
+const isFamily = () => families.includes(guide)
+const nextFamily = () => families[families.indexOf(guide) + 1]
+let guide, index, camera, frame, settle
 const canvas = $('paper')
 const identity = document.querySelector('.identity')
 let fold, pose, framing, fixedView
 const player = playback(seek, icon(Play), icon(Pause))
 function seek(t, moving) {
   pose = fold(t)
+  if (isFamily()) {
+    const at = Math.round(t * 1000)
+    const active =
+      at === 0 ? 'begin' : at === 1000 ? 'finish' : at === current().pause * 1000 ? 'checkpoint' : ''
+    for (const button of $('landmarks').children) {
+      if (button.id === active) button.setAttribute('aria-current', 'true')
+      else if (button.hasAttribute('aria-current')) button.removeAttribute('aria-current')
+    }
+  }
   Object.assign(camera, framing(t))
   if (!fixedView) camera.matrix = angles(...pose.view)
   if (player.playing) {
@@ -109,11 +132,16 @@ try {
 // Keep the selected wording as the reader steps through a guide. Changing
 // it leaves the paper, playback position and camera alone.
 let showVariation = false
+$('begin').onclick = () => player.seek(0)
+$('checkpoint').onclick = () => player.seek(current().pause)
+$('finish').onclick = () => player.seek(1)
 function stepTitle(step) {
   return showVariation && step.animationTitle ? step.animationTitle : step.title
 }
 function instructions() {
   const step = current()
+  $('landmarks').hidden = !isFamily()
+  if (isFamily()) $('checkpoint').textContent = step.cue
   $('wording').hidden = !step.animation
   $('bookFold').setAttribute('aria-pressed', String(!showVariation))
   $('variation').setAttribute('aria-pressed', String(showVariation))
@@ -125,7 +153,7 @@ function labelSteps() {
   guide.steps.forEach((step, i) => {
     const title = stepTitle(step)
     buttons[i].title = title
-    buttons[i].setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + title)
+    buttons[i].setAttribute('aria-label', (isFamily() ? 'Example ' : 'Step ') + (i + 1) + ': ' + title)
   })
 }
 function setWording(variation) {
@@ -135,7 +163,7 @@ function setWording(variation) {
 }
 $('bookFold').onclick = () => setWording(false)
 $('variation').onclick = () => setWording(true)
-const book = setupBook(guides, openGuide)
+const book = setupBook(models, openGuide)
 function openGuide(item, at = saved[item.id] ?? 0) {
   $('library').close()
   if (guide !== item) showVariation = false
@@ -143,11 +171,15 @@ function openGuide(item, at = saved[item.id] ?? 0) {
   $('title').textContent = item.title
   $('credit').hidden = !item.credit
   $('credit').textContent = item.credit ?? ''
-  $('level').textContent = item.difficulty
-  const paperIcon = icon(item.landscape ? RectangleHorizontal : (paperIcons[item.paper] ?? RectangleVertical))
-  paperIcon.id = 'size-icon'
-  $('size-icon').replaceWith(paperIcon)
-  $('size').textContent = item.paper.endsWith('triangle') ? item.paper : item.paper + ' paper'
+  const practice = isFamily()
+  $('modelMeta').hidden = practice
+  $('familyMeta').hidden = !practice
+  $('loop').hidden = !practice
+  $('steps').classList.toggle('examples', practice)
+  $('steps').setAttribute('aria-label', practice ? 'Compare examples' : 'Jump to a step')
+  $('prev').setAttribute('aria-label', practice ? 'Previous example' : 'Previous step')
+  if (practice) $('purpose').textContent = item.purpose
+  else setPaper(item)
   $('steps').style.setProperty('--cols', Math.min(12, item.steps.length))
   $('steps').replaceChildren(
     ...item.steps.map((step, i) => {
@@ -156,40 +188,53 @@ function openGuide(item, at = saved[item.id] ?? 0) {
       number.textContent = i + 1
       const thumb = document.createElement('canvas')
       button.append(number, thumb)
+      if (practice) button.append(step.title)
       button.onclick = () => jump(i)
-      draw(thumb, step, item.color, undefined, { width: 105, height: 72, margin: 0.9 })
+      draw(thumb, step.poster ?? step, item.color, undefined, { width: 105, height: 72, margin: 0.9 })
       return button
     }),
   )
   labelSteps()
   jump(at, true)
 }
-for (const item of guides) {
+function setPaper(item) {
+  $('level').textContent = item.difficulty
+  const paperIcon = icon(item.landscape ? RectangleHorizontal : (paperIcons[item.paper] ?? RectangleVertical))
+  paperIcon.id = 'size-icon'
+  $('size-icon').replaceWith(paperIcon)
+  $('size').textContent = item.paper.endsWith('triangle') ? item.paper : item.paper + ' paper'
+}
+for (const item of library) {
+  const practice = families.includes(item)
   const card = document.createElement('button')
   const thumb = document.createElement('canvas'),
     info = document.createElement('small')
-  info.textContent = item.steps.length + ' steps · ' + item.difficulty
+  info.textContent = practice
+    ? item.steps.length + ' examples'
+    : item.steps.length + ' steps · ' + item.difficulty
   card.append(thumb, item.title, info)
-  draw(thumb, item.steps.at(-1), item.color, undefined, { width: 205, height: 105 })
+  const cover = practice ? item.steps[0].poster : item.steps.at(-1)
+  draw(thumb, cover, item.color, undefined, { width: 205, height: 105 })
   card.onclick = () => openGuide(item)
-  $(item.collection ?? 'guides').append(card)
+  $(practice ? 'families' : (item.collection ?? 'guides')).append(card)
 }
 function jump(n, immediate = false, advance = false) {
   const total = guide.steps.length
   index = Math.max(0, Math.min(n, total - 1))
-  if (!preview) {
-    saved.guide = guide.id
-    saved[guide.id] = index
-    try {
-      localStorage.setItem('yoshizawa-progress', JSON.stringify(saved))
-    } catch {}
-  }
+  saved.guide = guide.id
+  saved[guide.id] = index
+  try {
+    localStorage.setItem('yoshizawa-progress', JSON.stringify(saved))
+  } catch {}
   const step = current()
-  $('count').textContent = 'Step ' + (index + 1) + ' of ' + total
+  $('count').textContent = (isFamily() ? 'Example ' : 'Step ') + (index + 1) + ' of ' + total
   instructions()
   $('prev').disabled = index === 0
   const last = index === total - 1
-  $('next').replaceChildren(last ? 'Start over' : 'Next step', icon(last ? RotateCw : ArrowRight))
+  if (isFamily()) {
+    const caption = last ? (nextFamily() ? 'Next family' : 'All families') : 'Next example'
+    $('next').replaceChildren(caption, icon(last && !nextFamily() ? LibraryBig : ArrowRight))
+  } else $('next').replaceChildren(last ? 'Start over' : 'Next step', icon(last ? RotateCw : ArrowRight))
   const strip = $('steps')
   strip.querySelector('[aria-current]')?.removeAttribute('aria-current')
   const active = strip.children[index]
@@ -201,20 +246,26 @@ function jump(n, immediate = false, advance = false) {
     $('reference').querySelector('span').textContent = 'Lang · p. ' + (page - 7) + ' · Diagram ' + (index + 1)
     $('reference').onclick = () => book(page, step.diagram)
   }
-  const animation = createFold(guide, index)
+  const animation = step.sample ?? createFold(guide, index)
   fold = animation ?? (() => step)
   framing = frameFold(fold)
-  if (!advance) {
-    camera = prepare(step)
+  if (!advance || isFamily()) {
+    camera = prepare(step.poster ?? step)
     fixedView = false
     label('Free view')
   }
-  player.load(!!animation, advance, Math.max(3000, (step.duration ?? 1) * 2100))
+  const duration = isFamily() ? 7000 : Math.max(3000, (step.duration ?? 1) * 2100)
+  player.load(!!animation, advance, duration)
 }
 function next() {
   if (index < guide.steps.length - 1) jump(index + 1, false, true)
 }
-$('next').onclick = () => (index === guide.steps.length - 1 ? jump(0) : next())
+$('next').onclick = () => {
+  if (index < guide.steps.length - 1) next()
+  else if (!isFamily()) jump(0)
+  else if (nextFamily()) openGuide(nextFamily())
+  else $('browse').click()
+}
 $('prev').onclick = () => jump(index - 1)
 function revealStep(immediate) {
   const strip = $('steps'),
@@ -371,17 +422,8 @@ document.addEventListener('keydown', (e) => {
     action()
   }
 })
-const resume = guides.find((g) => g.id === saved.guide)
-if (resume) openGuide(resume)
-else {
-  // A first-visit example isn't progress. Opening Crane from Library starts at 1.
-  preview = true
-  openGuide(
-    guides.find((g) => g.id === 'crane'),
-    10,
-  )
-  preview = false
-}
+const resume = library.find((g) => g.id === saved.guide)
+openGuide(resume ?? families[0])
 new ResizeObserver(() => refresh(false)).observe(canvas)
 new ResizeObserver(() => revealStep(true)).observe($('steps'))
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { sheet } from '../src/folds/index.js'
+import { practice } from '../src/folds/practice.js'
 import { Paper, vertical, cross, unit, dot, sub, mix, middle } from '../src/folds/paper.js'
 
 const eps = 1e-8
@@ -81,9 +82,11 @@ function invertedLayer({ faces, keys }, j, end) {
   }
 }
 
-for (const filename of readdirSync('guides').filter((f) => f.endsWith('.json'))) {
-  const id = filename.slice(0, -5)
-  const model = sheet(id)
+const models = readdirSync('guides')
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.slice(0, -5))
+for (const id of [...Object.keys(practice), ...models]) {
+  const model = practice[id] ?? sheet(id)
   if (!model) continue
   test(id + ' has no panel crossings or inverted contacts', () => {
     const { faces, keys } = model

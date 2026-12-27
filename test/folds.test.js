@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { createFold, sheet, buildGuide } from '../src/folds/index.js'
+import { practice } from '../src/folds/practice.js'
 import { frameFold } from '../src/folds/frame.js'
 import { sub, side, middle, Paper, vertical, dot, rotation } from '../src/folds/paper.js'
 import { draw, prepare, angles, fitView } from '../src/render.js'
@@ -74,7 +75,7 @@ const outlines = {
 }
 for (const id of models) {
   const guide = load(id)
-  const { uv, faces, keys, sample } = sheet(id)
+  const { uv, faces, sample } = sheet(id)
   const outline = outlines[id] ?? square
   const { onSheet } = outline
   test(id + ' preserves the area and boundary of its original sheet', () => {
@@ -98,24 +99,6 @@ for (const id of models) {
     near(area, outline.area)
     near(perimeter, outline.perimeter)
     for (const p of sample(0, 0).vertices) near(p[2], 0)
-  })
-  test(id + ' has compatible hinges and rigid panels on every action', () => {
-    for (const { step, start, motions, paths } of keys.slice(0, -1)) {
-      for (const t of [0.001, 0.18, 0.4, 0.5, 0.72, 0.999, 1]) {
-        const points = start.map((p, i) => motions[i](p, t))
-        for (const [i, { indices }] of faces.entries()) {
-          const message = 'step ' + (step + 1) + ' panel ' + i
-          for (const [j, a] of indices.entries()) {
-            // Check both sides independently before assembling shared vertices.
-            near(distance(points[a], paths[i].fn(start[a], t)), 0, message + ' hinge')
-            for (const b of indices.slice(j + 1)) {
-              // Diagonals as well as edges rule out shear in quadrilaterals.
-              near(distance(points[a], points[b]), distance(uv[a], uv[b]), message + ' length')
-            }
-          }
-        }
-      }
-    }
   })
   test(id + ' keeps tips in frame at normal zoom after rotating the camera', () => {
     for (const i of guide.steps.keys()) {
@@ -165,6 +148,28 @@ for (const id of models) {
     }
   })
 }
+for (const id of [...models, ...Object.keys(practice)]) {
+  const { keys, faces, uv } = practice[id] ?? sheet(id)
+  test(id + ' has compatible hinges and rigid panels on every action', () => {
+    for (const { step, start, motions, paths } of keys.slice(0, -1)) {
+      for (const t of [0.001, 0.18, 0.4, 0.5, 0.72, 0.999, 1]) {
+        const points = start.map((p, i) => motions[i](p, t))
+        for (const [i, { indices }] of faces.entries()) {
+          const message = 'step ' + (step + 1) + ' panel ' + i
+          for (const [j, a] of indices.entries()) {
+            // Check both sides independently before assembling shared vertices.
+            near(distance(points[a], paths[i].fn(start[a], t)), 0, message + ' hinge')
+            for (const b of indices.slice(j + 1)) {
+              // Diagonals as well as edges rule out shear in quadrilaterals.
+              near(distance(points[a], points[b]), distance(uv[a], uv[b]), message + ' length')
+            }
+          }
+        }
+      }
+    }
+  })
+}
+
 function contacts(id) {
   const { vertices } = load(id).steps.at(-1)
   const floor = Math.min(...vertices.map(([, y]) => y))
@@ -211,12 +216,16 @@ function layersAt(sample, step, point) {
 // Compare a stack to its last flat pose by following the same pieces of
 // paper. A rear tuck has the same outline as a sink, but leaves a moved
 // layer exposed on the back.
-function assertEnclosed(id, before, after, point) {
-  const { sample } = sheet(id)
+function movedLayers(id, before, after, point) {
+  const { sample } = practice[id] ?? sheet(id)
   const flat = sample(before - 1, 1).vertices
-  const moved = layersAt(sample, after, point).map(({ indices, points }) =>
+  return layersAt(sample, after, point).map(({ indices, points }) =>
     indices.some((i, j) => distance(flat[i], points[j]) > 1e-8),
   )
+}
+
+function assertEnclosed(id, before, after, point) {
+  const moved = movedLayers(id, before, after, point)
   assert.ok(moved.includes(true))
   assert.equal(moved[0], false)
   assert.equal(moved.at(-1), false)
@@ -694,4 +703,13 @@ test('the sea lion balances on four flippers in two symmetric pairs', () => {
     assert.ok(Math.max(...zs) > 0.03)
     near(Math.min(...zs), -Math.max(...zs))
   }
+})
+
+test('the two practice reverses put the tip on opposite sides of the cover', () => {
+  assert.deepEqual(movedLayers('inside', 1, 2, [0.4, -0.2]), [false, true, true, false])
+  assert.deepEqual(movedLayers('outside', 1, 2, [0.2, -0.1]), [true, false, false, true])
+})
+
+test('the square-base sink conceals the tip from both sides', () => {
+  assertEnclosed('openSink', 4, 6, [0.04, -0.45])
 })

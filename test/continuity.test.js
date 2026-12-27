@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { createFold, buildGuide, sheet } from '../src/folds/index.js'
+import { practice } from '../src/folds/practice.js'
 import { draw, prepare } from '../src/render.js'
 
 // The two sides of a fold may be exactly coincident in space.
@@ -110,6 +111,18 @@ for (const name of readdirSync('guides').filter((f) => f.endsWith('.json'))) {
           error.message = 'Step ' + (index + 1) + ' (' + step.title + ') at ' + t + ': ' + error.message
           throw error
         }
+      }
+    }
+  })
+}
+
+for (const [id, model] of Object.entries(practice)) {
+  test(id + ' practice keeps a single sheet throughout', () => {
+    for (const i of model.steps.keys()) {
+      for (const t of [0, 0.18, 0.5, 0.72, 1]) {
+        const pose = model.sample(i, t)
+        checkSheet(pose)
+        checkSilhouette(pose, pose.view)
       }
     }
   })
